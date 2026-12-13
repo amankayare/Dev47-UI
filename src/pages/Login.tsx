@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { AuthTransition } from '@/components/ui/AuthTransition';
 import { useTheme } from '@/hooks/use-theme';
 import { Home, Eye, EyeOff } from 'lucide-react';
 import { apiUrl } from '@/utils/api';
@@ -35,8 +36,12 @@ export default function Login() {
   const [formData, setFormData] = useState<LoginData>({ username: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
+  const [loginTransition, setLoginTransition] = useState<{
+    username: string;
+    destination: string;
+  } | null>(null);
   const [, setLocation] = useLocation();
-  const { toast } = useToast();
+  const { toast, dismiss } = useToast();
 
   // Check for auth error message or auth toast on component mount
   useEffect(() => {
@@ -82,33 +87,25 @@ export default function Login() {
     onSuccess: (data) => {
       // 1. Establish fresh session and wipe all prior in-memory queries/caches
       setAuthSession(data.access_token, data.user);
+      dismiss();
 
-      toast({
-        title: 'Success',
-        description: 'Successfully logged in!',
-      });
-      
-      // Log user info for debugging
-      console.log('Login successful. User data:', data.user);
-      console.log('Is admin:', data.user.is_admin);
-      
-      // Check for return URL first
+      // 2. Determine target destination
       const returnUrl = localStorage.getItem('returnUrl');
+      let destination: string;
       if (returnUrl) {
         localStorage.removeItem('returnUrl');
-        console.log('Redirecting to return URL:', returnUrl);
-        setLocation(returnUrl);
-        return;
-      }
-      
-      // Default redirect logic based on user role
-      if (data.user.is_admin) {
-        console.log('Redirecting admin to admin panel');
-        setLocation('/admin');
+        destination = returnUrl;
+      } else if (data.user.is_admin) {
+        destination = '/admin';
       } else {
-        console.log('Redirecting user to blog home');
-        setLocation(isDev47Subdomain() ? '/' : '/blogs');
+        destination = isDev47Subdomain() ? '/' : '/blogs';
       }
+
+      // 3. Show sign-in transition screen with countdown instead of toast
+      setLoginTransition({
+        username: data.user.username,
+        destination,
+      });
     },
     onError: (error: Error) => {
       setError(error.message);
@@ -120,6 +117,24 @@ export default function Login() {
     setError('');
     loginMutation.mutate(formData);
   };
+
+  if (loginTransition) {
+    return (
+      <AuthTransition
+        mode="login"
+        username={loginTransition.username}
+        durationSeconds={2}
+        onComplete={() => {
+          const dest = loginTransition.destination;
+          if (/^https?:\/\//i.test(dest)) {
+            window.location.href = dest;
+          } else {
+            setLocation(dest);
+          }
+        }}
+      />
+    );
+  }
 
   return (
     <div className="h-screen flex flex-col bg-background text-foreground font-vs relative overflow-hidden">

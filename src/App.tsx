@@ -1,4 +1,4 @@
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import { Route, Switch, useLocation } from "wouter";
 import NotFound from "@/pages/not-found.tsx";
 import Portfolio from "@/components/Portfolio";
@@ -28,7 +28,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import { DelayedContent } from "@/components/ui/DelayedContent";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
-import { getCurrentUser } from "@/utils/authSession";
+import { AuthTransition } from "@/components/ui/AuthTransition";
+import {
+  getCurrentUser,
+  getActiveLogoutTransition,
+  type LogoutTransitionPayload,
+} from "@/utils/authSession";
 
 // Lazy load admin components with Suspense
 export const withSuspense = (Component: React.ComponentType) => {
@@ -77,69 +82,96 @@ function App() {
   const isSubdomain = isDev47Subdomain();
   const isProdMainDomain = typeof window !== 'undefined' && 
     (window.location.hostname === 'amankayare.com' || window.location.hostname === 'www.amankayare.com');
+  const [logoutTransition, setLogoutTransition] = useState<LogoutTransitionPayload | null>(
+    () => getActiveLogoutTransition()
+  );
+
+  useEffect(() => {
+    const handleLogoutTransition = (event: Event) => {
+      const customEvent = event as CustomEvent<LogoutTransitionPayload>;
+      if (customEvent.detail) {
+        setLogoutTransition(customEvent.detail);
+      }
+    };
+    window.addEventListener('dev47:logout-transition', handleLogoutTransition);
+    return () => {
+      window.removeEventListener('dev47:logout-transition', handleLogoutTransition);
+    };
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider defaultTheme="dark" storageKey="vs-portfolio-theme">
         <TooltipProvider>
-          <Toaster />
+          {!logoutTransition && <Toaster />}
           <ErrorBoundary>
-            <Suspense fallback={<DelayedContent fullScreen><div /></DelayedContent>}>
-              <Switch>
-                <Route path="/login" component={Login} />
-                <Route path="/register" component={Register} />
-                <Route path="/forgot-password" component={ForgotPassword} />
-                <Route path="/reset-password/:token" component={ResetPassword} />
-                <Route path="/profile" component={UserProfile} />
-                <Route path="/writer/blogs">{() => <DelayedContent><BlogsManagement isWriterMode={true} /></DelayedContent>}</Route>
-                <Route path="/writer/blogs/new">{() => <DelayedContent><WriterBlogEditor /></DelayedContent>}</Route>
-                <Route path="/writer/blogs/edit/:id">{() => <DelayedContent><WriterBlogEditor /></DelayedContent>}</Route>
-                <Route path="/admin" component={AdminDashboard} />
-                <Route path="/admin/projects">{() => <DelayedContent><ProjectsManagement /></DelayedContent>}</Route>
-                <Route path="/admin/blogs">
-                  {() => {
-                    const u = getCurrentUser();
-                    const isPureAdmin = Boolean(u?.is_admin || u?.role === 'admin');
-                    return <DelayedContent><BlogsManagement isWriterMode={!isPureAdmin} /></DelayedContent>;
+            {logoutTransition ? (
+              <AuthTransition
+                mode="logout"
+                forcedTheme={logoutTransition.theme}
+                durationSeconds={2}
+                onComplete={() => {
+                  window.location.href = logoutTransition.destination;
+                }}
+              />
+            ) : (
+              <Suspense fallback={<DelayedContent fullScreen><div /></DelayedContent>}>
+                <Switch>
+                  <Route path="/login" component={Login} />
+                  <Route path="/register" component={Register} />
+                  <Route path="/forgot-password" component={ForgotPassword} />
+                  <Route path="/reset-password/:token" component={ResetPassword} />
+                  <Route path="/profile" component={UserProfile} />
+                  <Route path="/writer/blogs">{() => <DelayedContent><BlogsManagement isWriterMode={true} /></DelayedContent>}</Route>
+                  <Route path="/writer/blogs/new">{() => <DelayedContent><WriterBlogEditor /></DelayedContent>}</Route>
+                  <Route path="/writer/blogs/edit/:id">{() => <DelayedContent><WriterBlogEditor /></DelayedContent>}</Route>
+                  <Route path="/admin" component={AdminDashboard} />
+                  <Route path="/admin/projects">{() => <DelayedContent><ProjectsManagement /></DelayedContent>}</Route>
+                  <Route path="/admin/blogs">
+                    {() => {
+                      const u = getCurrentUser();
+                      const isPureAdmin = Boolean(u?.is_admin || u?.role === 'admin');
+                      return <DelayedContent><BlogsManagement isWriterMode={!isPureAdmin} /></DelayedContent>;
+                    }}
+                  </Route>
+                  <Route path="/admin/blogs/new" component={AdminBlogsNewRoute} />
+                  <Route path="/admin/blogs/edit/:id" component={AdminBlogsEditRoute} />
+                <Route path="/admin/certifications">{() => <DelayedContent><CertificationsManagement /></DelayedContent>}</Route>
+                <Route path="/admin/about">{() => <DelayedContent><AboutManagement /></DelayedContent>}</Route>
+                <Route path="/admin/experience">{() => <DelayedContent><ExperienceManagement /></DelayedContent>}</Route>
+                <Route path="/admin/technical-skills">{() => <DelayedContent><TechnicalSkillsManagement /></DelayedContent>}</Route>
+                <Route path="/blog/:id">
+                  {(params) => {
+                    if (isProdMainDomain) {
+                      return <MainDomainPostRedirect id={params.id} />;
+                    }
+                    return <BlogPost />;
                   }}
                 </Route>
-                <Route path="/admin/blogs/new" component={AdminBlogsNewRoute} />
-                <Route path="/admin/blogs/edit/:id" component={AdminBlogsEditRoute} />
-              <Route path="/admin/certifications">{() => <DelayedContent><CertificationsManagement /></DelayedContent>}</Route>
-              <Route path="/admin/about">{() => <DelayedContent><AboutManagement /></DelayedContent>}</Route>
-              <Route path="/admin/experience">{() => <DelayedContent><ExperienceManagement /></DelayedContent>}</Route>
-              <Route path="/admin/technical-skills">{() => <DelayedContent><TechnicalSkillsManagement /></DelayedContent>}</Route>
-              <Route path="/blog/:id">
-                {(params) => {
-                  if (isProdMainDomain) {
-                    return <MainDomainPostRedirect id={params.id} />;
-                  }
-                  return <BlogPost />;
-                }}
-              </Route>
-              <Route path="/blogs">
-                {() => {
-                  if (isSubdomain) {
-                    return <SubdomainBlogsRedirect />;
-                  }
-                  if (isProdMainDomain) {
-                    return <MainDomainBlogsRedirect />;
-                  }
-                  return <BlogHome />;
-                }}
-              </Route>
-              <Route path="/">
-                {() => {
-                  if (isSubdomain) {
+                <Route path="/blogs">
+                  {() => {
+                    if (isSubdomain) {
+                      return <SubdomainBlogsRedirect />;
+                    }
+                    if (isProdMainDomain) {
+                      return <MainDomainBlogsRedirect />;
+                    }
                     return <BlogHome />;
-                  }
-                  return <Portfolio />;
-                }}
-              </Route>
-              <Route component={NotFound} />
-            </Switch>
-          </Suspense>
-        </ErrorBoundary>
+                  }}
+                </Route>
+                <Route path="/">
+                  {() => {
+                    if (isSubdomain) {
+                      return <BlogHome />;
+                    }
+                    return <Portfolio />;
+                  }}
+                </Route>
+                <Route component={NotFound} />
+              </Switch>
+              </Suspense>
+            )}
+          </ErrorBoundary>
         </TooltipProvider>
       </ThemeProvider>
     </QueryClientProvider>

@@ -321,10 +321,6 @@ export default function UserProfile() {
   };
 
   const handleLogout = () => {
-    toast({
-      title: 'Logged out successfully',
-      description: 'You have been logged out.',
-    });
     logoutSession();
   };
 

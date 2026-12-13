@@ -103,13 +103,40 @@ export function clearAuthSession(options?: { errorMessage?: string }): void {
   }
 }
 
+export interface LogoutTransitionPayload {
+  destination: string;
+  theme: "dark" | "light";
+}
+
+let activeLogoutTransition: LogoutTransitionPayload | null = null;
+
 /**
- * Initiates logout: wipes session and performs a clean full-page navigation
- * to guarantee complete disposal of in-memory closures and React state.
+ * Returns any active logout transition payload if logout was triggered.
+ */
+export function getActiveLogoutTransition(): LogoutTransitionPayload | null {
+  return activeLogoutTransition;
+}
+
+/**
+ * Initiates logout: wipes session immediately, triggers the logout transition UI,
+ * and then performs a clean full-page navigation to guarantee complete disposal
+ * of in-memory closures and React state.
  */
 export function logoutSession(targetUrl?: string): void {
+  const destination = targetUrl || getBlogRootUrl();
+  const theme: "dark" | "light" =
+    typeof document !== "undefined" && document.documentElement.classList.contains("dark")
+      ? "dark"
+      : "light";
+
+  activeLogoutTransition = { destination, theme };
   clearAuthSession();
 
-  const destination = targetUrl || getBlogRootUrl();
-  window.location.href = destination;
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(
+      new CustomEvent<LogoutTransitionPayload>("dev47:logout-transition", {
+        detail: activeLogoutTransition,
+      })
+    );
+  }
 }

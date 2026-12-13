@@ -461,7 +461,6 @@ export default function BlogHome() {
   const hasActiveFilters = search !== '' || selectedCategory !== null || selectedTag !== null;
 
   const handleLogout = () => {
-    toast({ title: 'Logged Out', description: 'You have been successfully logged out.' });
     logoutSession();
   };
 

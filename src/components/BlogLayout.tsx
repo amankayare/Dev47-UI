@@ -280,10 +280,6 @@ export default function BlogLayout({
   }, []);
 
   const handleLogout = () => {
-    toast({
-      title: "Logged out successfully",
-      description: "You have been logged out.",
-    });
     logoutSession();
   };
 

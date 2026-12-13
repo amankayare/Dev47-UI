@@ -17,6 +17,7 @@ import { LogOut, Users, MessageSquare, FolderOpen, FileText, Award, BarChart3, U
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useDeleteConfirmation } from '@/hooks/useDeleteConfirmation';
 import { apiGet, apiPut, apiDelete, apiUrl } from '@/utils/api';
+import { logoutSession } from '@/utils/authSession';
 import { Switch } from '@/components/ui/switch';
 import { NewsletterBannerModal } from '@/components/admin/NewsletterBannerModal';
 import { NewsletterSubscribersModal } from '@/components/admin/NewsletterSubscribersModal';
@@ -346,9 +347,7 @@ export default function AdminDashboard() {
   });
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    setLocation('/');
+    logoutSession();
   };
 
   if (!currentUser) return null;
