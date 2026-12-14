@@ -1333,23 +1333,14 @@ export default function BlogHome() {
         {/* ── Footer ───────────────────────────────────────────────────────── */}
         <footer className="mt-12 pt-8 border-t border-border/40">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6">
-              <Button onClick={() => setLocation('/')} variant="outline" className="gap-2">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
-                Profile Aman Kayare
-              </Button>
-              <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                <span>© {new Date().getFullYear()} Dev47 Insights</span>
-                <div className="w-px h-4 bg-border" />
-                <button
-                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                  className="hover:text-foreground transition-colors"
-                >
-                  Back to top ↑
-                </button>
-              </div>
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 text-sm text-muted-foreground">
+              <span>© {new Date().getFullYear()} Dev47 Insights</span>
+              <button
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="hover:text-foreground transition-colors"
+              >
+                Back to top ↑
+              </button>
             </div>
           </div>
         </footer>

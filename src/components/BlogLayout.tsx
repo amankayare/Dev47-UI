@@ -19,7 +19,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { apiAssetUrl, apiUrl } from '@/utils/api';
 import { useBookmarks } from '@/hooks/useBookmarks';
-import { isDev47Subdomain, getBlogRootUrl, getPortfolioRootUrl } from '@/utils/urlUtils';
+import { isDev47Subdomain, getBlogRootUrl } from '@/utils/urlUtils';
 import { getCurrentUser, logoutSession } from '@/utils/authSession';
 
 interface BlogAuthor {
@@ -346,18 +346,6 @@ export default function BlogLayout({
 
           {/* Right section */}
           <div className="flex items-center gap-1 sm:gap-3 lg:gap-6">
-            {/* Link back to Main Portfolio */}
-            <a
-              href={getPortfolioRootUrl()}
-              target={isDev47Subdomain() ? "_blank" : "_self"}
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border border-border/60 text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors"
-              title="Visit Aman's Portfolio"
-            >
-              <span>Portfolio</span>
-              <ExternalLink className="w-3 h-3 opacity-70" />
-            </a>
-
             {/* Desktop Authentication Section - Hidden on mobile */}
             {!isMobile && (
               <div className="flex items-center gap-3">
@@ -519,16 +507,6 @@ export default function BlogLayout({
                   >
                     <BookOpen className="w-4 h-4 mr-2" />
                     All Blog Posts
-                  </DropdownMenuItem>
-
-                  <DropdownMenuItem
-                    onClick={() => {
-                      window.location.href = getPortfolioRootUrl();
-                    }}
-                    className="cursor-pointer hover:bg-accent"
-                  >
-                    <ExternalLink className="w-4 h-4 mr-2 text-indigo-400" />
-                    Visit Portfolio
                   </DropdownMenuItem>
 
                   <DropdownMenuSeparator />
@@ -1057,30 +1035,16 @@ interface BlogFooterProps {
 }
 
 function BlogFooter() {
-  const [, setLocation] = useLocation();
   return (
     <footer className="mt-12 pt-8 border-t border-border/40">
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6">
-        <Button
-          onClick={() => setLocation('/')}
-          variant="outline"
-          className="gap-2"
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 text-sm text-muted-foreground">
+        <span>© {new Date().getFullYear()} Dev47 Insights</span>
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="hover:text-foreground transition-colors"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-          </svg>
-          Profile Aman Kayare
-        </Button>
-        <div className="flex items-center gap-4 text-sm text-muted-foreground">
-          <span>© {new Date().getFullYear()} Dev47 Insights</span>
-          <Separator orientation="vertical" className="h-4" />
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="hover:text-foreground transition-colors"
-          >
-            Back to top ↑
-          </button>
-        </div>
+          Back to top ↑
+        </button>
       </div>
     </footer>
   );
