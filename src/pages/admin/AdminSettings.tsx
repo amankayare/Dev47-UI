@@ -294,7 +294,7 @@ export default function AdminSettings() {
           {/* Left Column: Sidebar */}
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
             {/* Admin Identity Card */}
-            <div className="rounded-3xl border border-cornflower-200/50 dark:border-cornflower-500/15 bg-card/60 backdrop-blur-xl p-6 shadow-sm relative overflow-hidden">
+            <div className="rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl p-6 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
                 <ShieldCheck className="w-24 h-24 text-cornflower-600" />
               </div>
@@ -326,8 +326,8 @@ export default function AdminSettings() {
             </div>
 
             {/* Vertical Navigation Menu */}
-            <div className="rounded-3xl border border-cornflower-200/50 dark:border-cornflower-500/15 bg-card/60 backdrop-blur-xl p-3 shadow-sm space-y-1.5">
-              <div className="px-3 py-2 text-[11px] font-black uppercase tracking-wider text-cornflower-700/60 dark:text-cornflower-300/60">
+            <div className="rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl p-3 shadow-sm space-y-1.5">
+              <div className="px-3 py-2 text-[11px] font-black uppercase tracking-wider text-muted-foreground dark:text-cornflower-300/60">
                 Account Settings
               </div>
               {navItems.map((item) => {
@@ -340,8 +340,8 @@ export default function AdminSettings() {
                     onClick={() => handleTabChange(item.id)}
                     className={`w-full group flex items-center justify-between p-3.5 rounded-2xl transition-all duration-200 text-left border ${
                       isActive
-                        ? 'bg-gradient-to-r from-cornflower-500/15 to-indigo-500/5 border-cornflower-500/40 text-foreground shadow-sm shadow-cornflower-500/10'
-                        : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-cornflower-500/5'
+                        ? 'bg-muted/80 dark:bg-gradient-to-r dark:from-cornflower-500/15 dark:to-indigo-500/5 border-border dark:border-cornflower-500/40 text-foreground shadow-sm dark:shadow-cornflower-500/10'
+                        : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/50 dark:hover:bg-cornflower-500/5'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -367,15 +367,15 @@ export default function AdminSettings() {
             </div>
 
             {/* Quick Preferences & Platform Shortcuts */}
-            <div className="rounded-3xl border border-cornflower-200/50 dark:border-cornflower-500/15 bg-card/60 backdrop-blur-xl p-4 shadow-sm space-y-3">
-              <div className="px-1 text-[11px] font-black uppercase tracking-wider text-cornflower-700/60 dark:text-cornflower-300/60">
+            <div className="rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl p-4 shadow-sm space-y-3">
+              <div className="px-1 text-[11px] font-black uppercase tracking-wider text-muted-foreground dark:text-cornflower-300/60">
                 Preferences & Shortcuts
               </div>
 
               <button
                 type="button"
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="w-full flex items-center justify-between p-3 rounded-2xl border border-cornflower-200/40 dark:border-cornflower-500/15 bg-background/50 hover:bg-cornflower-500/5 transition-colors text-left"
+                className="w-full flex items-center justify-between p-3 rounded-2xl border border-border dark:border-cornflower-500/15 bg-background/50 hover:bg-muted/50 dark:hover:bg-cornflower-500/5 transition-colors text-left"
               >
                 <div className="flex items-center gap-3">
                   <div className="p-2 rounded-xl bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-400">
@@ -396,7 +396,7 @@ export default function AdminSettings() {
               <button
                 type="button"
                 onClick={() => setLocation('/admin#settings')}
-                className="w-full flex items-center justify-between p-3 rounded-2xl border border-cornflower-200/40 dark:border-cornflower-500/15 bg-background/50 hover:bg-cornflower-500/5 transition-colors text-left"
+                className="w-full flex items-center justify-between p-3 rounded-2xl border border-border dark:border-cornflower-500/15 bg-background/50 hover:bg-muted/50 dark:hover:bg-cornflower-500/5 transition-colors text-left"
               >
                 <div className="flex items-center gap-3">
                   <div className="p-2 rounded-xl bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-400">
@@ -418,8 +418,8 @@ export default function AdminSettings() {
           <div className="lg:col-span-8 min-w-0 space-y-6">
             {activeTab === 'identity' && (
               <>
-                <Card className="rounded-3xl border-cornflower-200/50 dark:border-cornflower-500/15 bg-card/60 backdrop-blur-xl shadow-sm overflow-hidden">
-                  <CardHeader className="border-b border-cornflower-200/30 dark:border-cornflower-500/10 bg-cornflower-500/5 px-6 sm:px-8 py-6">
+                <Card className="rounded-3xl border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl shadow-sm overflow-hidden">
+                  <CardHeader className="border-b border-border dark:border-cornflower-500/10 bg-muted/40 dark:bg-cornflower-500/5 px-6 sm:px-8 py-6">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-3.5">
                         <div className="p-3 rounded-2xl bg-cornflower-500/15 text-cornflower-600 dark:text-cornflower-400">
@@ -525,7 +525,7 @@ export default function AdminSettings() {
                 </Card>
 
                 {/* Read-only System Metadata */}
-                <Card className="rounded-3xl border-cornflower-200/50 dark:border-cornflower-500/15 bg-card/60 backdrop-blur-xl shadow-sm">
+                <Card className="rounded-3xl border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl shadow-sm">
                   <CardHeader className="px-6 sm:px-8 pt-6 pb-4">
                     <CardTitle className="text-base font-bold">Account Metadata</CardTitle>
                     <CardDescription>
@@ -534,7 +534,7 @@ export default function AdminSettings() {
                   </CardHeader>
                   <CardContent className="px-6 sm:px-8 pb-8">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                      <div className="p-4 rounded-2xl border border-cornflower-200/40 dark:border-cornflower-500/15 bg-background/50 space-y-1">
+                      <div className="p-4 rounded-2xl border border-border dark:border-cornflower-500/15 bg-muted/40 dark:bg-background/50 space-y-1">
                         <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                           <Shield className="w-3.5 h-3.5 text-cornflower-500" />
                           Access Level
@@ -544,7 +544,7 @@ export default function AdminSettings() {
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-2xl border border-cornflower-200/40 dark:border-cornflower-500/15 bg-background/50 space-y-1">
+                      <div className="p-4 rounded-2xl border border-border dark:border-cornflower-500/15 bg-muted/40 dark:bg-background/50 space-y-1">
                         <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                           <Hash className="w-3.5 h-3.5 text-cornflower-500" />
                           Account ID
@@ -554,7 +554,7 @@ export default function AdminSettings() {
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-2xl border border-cornflower-200/40 dark:border-cornflower-500/15 bg-background/50 space-y-1">
+                      <div className="p-4 rounded-2xl border border-border dark:border-cornflower-500/15 bg-muted/40 dark:bg-background/50 space-y-1">
                         <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                           <Calendar className="w-3.5 h-3.5 text-cornflower-500" />
                           Member Since
@@ -576,8 +576,8 @@ export default function AdminSettings() {
             )}
 
             {activeTab === 'security' && (
-              <Card className="rounded-3xl border-cornflower-200/50 dark:border-cornflower-500/15 bg-card/60 backdrop-blur-xl shadow-sm overflow-hidden">
-                <CardHeader className="border-b border-cornflower-200/30 dark:border-cornflower-500/10 bg-cornflower-500/5 px-6 sm:px-8 py-6">
+              <Card className="rounded-3xl border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl shadow-sm overflow-hidden">
+                <CardHeader className="border-b border-border dark:border-cornflower-500/10 bg-muted/40 dark:bg-cornflower-500/5 px-6 sm:px-8 py-6">
                   <div className="flex items-center gap-3.5">
                     <div className="p-3 rounded-2xl bg-cornflower-500/15 text-cornflower-600 dark:text-cornflower-400">
                       <KeyRound className="w-6 h-6" />
@@ -665,7 +665,7 @@ export default function AdminSettings() {
                     ))}
 
                     {/* Password Requirements */}
-                    <div className="rounded-2xl border border-cornflower-200/50 dark:border-cornflower-500/20 bg-cornflower-500/5 p-5 space-y-3">
+                    <div className="rounded-2xl border border-border dark:border-cornflower-500/20 bg-muted/40 dark:bg-cornflower-500/5 p-5 space-y-3">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-2">
                         <Shield className="h-4 w-4 text-cornflower-500" />
                         Password Requirements

@@ -138,22 +138,22 @@
   --brand-900: 198 78% 18%;
   --brand-950: 204 72% 11%;
 
-  --background: hsl(190, 45%, 99%);
-  --foreground: hsl(204, 48%, 12%);
-  --muted: hsl(188, 45%, 96%);
-  --muted-foreground: hsl(199, 18%, 42%);
+  --background: hsl(210, 20%, 98%);
+  --foreground: hsl(215, 28%, 14%);
+  --muted: hsl(210, 16%, 95%);
+  --muted-foreground: hsl(215, 16%, 44%);
   --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(204, 48%, 12%);
+  --popover-foreground: hsl(215, 28%, 14%);
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(204, 48%, 12%);
-  --border: hsl(188, 34%, 86%);
-  --input: hsl(188, 32%, 91%);
+  --card-foreground: hsl(215, 28%, 14%);
+  --border: hsl(214, 18%, 88%);
+  --input: hsl(214, 18%, 91%);
   --primary: hsl(189, 94%, 34%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(188, 76%, 92%);
-  --secondary-foreground: hsl(198, 78%, 18%);
-  --accent: hsl(188, 78%, 92%);
-  --accent-foreground: hsl(198, 78%, 18%);
+  --secondary: hsl(210, 16%, 94%);
+  --secondary-foreground: hsl(215, 25%, 22%);
+  --accent: hsl(210, 16%, 93%);
+  --accent-foreground: hsl(215, 25%, 18%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
   --ring: hsl(188, 92%, 48%);
@@ -164,23 +164,23 @@
   --vs-purple: var(--brand-800);
   --vs-purple-light: var(--brand-300);
   --vs-orange: var(--brand-600);
-  --vs-gray-50: 188, 40%, 98%;
-  --vs-gray-100: 188, 30%, 95%;
-  --vs-gray-200: 188, 24%, 90%;
-  --vs-gray-300: 188, 20%, 84%;
-  --vs-gray-400: 190, 18%, 65%;
-  --vs-gray-500: 194, 16%, 48%;
-  --vs-gray-600: 198, 20%, 32%;
+  --vs-gray-50: 210, 20%, 98%;
+  --vs-gray-100: 210, 16%, 95%;
+  --vs-gray-200: 214, 18%, 90%;
+  --vs-gray-300: 214, 16%, 84%;
+  --vs-gray-400: 215, 14%, 65%;
+  --vs-gray-500: 215, 16%, 46%;
+  --vs-gray-600: 215, 20%, 32%;
 
-  --vs-sidebar-bg: hsl(188, 55%, 97%);
-  --vs-sidebar-hover: hsl(188, 70%, 92%);
-  --vs-sidebar-text: hsl(198, 78%, 18%);
-  --vs-tab-bg: hsl(188, 55%, 91%);
+  --vs-sidebar-bg: hsl(210, 20%, 98%);
+  --vs-sidebar-hover: hsl(210, 16%, 94%);
+  --vs-sidebar-text: hsl(215, 25%, 20%);
+  --vs-tab-bg: hsl(210, 16%, 93%);
   --vs-tab-active: hsl(0, 0%, 100%);
-  --vs-header-bg: hsl(188, 60%, 96%);
+  --vs-header-bg: hsl(0, 0%, 100%);
 
-  --button-hover-light: hsl(188, 75%, 91%);
-  --button-outline-hover-light: hsl(188, 70%, 95%);
+  --button-hover-light: hsl(210, 16%, 93%);
+  --button-outline-hover-light: hsl(210, 16%, 96%);
 
   --cornflower-50: hsl(var(--brand-50));
   --cornflower-100: hsl(var(--brand-100));
@@ -250,22 +250,22 @@ html.dark {
 /* Admin Specific Theme Scoping - light is default (html has no .dark or has .light) */
 .admin-theme-scope,
 html.light .admin-theme-scope {
-  --background: hsl(190, 45%, 98%);
-  --foreground: hsl(204, 48%, 12%);
+  --background: hsl(210, 20%, 98%);
+  --foreground: hsl(215, 28%, 14%);
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(204, 48%, 12%);
+  --card-foreground: hsl(215, 28%, 14%);
   --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(204, 48%, 12%);
+  --popover-foreground: hsl(215, 28%, 14%);
   --primary: hsl(189, 94%, 34%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(188, 76%, 92%);
-  --secondary-foreground: hsl(198, 78%, 18%);
-  --muted: hsl(188, 45%, 96%);
-  --muted-foreground: hsl(199, 18%, 42%);
-  --accent: hsl(188, 78%, 92%);
-  --accent-foreground: hsl(198, 78%, 18%);
-  --border: hsl(188, 34%, 86%);
-  --input: hsl(188, 32%, 91%);
+  --secondary: hsl(210, 16%, 94%);
+  --secondary-foreground: hsl(215, 25%, 22%);
+  --muted: hsl(210, 16%, 95%);
+  --muted-foreground: hsl(215, 16%, 44%);
+  --accent: hsl(210, 16%, 93%);
+  --accent-foreground: hsl(215, 25%, 18%);
+  --border: hsl(214, 18%, 88%);
+  --input: hsl(214, 18%, 91%);
   --ring: hsl(188, 92%, 48%);
 }
 
@@ -637,13 +637,13 @@ html.dark .blog-content :not(pre) > code {
 
   .light .hero-squares::before {
     background-image: repeating-linear-gradient(0deg,
-        rgba(8, 177, 196, 0.035) 0px,
-        rgba(8, 177, 196, 0.08) 2px,
+        rgba(15, 23, 42, 0.025) 0px,
+        rgba(15, 23, 42, 0.055) 2px,
         transparent 2px,
         transparent 24px),
       repeating-linear-gradient(90deg,
-        rgba(8, 177, 196, 0.035) 0px,
-        rgba(8, 177, 196, 0.08) 2px,
+        rgba(15, 23, 42, 0.025) 0px,
+        rgba(15, 23, 42, 0.055) 2px,
         transparent 2px,
         transparent 24px);
   }

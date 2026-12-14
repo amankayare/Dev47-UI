@@ -607,7 +607,7 @@ export default function UserProfile() {
                     onClick={() => setActiveTab(item.id)}
                     className={`w-full group flex items-center justify-between p-3 rounded-xl transition-all duration-200 text-left border ${
                       isActive
-                        ? 'bg-gradient-to-r from-cyan-500/15 to-blue-500/5 border-cyan-500/40 text-foreground shadow-sm shadow-cyan-500/10'
+                        ? 'bg-muted/80 dark:bg-gradient-to-r dark:from-cyan-500/15 dark:to-blue-500/5 border-border dark:border-cyan-500/40 text-foreground shadow-sm dark:shadow-cyan-500/10'
                         : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-accent/40'
                     }`}
                   >

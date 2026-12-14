@@ -260,9 +260,9 @@ export default function BlogsManagement({ isWriterMode }: { isWriterMode?: boole
     <Layout {...layoutProps}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="space-y-10">
-          {/* Enhanced Header Section - Cyberpunk cornflower */}
-          <div className="bg-gradient-to-r from-cornflower-50 via-cornflower-50/50 to-white dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 rounded-3xl p-8 border border-cornflower-200/50 dark:border-cornflower-500/10 shadow-sm relative z-20 overflow-visible">
-            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+          {/* Enhanced Header Section */}
+          <div className="bg-card dark:bg-gradient-to-r dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 rounded-3xl p-8 border border-border dark:border-cornflower-500/10 shadow-sm relative z-20 overflow-visible">
+            <div className="hidden dark:block pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
               <div className="absolute -top-24 -right-24 w-64 h-64 bg-cornflower-500/5 rounded-full blur-3xl"></div>
             </div>
             

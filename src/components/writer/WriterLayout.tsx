@@ -159,7 +159,7 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
   const isAdmin = Boolean(currentUser.is_admin || currentUser.role === 'admin');
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-card to-secondary transition-colors duration-700 admin-theme-scope">
+    <div className="min-h-screen bg-background dark:bg-gradient-to-br dark:from-background dark:via-card dark:to-secondary transition-colors duration-700 admin-theme-scope">
       <header className="sticky top-0 z-40 w-full bg-white/40 dark:bg-black/20 backdrop-blur-2xl border-b border-white/30 dark:border-white/5">
         <div className="p-3 sm:p-4 max-w-7xl mx-auto w-full">
           {/* Mobile Header */}

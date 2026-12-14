@@ -998,12 +998,12 @@ export default function BlogHome() {
               ) : (
                 /* Option 1: Standard Newsletter Form Banner */
                 <div className="relative overflow-hidden rounded-2xl bg-background border border-border/50 shadow-2xl p-[1px] group">
-                  {/* Futuristic Background Gradients & Animated Borders */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-purple-500/5 pointer-events-none" />
-                  <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-                  <div className="absolute -top-32 -right-32 w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px] pointer-events-none" />
+                  {/* Futuristic Background Gradients & Animated Borders (dark mode only) */}
+                  <div className="hidden dark:block absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-purple-500/5 pointer-events-none" />
+                  <div className="hidden dark:block absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+                  <div className="hidden dark:block absolute -top-32 -right-32 w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px] pointer-events-none" />
 
-                  <div className="relative bg-card/40 backdrop-blur-xl rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8 border border-white/5">
+                  <div className="relative bg-card dark:bg-card/40 backdrop-blur-xl rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8 border border-border dark:border-white/5">
                     {/* Dismiss Button */}
                     <button
                       onClick={() => {
@@ -1298,9 +1298,9 @@ export default function BlogHome() {
                 </div>
 
                 {/* Advertisement Card */}
-                <div className="rounded-2xl border border-border/50 bg-card/40 backdrop-blur-md p-6 shadow-sm relative overflow-hidden group cursor-pointer transition-all hover:border-cyan-500/30 hover:shadow-lg">
-                  {/* Subtle Gradient Background */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-blue-500/5 pointer-events-none group-hover:from-cyan-500/10 transition-colors duration-500" />
+                <div className="rounded-2xl border border-border/70 dark:border-border/50 bg-card dark:bg-card/40 backdrop-blur-md p-6 shadow-sm relative overflow-hidden group cursor-pointer transition-all hover:border-cyan-500/30 hover:shadow-lg">
+                  {/* Subtle Gradient Background (dark mode only) */}
+                  <div className="hidden dark:block absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-blue-500/5 pointer-events-none group-hover:from-cyan-500/10 transition-colors duration-500" />
 
                   <div className="absolute top-3 right-3 z-10">
                     <span className="text-[9px] uppercase tracking-widest text-muted-foreground/40 font-bold border border-border/50 px-1.5 py-0.5 rounded backdrop-blur-sm">Ad</span>

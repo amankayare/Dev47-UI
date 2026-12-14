@@ -379,7 +379,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
                   value={formData.title}
                   onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
                   required
-                  className="h-14 text-base border-2 border-cornflower-200/50 dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 focus:ring-0 transition-all bg-cornflower-50/30 dark:bg-black/30 backdrop-blur-md text-cornflower-950 dark:text-cornflower-50 placeholder:text-cornflower-300/50"
+                  className="h-14 text-base border-2 border-border dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 focus:ring-0 transition-all bg-background dark:bg-black/30 backdrop-blur-md text-foreground dark:text-cornflower-50 placeholder:text-muted-foreground/60 dark:placeholder:text-cornflower-300/50"
                   placeholder="Enter an engaging title..."
                 />
               </div>
@@ -394,7 +394,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
                   type="number"
                   value={formData.reading_time}
                   onChange={(e) => setFormData(prev => ({ ...prev, reading_time: e.target.value }))}
-                  className="h-14 text-base border-2 border-cornflower-200/50 dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 transition-all bg-cornflower-50/30 dark:bg-black/30 text-cornflower-950 dark:text-cornflower-50"
+                  className="h-14 text-base border-2 border-border dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 transition-all bg-background dark:bg-black/30 text-foreground dark:text-cornflower-50"
                   placeholder="Minutes"
                 />
               </div>
@@ -409,7 +409,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
                   value={formData.author_name}
                   onChange={(e) => setFormData(prev => ({ ...prev, author_name: e.target.value }))}
                   required
-                  className="h-14 text-base border-2 border-cornflower-200/50 dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 transition-all bg-cornflower-50/30 dark:bg-black/30 text-cornflower-950 dark:text-cornflower-50"
+                  className="h-14 text-base border-2 border-border dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 transition-all bg-background dark:bg-black/30 text-foreground dark:text-cornflower-50"
                   placeholder="Author name"
                 />
               </div>
@@ -437,7 +437,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
                     placeholder="New..."
                     value={newCategory}
                     onChange={e => setNewCategory(e.target.value)}
-                    className="h-14 text-base border-2 border-cornflower-200/50 dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 bg-cornflower-50/30 dark:bg-black/30 text-cornflower-950 dark:text-cornflower-50 w-32"
+                    className="h-14 text-base border-2 border-border dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 bg-background dark:bg-black/30 text-foreground dark:text-cornflower-50 w-32"
                   />
                   <Button
                     type="button"
@@ -462,7 +462,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
                 onChange={(e) => setFormData(prev => ({ ...prev, excerpt: e.target.value }))}
                 rows={3}
                 placeholder="Brief description of the blog post..."
-                className="text-base border-2 border-cornflower-200/50 dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 transition-all bg-cornflower-50/30 dark:bg-black/30 text-cornflower-950 dark:text-cornflower-50 resize-none"
+                className="text-base border-2 border-border dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 transition-all bg-background dark:bg-black/30 text-foreground dark:text-cornflower-50 resize-none"
               />
             </div>
 
@@ -474,7 +474,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
               </Label>
 
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                <TabsList className="grid w-full grid-cols-2 rounded-2xl mb-4 bg-cornflower-50/50 dark:bg-black/30 p-1.5 h-auto">
+                <TabsList className="grid w-full grid-cols-2 rounded-2xl mb-4 bg-muted/60 dark:bg-black/30 p-1.5 h-auto">
                   <TabsTrigger
                     value="draft"
                     className="flex items-center gap-2 py-3 rounded-xl data-[state=active]:bg-background dark:data-[state=active]:bg-cornflower-500/20 data-[state=active]:shadow-md transition-all font-bold text-xs uppercase tracking-widest"
@@ -518,7 +518,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
                   forceMount 
                   className={cn("mt-0 focus-visible:outline-none", activeTab !== 'html' && 'hidden')}
                 >
-                  <div className="border-2 border-cornflower-200/50 dark:border-cornflower-500/10 rounded-2xl overflow-hidden bg-cornflower-50/30 dark:bg-black/30 backdrop-blur-md">
+                  <div className="border-2 border-border dark:border-cornflower-500/10 rounded-2xl overflow-hidden bg-background dark:bg-black/30 backdrop-blur-md">
                     <HtmlCodeEditor
                       value={formData.content}
                       onChange={(content) => setFormData(prev => ({ ...prev, content }))}
@@ -561,7 +561,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
                   value={formData.tag_names}
                   onChange={(e) => setFormData(prev => ({ ...prev, tag_names: e.target.value }))}
                   placeholder="e.g., tech, future, web3"
-                  className="h-14 text-base border-2 border-cornflower-200/50 dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 transition-all bg-cornflower-50/30 dark:bg-black/30 text-cornflower-950 dark:text-cornflower-50"
+                  className="h-14 text-base border-2 border-border dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 transition-all bg-background dark:bg-black/30 text-foreground dark:text-cornflower-50"
                 />
               </div>
 
@@ -573,14 +573,14 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-cornflower-50/50 dark:bg-cornflower-500/5 rounded-[2rem] p-6 border border-cornflower-200/50 dark:border-cornflower-500/10 backdrop-blur-sm">
+              <div className="bg-muted/40 dark:bg-cornflower-500/5 rounded-[2rem] p-6 border border-border dark:border-cornflower-500/10 backdrop-blur-sm">
                 <div className="flex items-center justify-between">
                   <div>
                     <Label htmlFor="featured" className="text-sm font-black text-cornflower-950 dark:text-cornflower-50 flex items-center gap-2 uppercase tracking-wider">
                       <Star className="w-4 h-4 text-cornflower-500" />
                       Priority Post
                     </Label>
-                    <p className="text-xs text-cornflower-700/60 dark:text-cornflower-300/60 mt-1 font-bold">Featured posts appear at the top</p>
+                    <p className="text-xs text-muted-foreground dark:text-cornflower-300/60 mt-1 font-bold">Featured posts appear at the top</p>
                   </div>
                   <Switch
                     id="featured"
@@ -591,14 +591,14 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
                 </div>
               </div>
 
-              <div className="bg-cornflower-50/50 dark:bg-cornflower-500/5 rounded-[2rem] p-6 border border-cornflower-200/50 dark:border-cornflower-500/10 backdrop-blur-sm">
+              <div className="bg-muted/40 dark:bg-cornflower-500/5 rounded-[2rem] p-6 border border-border dark:border-cornflower-500/10 backdrop-blur-sm">
                 <div className="flex items-center justify-between">
                   <div>
                     <Label htmlFor="is_visible" className="text-sm font-black text-cornflower-950 dark:text-cornflower-50 flex items-center gap-2 uppercase tracking-wider">
                       <Eye className="w-4 h-4 text-cornflower-400" />
                       Broadcast Status
                     </Label>
-                    <p className="text-xs text-cornflower-700/60 dark:text-cornflower-300/60 mt-1 font-bold">Controls public visibility</p>
+                    <p className="text-xs text-muted-foreground dark:text-cornflower-300/60 mt-1 font-bold">Controls public visibility</p>
                   </div>
                   <Switch
                     id="is_visible"

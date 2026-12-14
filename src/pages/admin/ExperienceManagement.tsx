@@ -393,9 +393,9 @@ export default function ExperienceManagement() {
       <div className="min-h-screen bg-transparent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           
-          {/* Enhanced Header Section - Cyberpunk cornflower */}
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-r from-cornflower-50 via-cornflower-50/50 to-white dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 border border-cornflower-200/50 dark:border-cornflower-500/10 mb-10 shadow-sm">
-            <div className="absolute inset-0 bg-gradient-to-r from-cornflower-500/5 to-transparent"></div>
+          {/* Enhanced Header Section */}
+          <div className="relative overflow-hidden rounded-[2.5rem] bg-card dark:bg-gradient-to-r dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 border border-border dark:border-cornflower-500/10 mb-10 shadow-sm">
+            <div className="hidden dark:block absolute inset-0 bg-gradient-to-r from-cornflower-500/5 to-transparent"></div>
             <div className="relative px-8 py-10">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="flex items-center space-x-5">

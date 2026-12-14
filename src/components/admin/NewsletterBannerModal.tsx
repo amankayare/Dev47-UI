@@ -339,7 +339,7 @@ export function NewsletterBannerModal({
             {/* Preview Container — Adapts to Selected Mode */}
             {formData.banner_type === 'form' && (
               <div className="relative overflow-hidden rounded-2xl bg-background border border-border/60 p-5 shadow-inner">
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-purple-500/5 pointer-events-none" />
+                <div className="hidden dark:block absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-purple-500/5 pointer-events-none" />
                 <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                   <div className="flex gap-3 items-start max-w-md">
                     <div className="p-2 rounded-xl bg-cyan-500/20 text-cyan-400 mt-0.5 shrink-0">
@@ -498,7 +498,7 @@ export function NewsletterBannerModal({
           </div>
 
           {/* ── Visibility Toggle Switch ── */}
-          <div className="flex items-center justify-between p-4 rounded-2xl bg-cornflower-500/5 dark:bg-black/30 border border-cornflower-200/50 dark:border-cornflower-500/15">
+          <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/40 dark:bg-black/30 border border-border dark:border-cornflower-500/15">
             <div className="space-y-0.5">
               <Label className="text-sm font-bold text-foreground">Banner Visibility</Label>
               <p className="text-xs text-muted-foreground">

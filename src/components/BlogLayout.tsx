@@ -814,8 +814,8 @@ export default function BlogLayout({
 
               {/* Advertisement Block */}
               {showAds && (
-                <div className="rounded-2xl border border-border/50 bg-card/40 backdrop-blur-md p-6 shadow-sm relative overflow-hidden group cursor-pointer transition-all hover:border-cyan-500/30 hover:shadow-lg mt-2">
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-blue-500/5 pointer-events-none group-hover:from-cyan-500/10 transition-colors duration-500" />
+                <div className="rounded-2xl border border-border/70 dark:border-border/50 bg-card dark:bg-card/40 backdrop-blur-md p-6 shadow-sm relative overflow-hidden group cursor-pointer transition-all hover:border-cyan-500/30 hover:shadow-lg mt-2">
+                  <div className="hidden dark:block absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-blue-500/5 pointer-events-none group-hover:from-cyan-500/10 transition-colors duration-500" />
                   <div className="absolute top-3 right-3 z-10">
                     <span className="text-[9px] uppercase tracking-widest text-muted-foreground/40 font-bold border border-border/50 px-1.5 py-0.5 rounded backdrop-blur-sm">Ad</span>
                   </div>
@@ -1280,9 +1280,9 @@ function BlogSidebar({
 
       {/* Advertisement Block */}
       {showAds && (
-        <div className="rounded-2xl border border-border/50 bg-card/40 backdrop-blur-md p-6 shadow-sm relative overflow-hidden group cursor-pointer transition-all hover:border-cyan-500/30 hover:shadow-lg">
-          {/* Subtle Gradient Background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-blue-500/5 pointer-events-none group-hover:from-cyan-500/10 transition-colors duration-500" />
+        <div className="rounded-2xl border border-border/70 dark:border-border/50 bg-card dark:bg-card/40 backdrop-blur-md p-6 shadow-sm relative overflow-hidden group cursor-pointer transition-all hover:border-cyan-500/30 hover:shadow-lg">
+          {/* Subtle Gradient Background (dark mode only) */}
+          <div className="hidden dark:block absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-blue-500/5 pointer-events-none group-hover:from-cyan-500/10 transition-colors duration-500" />
           
           <div className="absolute top-3 right-3 z-10">
             <span className="text-[9px] uppercase tracking-widest text-muted-foreground/40 font-bold border border-border/50 px-1.5 py-0.5 rounded backdrop-blur-sm">Ad</span>

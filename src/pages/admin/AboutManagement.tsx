@@ -133,9 +133,9 @@ export default function AboutManagement() {
   return (
     <div className="min-h-screen overflow-x-hidden">
       <AdminLayout title="Manage About Information">
-        {/* Professional Header Section - Cyberpunk cornflower */}
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-r from-cornflower-50 via-cornflower-50/50 to-white dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 border border-cornflower-200/50 dark:border-cornflower-500/10 mb-10 shadow-sm">
-          <div className="absolute inset-0 bg-gradient-to-r from-cornflower-500/5 to-transparent"></div>
+        {/* Header Section */}
+        <div className="relative overflow-hidden rounded-[2.5rem] bg-card dark:bg-gradient-to-r dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 border border-border dark:border-cornflower-500/10 mb-10 shadow-sm">
+          <div className="hidden dark:block absolute inset-0 bg-gradient-to-r from-cornflower-500/5 to-transparent"></div>
           <div className="relative px-8 py-10">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
               <div className="flex items-center space-x-5">
@@ -150,21 +150,21 @@ export default function AboutManagement() {
             </div>
  
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="bg-card/40 dark:bg-cornflower-500/5 rounded-3xl p-6 backdrop-blur-sm border border-cornflower-100/50 dark:border-cornflower-500/10">
+              <div className="bg-muted/40 dark:bg-cornflower-500/5 rounded-3xl p-6 backdrop-blur-sm border border-border dark:border-cornflower-500/10">
                 <div className="text-3xl font-black text-cornflower-600 dark:text-cornflower-400 mb-1">{about?.name ? '1' : '0'}</div>
-                <div className="text-cornflower-900/40 dark:text-cornflower-50/40 text-[10px] font-black uppercase tracking-widest">Active Core</div>
+                <div className="text-muted-foreground dark:text-cornflower-50/40 text-[10px] font-black uppercase tracking-widest">Active Core</div>
               </div>
-              <div className="bg-card/40 dark:bg-cornflower-500/5 rounded-3xl p-6 backdrop-blur-sm border border-cornflower-100/50 dark:border-cornflower-500/10">
+              <div className="bg-muted/40 dark:bg-cornflower-500/5 rounded-3xl p-6 backdrop-blur-sm border border-border dark:border-cornflower-500/10">
                 <div className="text-3xl font-black text-cornflower-600 dark:text-cornflower-400 mb-1">{about?.photo ? 'YES' : 'NO'}</div>
-                <div className="text-cornflower-900/40 dark:text-cornflower-50/40 text-[10px] font-black uppercase tracking-widest">Visual Hash</div>
+                <div className="text-muted-foreground dark:text-cornflower-50/40 text-[10px] font-black uppercase tracking-widest">Visual Hash</div>
               </div>
-              <div className="bg-card/40 dark:bg-cornflower-500/5 rounded-3xl p-6 backdrop-blur-sm border border-cornflower-100/50 dark:border-cornflower-500/10">
+              <div className="bg-muted/40 dark:bg-cornflower-500/5 rounded-3xl p-6 backdrop-blur-sm border border-border dark:border-cornflower-500/10">
                 <div className="text-3xl font-black text-cornflower-600 dark:text-cornflower-400 mb-1">{about?.cover_image ? 'YES' : 'NO'}</div>
-                <div className="text-cornflower-900/40 dark:text-cornflower-50/40 text-[10px] font-black uppercase tracking-widest">Environment Map</div>
+                <div className="text-muted-foreground dark:text-cornflower-50/40 text-[10px] font-black uppercase tracking-widest">Environment Map</div>
               </div>
-              <div className="bg-card/40 dark:bg-cornflower-500/5 rounded-3xl p-6 backdrop-blur-sm border border-cornflower-100/50 dark:border-cornflower-500/10">
+              <div className="bg-muted/40 dark:bg-cornflower-500/5 rounded-3xl p-6 backdrop-blur-sm border border-border dark:border-cornflower-500/10">
                 <div className="text-3xl font-black text-cornflower-600 dark:text-cornflower-400 mb-1">{about?.social_links ? Object.keys(about.social_links).length : 0}</div>
-                <div className="text-cornflower-900/40 dark:text-cornflower-50/40 text-[10px] font-black uppercase tracking-widest">External Links</div>
+                <div className="text-muted-foreground dark:text-cornflower-50/40 text-[10px] font-black uppercase tracking-widest">External Links</div>
               </div>
             </div>
           </div>
@@ -328,7 +328,7 @@ export default function AboutManagement() {
                 </CardHeader>
                 <CardContent className="p-8">
                   <div className="space-y-4 sm:space-y-6">
-                    <div className="bg-gradient-to-r from-cornflower-50 to-cornflower-100 dark:from-cornflower-950 dark:to-cornflower-900 p-4 sm:p-6 rounded-lg">
+                    <div className="bg-muted/40 dark:bg-gradient-to-r dark:from-cornflower-950 dark:to-cornflower-900 border border-border dark:border-transparent p-4 sm:p-6 rounded-lg">
                       <h3 className="font-bold text-xl text-cornflower-950 dark:text-cornflower-50">{decodeHtmlEntities(about.name)}</h3>
                       {about.headline && <p className="text-cornflower-700/70 dark:text-cornflower-300/70 mt-1">{decodeHtmlEntities(about.headline)}</p>}
                     </div>

@@ -246,9 +246,9 @@ export default function ProjectsManagement() {
       <div className="min-h-screen bg-transparent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           
-          {/* Enhanced Header Section - Cyberpunk cornflower */}
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-r from-cornflower-50 via-cornflower-50/50 to-white dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 border border-cornflower-200/50 dark:border-cornflower-500/10 mb-10 shadow-sm">
-            <div className="absolute inset-0 bg-gradient-to-r from-cornflower-500/5 to-transparent"></div>
+          {/* Enhanced Header Section */}
+          <div className="relative overflow-hidden rounded-[2.5rem] bg-card dark:bg-gradient-to-r dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 border border-border dark:border-cornflower-500/10 mb-10 shadow-sm">
+            <div className="hidden dark:block absolute inset-0 bg-gradient-to-r from-cornflower-500/5 to-transparent"></div>
             <div className="relative px-8 py-10">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="flex items-center space-x-5">
@@ -308,7 +308,7 @@ export default function ProjectsManagement() {
                       value={formData.title}
                       onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
                       required
-                      className="h-14 border-2 border-cornflower-200/50 dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 transition-all bg-cornflower-50/30 dark:bg-black/30 backdrop-blur-md text-cornflower-950 dark:text-cornflower-50"
+                      className="h-14 border-2 border-border dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 transition-all bg-background dark:bg-black/30 backdrop-blur-md text-foreground dark:text-cornflower-50"
                     />
                   </div>
                   <div className="space-y-3">
@@ -317,7 +317,7 @@ export default function ProjectsManagement() {
                       id="project_type"
                       value={formData.project_type}
                       onChange={(e) => setFormData(prev => ({ ...prev, project_type: e.target.value }))}
-                      className="h-14 border-2 border-cornflower-200/50 dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 transition-all bg-cornflower-50/30 dark:bg-black/30 backdrop-blur-md text-cornflower-950 dark:text-cornflower-50"
+                      className="h-14 border-2 border-border dark:border-cornflower-500/20 rounded-2xl focus:border-cornflower-500 transition-all bg-background dark:bg-black/30 backdrop-blur-md text-foreground dark:text-cornflower-50"
                     />
                   </div>
                 </div>
@@ -434,7 +434,7 @@ export default function ProjectsManagement() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="flex items-center space-x-4 p-6 bg-cornflower-50/50 dark:bg-cornflower-500/5 rounded-[2rem] border border-cornflower-200/50 dark:border-cornflower-500/10 backdrop-blur-sm">
+                  <div className="flex items-center space-x-4 p-6 bg-muted/40 dark:bg-cornflower-500/5 rounded-[2rem] border border-border dark:border-cornflower-500/10 backdrop-blur-sm">
                     <Switch
                       id="is_visible"
                       checked={formData.is_visible}
@@ -443,7 +443,7 @@ export default function ProjectsManagement() {
                     />
                     <Label htmlFor="is_visible" className="text-sm font-black text-cornflower-900 dark:text-cornflower-50 uppercase tracking-widest">Public Access</Label>
                   </div>
-                  <div className="flex items-center space-x-4 p-6 bg-cornflower-900/5 dark:bg-cornflower-500/10 rounded-[2rem] border border-cornflower-200/50 dark:border-cornflower-500/10 backdrop-blur-sm">
+                  <div className="flex items-center space-x-4 p-6 bg-muted/40 dark:bg-cornflower-500/10 rounded-[2rem] border border-border dark:border-cornflower-500/10 backdrop-blur-sm">
                     <Switch
                       id="is_featured"
                       checked={formData.is_featured}
