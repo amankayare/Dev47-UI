@@ -621,7 +621,7 @@ export default function BlogLayout({
             {/* Broad Vertical Boundary Line */}
             <div className="absolute right-0 top-0 bottom-0 w-[4px] bg-gradient-to-b from-indigo-500/0 via-indigo-500/15 to-indigo-500/0 rounded-full hidden lg:block" />
 
-            <div className="sticky top-24 flex flex-col gap-6">
+            <div className="flex flex-col gap-6">
               {/* Quick Links Block */}
               <div className="rounded-2xl border border-border/50 bg-card/40 backdrop-blur-md p-6 shadow-sm">
                 <div className="flex items-center gap-3 mb-6">

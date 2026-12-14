@@ -1230,7 +1230,7 @@ export default function BlogHome() {
 
             {/* Right Column (Sidebar) */}
             <aside className="w-full lg:w-[280px] xl:w-[320px] flex-shrink-0">
-              <div className="sticky top-24 space-y-8">
+              <div className="space-y-8">
                 {/* Futuristic Tags Card Filter */}
                 <div className="rounded-2xl border border-border/50 bg-card/40 backdrop-blur-md p-6 shadow-sm">
                   <div className="flex items-center gap-3 mb-6">
