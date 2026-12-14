@@ -1402,29 +1402,29 @@ export default function AdminDashboard() {
               </div>
 
               {/* Newsletter Banner Dynamic Management */}
-              <Card className="admin-content-card relative overflow-hidden rounded-[2.5rem] border border-border dark:border-cornflower-500/15 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 shadow-lg">
-                <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-8">
+              <Card className="admin-content-card relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] border border-border dark:border-cornflower-500/15 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 shadow-lg">
+                <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-5 sm:p-8">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                      <div className="p-3 bg-cyan-500/10 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 rounded-2xl shadow-sm border border-cyan-500/20">
+                    <CardTitle className="flex items-start sm:items-center gap-3 text-lg sm:text-xl font-black text-cornflower-950 dark:text-cornflower-50 min-w-0">
+                      <div className="p-3 bg-cyan-500/10 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 rounded-2xl shadow-sm border border-cyan-500/20 shrink-0">
                         <Mail className="h-6 w-6" />
                       </div>
-                      <div>
-                        <span>Dev47 Promotional Banner</span>
-                        <div className="flex items-center gap-2 mt-1">
+                      <div className="min-w-0 flex-1">
+                        <span className="block">Dev47 Promotional Banner</span>
+                        <div className="flex flex-wrap items-center gap-2 mt-2">
                           <Badge
                             variant="secondary"
-                            className={
+                            className={`whitespace-nowrap shrink-0 ${
                               bannerSettings?.is_visible ?? true
                                 ? "bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5"
                                 : "bg-muted text-muted-foreground border border-border text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5"
-                            }
+                            }`}
                           >
                             {bannerSettings?.is_visible ?? true ? "● Visible to Public" : "○ Hidden from Public"}
                           </Badge>
                           <Badge
                             variant="outline"
-                            className="bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5"
+                            className="whitespace-nowrap shrink-0 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5"
                           >
                             {bannerSettings?.banner_type === 'html'
                               ? 'Custom HTML'
@@ -1437,7 +1437,7 @@ export default function AdminDashboard() {
                     </CardTitle>
 
                     {/* Toggle Switch */}
-                    <div className="flex items-center gap-3 bg-muted/50 dark:bg-black/30 px-5 py-3 rounded-2xl border border-border dark:border-cornflower-500/15">
+                    <div className="flex items-center justify-between sm:justify-start gap-3 bg-muted/50 dark:bg-black/30 px-4 sm:px-5 py-3 rounded-2xl border border-border dark:border-cornflower-500/15 shrink-0">
                       <span className="text-xs font-black uppercase tracking-wider text-cornflower-900 dark:text-cornflower-100">
                         {bannerSettings?.is_visible ?? true ? "Visible" : "Hidden"}
                       </span>
@@ -1453,18 +1453,18 @@ export default function AdminDashboard() {
                     Control the promotional newsletter banner displayed across the Blog Home page (/blogs). When toggled off, the banner is hidden for all website visitors.
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="p-8">
-                  <div className="p-5 rounded-2xl bg-muted/40 border border-border dark:bg-cyan-950/20 dark:border-cyan-500/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                    <div className="space-y-1">
+                <CardContent className="p-5 sm:p-8">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-muted/40 border border-border dark:bg-cyan-950/20 dark:border-cyan-500/10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                    <div className="space-y-1 min-w-0 flex-1">
                       <div className="text-xs font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
                         Live Preview ({bannerSettings?.banner_type === 'html' ? 'Custom HTML' : bannerSettings?.banner_type === 'image' ? 'Image Banner' : 'Newsletter Form'})
                       </div>
                       {bannerSettings?.banner_type === 'html' ? (
-                        <div className="font-mono text-xs text-muted-foreground line-clamp-1 max-w-2xl bg-black/30 px-2 py-1 rounded">
+                        <div className="font-mono text-xs text-muted-foreground line-clamp-1 max-w-2xl bg-black/30 px-2 py-1 rounded break-all">
                           {bannerSettings.html_content ? bannerSettings.html_content.slice(0, 120) + '...' : 'Custom HTML markup'}
                         </div>
                       ) : bannerSettings?.banner_type === 'image' ? (
-                        <div className="text-xs text-muted-foreground line-clamp-1 max-w-2xl">
+                        <div className="text-xs text-muted-foreground line-clamp-1 max-w-2xl break-all">
                           <span className="font-semibold text-foreground">Image:</span> {bannerSettings.image_url || 'No image URL set'} · Position: {bannerSettings.image_position_x ?? 50}%, {bannerSettings.image_position_y ?? 50}% ({Math.round((bannerSettings.image_scale || 1) * 100)}% zoom)
                         </div>
                       ) : (
@@ -1478,28 +1478,28 @@ export default function AdminDashboard() {
                         </>
                       )}
                     </div>
-                    <div className="flex items-center gap-2 w-full md:w-auto">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 w-full lg:w-auto shrink-0">
                       <Button
                         variant="default"
                         size="sm"
                         onClick={() => setSubscribersModalOpen(true)}
-                        className="rounded-full text-xs font-bold uppercase tracking-wider px-4 bg-gradient-to-r from-cyan-600 to-blue-600 text-white hover:from-cyan-500 hover:to-blue-500 gap-1.5 shadow-sm"
+                        className="w-full sm:w-auto justify-center rounded-full text-xs font-bold uppercase tracking-wider px-4 bg-gradient-to-r from-cyan-600 to-blue-600 text-white hover:from-cyan-500 hover:to-blue-500 gap-1.5 shadow-sm"
                       >
-                        <Users className="w-3.5 h-3.5" /> Subscribers & Broadcast
+                        <Users className="w-3.5 h-3.5 shrink-0" /> Subscribers & Broadcast
                       </Button>
                       <Button
                         variant="outline"
                         size="sm"
                         onClick={() => setBannerModalOpen(true)}
-                        className="rounded-full text-xs font-bold uppercase tracking-wider px-4 border-cornflower-200 dark:border-cornflower-500/30 gap-1.5 bg-white/50 dark:bg-black/20 hover:bg-cornflower-500/10"
+                        className="w-full sm:w-auto justify-center rounded-full text-xs font-bold uppercase tracking-wider px-4 border-cornflower-200 dark:border-cornflower-500/30 gap-1.5 bg-white/50 dark:bg-black/20 hover:bg-cornflower-500/10"
                       >
-                        <Edit className="w-3.5 h-3.5" /> Edit Banner
+                        <Edit className="w-3.5 h-3.5 shrink-0" /> Edit Banner
                       </Button>
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={() => window.open('/blogs', '_blank')}
-                        className="rounded-full text-xs font-bold uppercase tracking-wider px-4 hover:bg-cornflower-500/10"
+                        className="w-full sm:w-auto justify-center rounded-full text-xs font-bold uppercase tracking-wider px-4 hover:bg-cornflower-500/10"
                       >
                         View on Blog ↗
                       </Button>
