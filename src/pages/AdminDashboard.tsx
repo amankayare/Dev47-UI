@@ -75,22 +75,10 @@ export default function AdminDashboard() {
   const [subscribersModalOpen, setSubscribersModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('dev47_admin_sidebar_collapsed') === 'true';
-    } catch {
-      return false;
-    }
-  });
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(true);
 
   const toggleSidebar = () => {
-    setSidebarCollapsed((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem('dev47_admin_sidebar_collapsed', String(next));
-      } catch {}
-      return next;
-    });
+    setSidebarCollapsed((prev) => !prev);
   };
 
   // Delete confirmation setup for messages
@@ -456,7 +444,7 @@ export default function AdminDashboard() {
         <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
           {/* Left Column: Collapsible Vertical Navigation Sidebar */}
           <aside
-            className={`w-full shrink-0 space-y-6 lg:sticky lg:top-24 transition-[width] duration-300 ${
+            className={`w-full shrink-0 space-y-6 lg:sticky lg:top-24 lg:z-30 transition-[width] duration-300 ${
               sidebarCollapsed ? 'lg:w-[84px]' : 'lg:w-[320px] xl:w-[350px]'
             }`}
           >
