@@ -34,7 +34,17 @@ interface Blog {
   quick_links?: Array<{ title: string; url: string }>;
 }
 
-export default function BlogsManagement({ isWriterMode, embedded = false }: { isWriterMode?: boolean; embedded?: boolean } = {}) {
+export default function BlogsManagement({
+  isWriterMode,
+  embedded = false,
+  onCreateNew,
+  onEditBlog,
+}: {
+  isWriterMode?: boolean;
+  embedded?: boolean;
+  onCreateNew?: () => void;
+  onEditBlog?: (blogId: number) => void;
+} = {}) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [location, setLocation] = useLocation();
@@ -236,6 +246,10 @@ export default function BlogsManagement({ isWriterMode, embedded = false }: { is
   });
 
   const handleEdit = (blog: Blog) => {
+    if (onEditBlog) {
+      onEditBlog(blog.id);
+      return;
+    }
     setLocation(isWriterRoute ? `/writer/blogs/edit/${blog.id}` : `/admin/blogs/edit/${blog.id}`);
   };
 
@@ -327,7 +341,13 @@ export default function BlogsManagement({ isWriterMode, embedded = false }: { is
 
                   <Button 
                     className="w-full sm:w-auto justify-center bg-cornflower-600 hover:bg-cornflower-700 dark:bg-cornflower-500 dark:hover:bg-cornflower-600 text-white shadow-sm dark:shadow-xl dark:shadow-cornflower-500/20 transition-all duration-300 px-6 sm:px-8 py-4 sm:py-6 h-auto text-xs sm:text-sm font-black uppercase tracking-widest rounded-full border-0 transform hover:scale-[1.02] active:scale-95" 
-                    onClick={() => setLocation(isWriterRoute ? '/writer/blogs/new' : '/admin/blogs/new')}
+                    onClick={() => {
+                      if (onCreateNew) {
+                        onCreateNew();
+                        return;
+                      }
+                      setLocation(isWriterRoute ? '/writer/blogs/new' : '/admin/blogs/new');
+                    }}
                   >
                     <Plus className="w-4 h-4 sm:w-5 sm:h-5 mr-2 shrink-0" />
                     Create New Post
@@ -455,7 +475,13 @@ export default function BlogsManagement({ isWriterMode, embedded = false }: { is
               Your digital logbook is empty. Initialize your first transmission to the network.
             </p>
             <Button 
-              onClick={() => setLocation(isWriterRoute ? '/writer/blogs/new' : '/admin/blogs/new')}
+              onClick={() => {
+                if (onCreateNew) {
+                  onCreateNew();
+                  return;
+                }
+                setLocation(isWriterRoute ? '/writer/blogs/new' : '/admin/blogs/new');
+              }}
               className="bg-cornflower-600 hover:bg-cornflower-700 dark:bg-cornflower-500 dark:hover:bg-cornflower-600 text-white px-10 py-6 rounded-full font-black uppercase tracking-widest text-xs shadow-xl shadow-cornflower-500/30 transition-all duration-300 transform hover:scale-105 border-0"
             >
               <Plus className="w-5 h-5 mr-2" />

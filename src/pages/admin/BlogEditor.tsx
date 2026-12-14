@@ -54,8 +54,19 @@ interface BlogFormData {
   quick_links: Array<{ title: string; url: string }>;
 }
 
-export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } = {}) {
-  const { id } = useParams<{ id?: string }>();
+export default function BlogEditor({
+  isWriterMode,
+  embedded = false,
+  blogId,
+  onDone,
+}: {
+  isWriterMode?: boolean;
+  embedded?: boolean;
+  blogId?: string | number | null;
+  onDone?: () => void;
+} = {}) {
+  const { id: routeId } = useParams<{ id?: string }>();
+  const id = blogId !== undefined && blogId !== null ? String(blogId) : routeId;
   const isEditing = !!id;
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -63,7 +74,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
 
   const [currentUser] = useState<any>(() => getCurrentUser());
   const isAdmin = Boolean(currentUser?.is_admin || currentUser?.role === 'admin');
-  const isWriterRoute = Boolean(isWriterMode || location.startsWith('/writer') || !isAdmin);
+  const isWriterRoute = Boolean(!embedded && (isWriterMode || location.startsWith('/writer') || !isAdmin));
   
   const [formData, setFormData] = useState<BlogFormData>({
     title: '',
@@ -183,6 +194,14 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
         sessionStorage.removeItem(draftStorageKey);
       } catch {}
       queryClient.invalidateQueries({ queryKey: ['/api/blogs/admin'] });
+      if (embedded && onDone) {
+        toast({
+          title: 'Blog created',
+          description: 'Your blog post has been saved and published cleanly.',
+        });
+        onDone();
+        return;
+      }
       triggerRedirectTransition({
         mode: 'redirect',
         variant: 'success',
@@ -210,6 +229,14 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
         sessionStorage.removeItem(draftStorageKey);
       } catch {}
       queryClient.invalidateQueries({ queryKey: ['/api/blogs/admin'] });
+      if (embedded && onDone) {
+        toast({
+          title: 'Blog updated',
+          description: 'Your blog changes have been saved successfully.',
+        });
+        onDone();
+        return;
+      }
       triggerRedirectTransition({
         mode: 'redirect',
         variant: 'success',
@@ -329,6 +356,13 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
     : { title: isEditing ? "Edit Transmission" : "New Transmission", backTo: "/admin#content/blogs", allowWriter: true };
 
   if (isEditing && isLoadingBlog) {
+    if (embedded) {
+      return (
+        <div className="flex items-center justify-center min-h-[40vh]">
+          <div className="w-10 h-10 border-4 border-cornflower-500 border-t-transparent rounded-full animate-spin"></div>
+        </div>
+      );
+    }
     return (
       <Layout {...layoutProps}>
         <div className="flex items-center justify-center min-h-[60vh]">
@@ -338,19 +372,18 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
     );
   }
 
-  return (
-    <Layout {...layoutProps}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8 flex items-center justify-between">
+  const content = (
+    <div className="space-y-6">
+        <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <h1 className="text-2xl font-black text-cornflower-950 dark:text-cornflower-50 uppercase tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-black text-cornflower-950 dark:text-cornflower-50 uppercase tracking-tight">
               {isEditing ? 'Edit Transmission' : 'New Transmission'}
             </h1>
           </div>
         </div>
 
-        <Card className="shadow-2xl border-0 bg-card/70 dark:bg-background/60 backdrop-blur-md rounded-3xl overflow-hidden">
-          <CardHeader className="p-8 sm:p-10 border-b border-cornflower-200/50 dark:border-cornflower-500/10">
+        <Card className="shadow-xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-background/60 backdrop-blur-md rounded-3xl overflow-hidden">
+          <CardHeader className="p-5 sm:p-8 border-b border-cornflower-200/50 dark:border-cornflower-500/10">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-cornflower-500/10 dark:bg-cornflower-500/20 rounded-xl flex items-center justify-center shadow-inner">
                 {isEditing ? <Save className="w-6 h-6 text-cornflower-600 dark:text-cornflower-300" /> : <Plus className="w-6 h-6 text-cornflower-600 dark:text-cornflower-300" />}
@@ -614,8 +647,14 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
               <Button 
                 type="button" 
                 variant="outline" 
-                onClick={() => setLocation(isWriterRoute ? '/writer/blogs' : '/admin#content/blogs')}
-                className="px-10 py-7 rounded-full border-2 border-cornflower-200 text-cornflower-700 hover:bg-cornflower-50 dark:border-cornflower-500/20 dark:text-cornflower-300 dark:hover:bg-cornflower-500/10 transition-all font-black uppercase tracking-widest text-[10px]"
+                onClick={() => {
+                  if (embedded && onDone) {
+                    onDone();
+                    return;
+                  }
+                  setLocation(isWriterRoute ? '/writer/blogs' : '/admin#content/blogs');
+                }}
+                className="px-6 sm:px-10 py-5 sm:py-7 rounded-full border-2 border-cornflower-200 text-cornflower-700 hover:bg-cornflower-50 dark:border-cornflower-500/20 dark:text-cornflower-300 dark:hover:bg-cornflower-500/10 transition-all font-black uppercase tracking-widest text-[10px]"
               >
                 Abort
               </Button>
@@ -636,7 +675,6 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
             </div>
           </form>
         </Card>
-      </div>
 
       <ConfirmDialog
         open={showPromoteConfirm}
@@ -660,6 +698,16 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
         onConfirm={categoryDeleteConfirmation.confirmDelete}
         isLoading={categoryDeleteMutation.isPending}
       />
+    </div>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <Layout {...layoutProps}>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {content}
+      </div>
     </Layout>
   );
 }

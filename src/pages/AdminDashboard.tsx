@@ -63,6 +63,7 @@ interface ContactMessage {
 
 const ProjectsManagement = lazy(() => import('@/pages/admin/ProjectsManagement'));
 const BlogsManagement = lazy(() => import('@/pages/admin/BlogsManagement'));
+const BlogEditor = lazy(() => import('@/pages/admin/BlogEditor'));
 const AboutManagement = lazy(() => import('@/pages/admin/AboutManagement'));
 const CertificationsManagement = lazy(() => import('@/pages/admin/CertificationsManagement'));
 const ExperienceManagement = lazy(() => import('@/pages/admin/ExperienceManagement'));
@@ -105,6 +106,8 @@ export default function AdminDashboard() {
   const [subscribersModalOpen, setSubscribersModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
   const [activeContentModule, setActiveContentModule] = useState<ContentModuleId | null>(null);
+  const [blogSubView, setBlogSubView] = useState<'list' | 'new' | 'edit'>('list');
+  const [editingBlogId, setEditingBlogId] = useState<string | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(true);
 
@@ -137,7 +140,28 @@ export default function AdminDashboard() {
       if (hash === 'content') {
         setActiveTab('content');
         setActiveContentModule(null);
+        setBlogSubView('list');
+        setEditingBlogId(null);
         return;
+      }
+
+      if (hash === 'content/blogs/new') {
+        setActiveTab('content');
+        setActiveContentModule('blogs');
+        setBlogSubView('new');
+        setEditingBlogId(null);
+        return;
+      }
+
+      if (hash.startsWith('content/blogs/edit/')) {
+        const blogId = hash.slice('content/blogs/edit/'.length);
+        if (blogId) {
+          setActiveTab('content');
+          setActiveContentModule('blogs');
+          setBlogSubView('edit');
+          setEditingBlogId(blogId);
+          return;
+        }
       }
 
       if (hash.startsWith('content/')) {
@@ -145,6 +169,8 @@ export default function AdminDashboard() {
         if (CONTENT_MODULES.some((m) => m.id === subModule)) {
           setActiveTab('content');
           setActiveContentModule(subModule);
+          setBlogSubView('list');
+          setEditingBlogId(null);
           return;
         }
       }
@@ -168,7 +194,18 @@ export default function AdminDashboard() {
   // Update URL hash when tab or embedded content module changes
   useEffect(() => {
     if (activeTab === 'content') {
-      const targetHash = activeContentModule ? `#content/${activeContentModule}` : '#content';
+      let targetHash = '#content';
+      if (activeContentModule === 'blogs') {
+        if (blogSubView === 'new') {
+          targetHash = '#content/blogs/new';
+        } else if (blogSubView === 'edit' && editingBlogId) {
+          targetHash = `#content/blogs/edit/${editingBlogId}`;
+        } else {
+          targetHash = '#content/blogs';
+        }
+      } else if (activeContentModule) {
+        targetHash = `#content/${activeContentModule}`;
+      }
       if (window.location.hash !== targetHash) {
         window.history.replaceState(null, '', targetHash);
       }
@@ -180,7 +217,7 @@ export default function AdminDashboard() {
       // Remove hash if on overview tab
       window.history.replaceState(null, '', window.location.pathname);
     }
-  }, [activeTab, activeContentModule]);
+  }, [activeTab, activeContentModule, blogSubView, editingBlogId]);
 
   useEffect(() => {
     // Check if user is logged in and is admin
@@ -606,6 +643,8 @@ export default function AdminDashboard() {
                           setActiveTab(item.id);
                           if (item.id === 'content') {
                             setActiveContentModule(null);
+                            setBlogSubView('list');
+                            setEditingBlogId(null);
                           }
                           setMobileNavOpen(false);
                         }}
@@ -1345,18 +1384,41 @@ export default function AdminDashboard() {
                     {/* Inline Content Module Switcher (Laptop & Mobile friendly) */}
                     <div className="rounded-2xl sm:rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl p-3 sm:p-4 shadow-sm space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => setActiveContentModule(null)}
-                          className="rounded-full text-xs font-bold gap-1.5 border-border hover:bg-muted"
-                        >
-                          <ArrowLeft className="w-3.5 h-3.5" />
-                          All Content
-                        </Button>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              setActiveContentModule(null);
+                              setBlogSubView('list');
+                              setEditingBlogId(null);
+                            }}
+                            className="rounded-full text-xs font-bold gap-1.5 border-border hover:bg-muted"
+                          >
+                            <ArrowLeft className="w-3.5 h-3.5" />
+                            All Content
+                          </Button>
+                          {activeContentModule === 'blogs' && blogSubView !== 'list' && (
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={() => {
+                                setBlogSubView('list');
+                                setEditingBlogId(null);
+                              }}
+                              className="rounded-full text-xs font-bold gap-1.5 border-border hover:bg-muted"
+                            >
+                              <ArrowLeft className="w-3.5 h-3.5" />
+                              All Blogs
+                            </Button>
+                          )}
+                        </div>
                         <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                           Content Atelier · {CONTENT_MODULES.find((m) => m.id === activeContentModule)?.label}
+                          {activeContentModule === 'blogs' && blogSubView === 'new' ? ' · New Post' : ''}
+                          {activeContentModule === 'blogs' && blogSubView === 'edit' ? ' · Edit Post' : ''}
                         </span>
                       </div>
 
@@ -1368,7 +1430,11 @@ export default function AdminDashboard() {
                             <button
                               key={mod.id}
                               type="button"
-                              onClick={() => setActiveContentModule(mod.id)}
+                              onClick={() => {
+                                setActiveContentModule(mod.id);
+                                setBlogSubView('list');
+                                setEditingBlogId(null);
+                              }}
                               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all border ${
                                 isSelected
                                   ? 'bg-cornflower-600 text-white border-cornflower-600 shadow-sm'
@@ -1392,7 +1458,38 @@ export default function AdminDashboard() {
                       }
                     >
                       {activeContentModule === 'projects' && <ProjectsManagement embedded />}
-                      {activeContentModule === 'blogs' && <BlogsManagement embedded />}
+                      {activeContentModule === 'blogs' && (
+                        blogSubView === 'new' ? (
+                          <BlogEditor
+                            embedded
+                            onDone={() => {
+                              setBlogSubView('list');
+                              setEditingBlogId(null);
+                            }}
+                          />
+                        ) : blogSubView === 'edit' && editingBlogId ? (
+                          <BlogEditor
+                            embedded
+                            blogId={editingBlogId}
+                            onDone={() => {
+                              setBlogSubView('list');
+                              setEditingBlogId(null);
+                            }}
+                          />
+                        ) : (
+                          <BlogsManagement
+                            embedded
+                            onCreateNew={() => {
+                              setEditingBlogId(null);
+                              setBlogSubView('new');
+                            }}
+                            onEditBlog={(id) => {
+                              setEditingBlogId(String(id));
+                              setBlogSubView('edit');
+                            }}
+                          />
+                        )
+                      )}
                       {activeContentModule === 'about' && <AboutManagement embedded />}
                       {activeContentModule === 'certifications' && <CertificationsManagement embedded />}
                       {activeContentModule === 'experience' && <ExperienceManagement embedded />}
