@@ -74,6 +74,7 @@ export default function AdminDashboard() {
   const [bannerModalOpen, setBannerModalOpen] = useState(false);
   const [subscribersModalOpen, setSubscribersModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
     try {
       return localStorage.getItem('dev47_admin_sidebar_collapsed') === 'true';
@@ -528,14 +529,44 @@ export default function AdminDashboard() {
 
             {/* Vertical Navigation Menu */}
             <div className="rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl p-3 shadow-sm space-y-1.5">
+              {/* Mobile Collapsible Header */}
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen((prev) => !prev)}
+                aria-expanded={mobileNavOpen}
+                aria-label="Toggle administration menu"
+                className="lg:hidden w-full flex items-center justify-between px-2.5 py-2 rounded-2xl hover:bg-muted/50 transition-colors text-left"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-muted-foreground">
+                    Administration
+                  </span>
+                  <Badge
+                    variant="secondary"
+                    className="text-[10px] font-bold bg-cornflower-500/10 text-cornflower-700 dark:text-cornflower-300 border border-cornflower-500/20 rounded-full px-2.5 py-0.5 truncate max-w-[140px]"
+                  >
+                    {navItems.find((n) => n.id === activeTab)?.label || 'Overview'}
+                  </Badge>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground shrink-0">
+                  {mobileNavOpen ? 'Hide' : 'Menu'}
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-200 ${
+                      mobileNavOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </span>
+              </button>
+
+              {/* Desktop Collapsible Header */}
               <div
-                className={`flex items-center px-2 py-1.5 ${
-                  sidebarCollapsed ? 'justify-between lg:justify-center' : 'justify-between'
+                className={`hidden lg:flex items-center px-2 py-1.5 ${
+                  sidebarCollapsed ? 'justify-center' : 'justify-between'
                 }`}
               >
                 <span
                   className={`px-1 text-[11px] font-black uppercase tracking-wider text-muted-foreground dark:text-cornflower-300/60 ${
-                    sidebarCollapsed ? 'lg:hidden' : ''
+                    sidebarCollapsed ? 'hidden' : ''
                   }`}
                 >
                   Administration
@@ -548,7 +579,7 @@ export default function AdminDashboard() {
                       size="icon"
                       onClick={toggleSidebar}
                       aria-label={sidebarCollapsed ? 'Expand sidebar menu' : 'Collapse sidebar menu'}
-                      className="hidden lg:inline-flex h-8 w-8 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted/70"
+                      className="inline-flex h-8 w-8 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted/70"
                     >
                       {sidebarCollapsed ? (
                         <PanelLeftOpen className="w-4 h-4" />
@@ -563,6 +594,7 @@ export default function AdminDashboard() {
                 </Tooltip>
               </div>
 
+              <div className={`${mobileNavOpen ? 'block' : 'hidden'} lg:block space-y-1.5 pt-1 lg:pt-0`}>
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeTab === item.id;
@@ -573,6 +605,7 @@ export default function AdminDashboard() {
                         type="button"
                         onClick={() => {
                           setActiveTab(item.id);
+                          setMobileNavOpen(false);
                           if (item.id === 'overview') {
                             window.history.replaceState(null, '', window.location.pathname);
                           } else {
@@ -657,11 +690,12 @@ export default function AdminDashboard() {
                   </Tooltip>
                 );
               })}
+              </div>
             </div>
 
             {/* Quick Portals Shortcuts */}
             <div
-              className={`rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl shadow-sm space-y-3 ${
+              className={`${mobileNavOpen ? 'block' : 'hidden'} lg:block rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl shadow-sm space-y-3 ${
                 sidebarCollapsed ? 'p-5 lg:p-3' : 'p-5'
               }`}
             >

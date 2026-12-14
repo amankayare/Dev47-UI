@@ -258,75 +258,79 @@ export default function BlogsManagement({ isWriterMode }: { isWriterMode?: boole
 
   return (
     <Layout {...layoutProps}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="space-y-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div className="space-y-8 sm:space-y-10">
           {/* Enhanced Header Section */}
-          <div className="bg-card dark:bg-gradient-to-r dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 rounded-3xl p-8 border border-border dark:border-cornflower-500/10 shadow-sm relative z-20 overflow-visible">
+          <div className="bg-card dark:bg-gradient-to-r dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 rounded-3xl p-5 sm:p-8 border border-border dark:border-cornflower-500/10 shadow-sm relative z-20 overflow-visible">
             <div className="hidden dark:block pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
               <div className="absolute -top-24 -right-24 w-64 h-64 bg-cornflower-500/5 rounded-full blur-3xl"></div>
             </div>
             
-            <div className="relative z-10 space-y-8">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="relative z-10 space-y-6 sm:space-y-8">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
                 <div className="space-y-2">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-cornflower-500 to-cornflower-700 rounded-xl flex items-center justify-center shadow-lg shadow-cornflower-500/20">
+                    <div className="w-10 h-10 bg-gradient-to-br from-cornflower-500 to-cornflower-700 rounded-xl flex items-center justify-center shadow-lg shadow-cornflower-500/20 shrink-0">
                       <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                       </svg>
                     </div>
-                    <h1 className="text-3xl font-black tracking-tight text-cornflower-900 dark:text-cornflower-50 drop-shadow-[0_0_10px_rgba(100, 149, 237,0.3)]">
+                    <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-cornflower-900 dark:text-cornflower-50 dark:drop-shadow-[0_0_10px_rgba(100,149,237,0.3)]">
                       {isWriterRoute ? "My Articles" : "Blog Management"}
                     </h1>
                   </div>
-                  <p className="text-cornflower-700/70 dark:text-cornflower-300/70 text-sm max-w-2xl leading-relaxed font-medium">
+                  <p className="text-muted-foreground dark:text-cornflower-300/70 text-sm max-w-2xl leading-relaxed font-medium">
                     {isWriterRoute
                       ? "Manage your personal transmissions to the digital frontier."
                       : "Manage transmissions across all writers on Dev47."}
                   </p>
                 </div>
                 
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 w-full md:w-auto">
                   {/* Quick Newsletter Banner Visibility Toggle - Admin Only */}
                   {isAdmin && !isWriterRoute && (
-                    <div className="flex items-center gap-3 bg-white/70 dark:bg-black/40 backdrop-blur-md px-4 py-2.5 rounded-full border border-cornflower-200/50 dark:border-cornflower-500/20 shadow-sm">
-                      <Mail className="w-4 h-4 text-cyan-500" />
-                      <span className="text-xs font-bold text-cornflower-900 dark:text-cornflower-100 whitespace-nowrap">
-                        Newsletter Banner:
-                      </span>
-                      <Badge
-                        variant="secondary"
-                        className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 ${
-                          bannerSettings?.is_visible ?? true
-                            ? "bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20"
-                            : "bg-muted text-muted-foreground border border-border"
-                        }`}
-                      >
-                        {bannerSettings?.is_visible ?? true ? "Visible" : "Hidden"}
-                      </Badge>
-                      <Switch
-                        checked={bannerSettings?.is_visible ?? true}
-                        disabled={toggleBannerMutation.isPending}
-                        onCheckedChange={(checked) => toggleBannerMutation.mutate(checked)}
-                        aria-label="Toggle newsletter banner visibility"
-                      />
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setBannerModalOpen(true)}
-                        className="h-7 px-2.5 text-xs font-bold text-cornflower-700 dark:text-cornflower-300 hover:bg-cornflower-500/10 rounded-full"
-                        title="Edit banner content"
-                      >
-                        <Edit className="w-3.5 h-3.5 mr-1" /> Edit
-                      </Button>
+                    <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2.5 sm:gap-3 w-full sm:w-auto bg-muted/40 dark:bg-black/40 backdrop-blur-md px-3.5 sm:px-4 py-2.5 rounded-2xl sm:rounded-full border border-border dark:border-cornflower-500/20 shadow-sm">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <Mail className="w-4 h-4 text-cyan-500 shrink-0" />
+                        <span className="text-xs font-bold text-cornflower-900 dark:text-cornflower-100 whitespace-nowrap">
+                          Newsletter Banner:
+                        </span>
+                        <Badge
+                          variant="secondary"
+                          className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 shrink-0 ${
+                            bannerSettings?.is_visible ?? true
+                              ? "bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20"
+                              : "bg-muted text-muted-foreground border border-border"
+                          }`}
+                        >
+                          {bannerSettings?.is_visible ?? true ? "Visible" : "Hidden"}
+                        </Badge>
+                      </div>
+                      <div className="flex items-center gap-2 ml-auto sm:ml-0 shrink-0">
+                        <Switch
+                          checked={bannerSettings?.is_visible ?? true}
+                          disabled={toggleBannerMutation.isPending}
+                          onCheckedChange={(checked) => toggleBannerMutation.mutate(checked)}
+                          aria-label="Toggle newsletter banner visibility"
+                        />
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => setBannerModalOpen(true)}
+                          className="h-7 px-2.5 text-xs font-bold text-cornflower-700 dark:text-cornflower-300 hover:bg-cornflower-500/10 rounded-full"
+                          title="Edit banner content"
+                        >
+                          <Edit className="w-3.5 h-3.5 mr-1" /> Edit
+                        </Button>
+                      </div>
                     </div>
                   )}
 
                   <Button 
-                    className="bg-cornflower-600 hover:bg-cornflower-700 dark:bg-cornflower-500 dark:hover:bg-cornflower-600 text-white shadow-xl shadow-cornflower-500/20 transition-all duration-300 px-8 py-6 font-black uppercase tracking-widest rounded-full border-0 transform hover:scale-105 active:scale-95" 
+                    className="w-full sm:w-auto justify-center bg-cornflower-600 hover:bg-cornflower-700 dark:bg-cornflower-500 dark:hover:bg-cornflower-600 text-white shadow-sm dark:shadow-xl dark:shadow-cornflower-500/20 transition-all duration-300 px-6 sm:px-8 py-4 sm:py-6 h-auto text-xs sm:text-sm font-black uppercase tracking-widest rounded-full border-0 transform hover:scale-[1.02] active:scale-95" 
                     onClick={() => setLocation(isWriterRoute ? '/writer/blogs/new' : '/admin/blogs/new')}
                   >
-                    <Plus className="w-5 h-5 mr-2" />
+                    <Plus className="w-4 h-4 sm:w-5 sm:h-5 mr-2 shrink-0" />
                     Create New Post
                   </Button>
                 </div>
