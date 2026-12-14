@@ -390,7 +390,7 @@ export default function BlogLayout({
 
                       {(currentUser.is_admin || currentUser.role === 'writer' || currentUser.is_writer) && (
                         <DropdownMenuItem
-                          onClick={() => setLocation(currentUser.is_admin ? '/admin#content/blogs/new' : '/writer/blogs/new')}
+                          onClick={() => setLocation(currentUser.is_admin ? '/admin#content/blogs/new' : '/profile?tab=writer-new')}
                           className="cursor-pointer rounded-xl hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 transition-colors p-2 font-medium"
                         >
                           <div className="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-500 mr-3 shadow-inner">
@@ -402,7 +402,7 @@ export default function BlogLayout({
 
                       {(currentUser.role === 'writer' || currentUser.is_writer) && !currentUser.is_admin && (
                         <DropdownMenuItem
-                          onClick={() => setLocation('/writer/blogs')}
+                          onClick={() => setLocation('/profile?tab=writer-blogs')}
                           className="cursor-pointer rounded-xl hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 transition-colors p-2 font-medium"
                         >
                           <div className="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-500 mr-3 shadow-inner">
@@ -530,7 +530,7 @@ export default function BlogLayout({
                       </div>
                       {(currentUser.is_admin || currentUser.role === 'writer' || currentUser.is_writer) && (
                         <DropdownMenuItem
-                          onClick={() => setLocation(currentUser.is_admin ? '/admin#content/blogs/new' : '/writer/blogs/new')}
+                          onClick={() => setLocation(currentUser.is_admin ? '/admin#content/blogs/new' : '/profile?tab=writer-new')}
                           className="cursor-pointer hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium"
                         >
                           <PenTool className="w-4 h-4 mr-2" />
@@ -539,7 +539,7 @@ export default function BlogLayout({
                       )}
                       {(currentUser.role === 'writer' || currentUser.is_writer) && !currentUser.is_admin && (
                         <DropdownMenuItem
-                          onClick={() => setLocation('/writer/blogs')}
+                          onClick={() => setLocation('/profile?tab=writer-blogs')}
                           className="cursor-pointer hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium"
                         >
                           <BookOpen className="w-4 h-4 mr-2" />

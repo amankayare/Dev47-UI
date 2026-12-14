@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { useLocation } from 'wouter';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useTheme } from '@/hooks/use-theme';
 import { 
   DropdownMenu,
@@ -27,7 +28,12 @@ import {
   MessageSquare,
   Bell,
   Sparkles,
-  PenTool
+  PenTool,
+  BookOpen,
+  ChevronDown,
+  ChevronRight,
+  PanelLeftClose,
+  PanelLeftOpen
 } from 'lucide-react';
 import { apiUrl } from '@/utils/api';
 import { useBookmarks } from '@/hooks/useBookmarks';
@@ -46,6 +52,17 @@ import {
   type ProfileTab,
 } from '@/components/profile/ProfileSections';
 
+const BlogsManagement = lazy(() => import('@/pages/admin/BlogsManagement'));
+const WriterBlogEditor = lazy(() => import('@/pages/writer/WriterBlogEditor'));
+
+type WorkspaceTab = ProfileTab | 'writer-blogs' | 'writer-new' | 'writer-edit';
+const ALL_WORKSPACE_TABS: WorkspaceTab[] = [
+  ...PROFILE_TAB_IDS,
+  'writer-blogs',
+  'writer-new',
+  'writer-edit',
+];
+
 interface UserProfileData {
   id: number;
   username: string;
@@ -61,19 +78,52 @@ export default function UserProfile() {
   const { theme, setTheme } = useTheme();
   const [, setLocation] = useLocation();
 
-  // Read initial tab from URL query parameter (e.g. /profile?tab=bookmarks)
-  const getInitialTab = (): ProfileTab => {
+  // Read initial tab from URL query parameter (e.g. /profile?tab=bookmarks or /profile?tab=writer-new)
+  const getInitialTab = (): WorkspaceTab => {
     try {
       const searchParams = new URLSearchParams(window.location.search);
-      const tabParam = searchParams.get('tab') as ProfileTab;
-      if (PROFILE_TAB_IDS.includes(tabParam)) {
+      const tabParam = searchParams.get('tab') as WorkspaceTab;
+      if (ALL_WORKSPACE_TABS.includes(tabParam)) {
         return tabParam;
       }
     } catch {}
     return 'profile';
   };
 
-  const [activeTab, setActiveTab] = useState<ProfileTab>(getInitialTab);
+  const getInitialBlogId = (): string | null => {
+    try {
+      const searchParams = new URLSearchParams(window.location.search);
+      return searchParams.get('blogId');
+    } catch {}
+    return null;
+  };
+
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(getInitialTab);
+  const [editingBlogId, setEditingBlogId] = useState<string | null>(getInitialBlogId);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(true);
+
+  const toggleSidebar = () => {
+    setSidebarCollapsed((prev) => !prev);
+  };
+
+  const openWriterBlogs = () => {
+    setEditingBlogId(null);
+    setActiveTab('writer-blogs');
+    setMobileNavOpen(false);
+  };
+
+  const openWriterNew = () => {
+    setEditingBlogId(null);
+    setActiveTab('writer-new');
+    setMobileNavOpen(false);
+  };
+
+  const openWriterEdit = (blogId: string) => {
+    setEditingBlogId(blogId);
+    setActiveTab('writer-edit');
+    setMobileNavOpen(false);
+  };
 
   // Bookmarks hook (used for sidebar count badge)
   const { bookmarks } = useBookmarks();
@@ -88,9 +138,41 @@ export default function UserProfile() {
       return;
     }
     if (isSessionAdmin) {
-      setLocation(`/admin#${activeTab}`);
+      const adminTarget =
+        activeTab === 'writer-blogs'
+          ? 'content/blogs'
+          : activeTab === 'writer-new'
+          ? 'content/blogs/new'
+          : activeTab === 'writer-edit' && editingBlogId
+          ? `content/blogs/edit/${editingBlogId}`
+          : activeTab;
+      setLocation(`/admin#${adminTarget}`);
     }
-  }, [token, currentSession, isSessionAdmin, activeTab, setLocation]);
+  }, [token, currentSession, isSessionAdmin, activeTab, editingBlogId, setLocation]);
+
+  // Keep URL query parameter synchronized when switching workspace tabs
+  useEffect(() => {
+    if (isSessionAdmin) return;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (activeTab === 'profile') {
+        params.delete('tab');
+        params.delete('blogId');
+      } else {
+        params.set('tab', activeTab);
+        if (activeTab === 'writer-edit' && editingBlogId) {
+          params.set('blogId', editingBlogId);
+        } else {
+          params.delete('blogId');
+        }
+      }
+      const nextSearch = params.toString();
+      const nextUrl = nextSearch ? `${window.location.pathname}?${nextSearch}` : window.location.pathname;
+      if (window.location.pathname + window.location.search !== nextUrl) {
+        window.history.replaceState(null, '', nextUrl);
+      }
+    } catch {}
+  }, [activeTab, editingBlogId, isSessionAdmin]);
 
   // Fetch user profile - strictly scoped to current user identity with 0 staleTime
   const { data: user, isLoading, error } = useQuery<UserProfileData>({
@@ -196,41 +278,173 @@ export default function UserProfile() {
   }
 
   // Navigation Items Definition for Scalable Vertical Menu
-  const navItems = [
+  const isWriter = Boolean(user.is_admin || user.role === 'writer' || user.is_writer);
+
+  const navItems: Array<{
+    id: WorkspaceTab;
+    label: string;
+    description: string;
+    icon: typeof User;
+    badge?: number | string;
+    comingSoon?: boolean;
+  }> = [
     {
-      id: 'profile' as ProfileTab,
+      id: 'profile',
       label: 'Profile Information',
       description: 'Personal details and email',
       icon: User,
     },
     {
-      id: 'security' as ProfileTab,
+      id: 'security',
       label: 'Security & Password',
       description: 'Password and credentials',
       icon: Lock,
     },
     {
-      id: 'bookmarks' as ProfileTab,
+      id: 'bookmarks',
       label: 'Read Later',
       description: 'Saved articles queue',
       icon: Bookmark,
       badge: bookmarks.length > 0 ? bookmarks.length : undefined,
     },
     {
-      id: 'activity' as ProfileTab,
+      id: 'activity',
       label: 'Activity & Comments',
       description: 'Your discussion history',
       icon: MessageSquare,
       comingSoon: true,
     },
     {
-      id: 'preferences' as ProfileTab,
+      id: 'preferences',
       label: 'Preferences',
       description: 'Notifications & digest',
       icon: Bell,
       comingSoon: true,
     },
   ];
+
+  const writerNavItems: Array<{
+    id: WorkspaceTab;
+    label: string;
+    description: string;
+    icon: typeof User;
+  }> = isWriter
+    ? [
+        {
+          id: 'writer-blogs',
+          label: 'My Articles',
+          description: 'Manage your articles & drafts',
+          icon: BookOpen,
+        },
+        {
+          id: 'writer-new',
+          label: 'New Post',
+          description: 'Compose a new article',
+          icon: PenTool,
+        },
+      ]
+    : [];
+
+  const allNavItems = [...navItems, ...writerNavItems];
+
+  const activeNavLabel =
+    activeTab === 'writer-edit'
+      ? 'Edit Article'
+      : allNavItems.find((n) => n.id === activeTab)?.label || 'Profile Information';
+
+  const renderSidebarNavItem = (item: {
+    id: WorkspaceTab;
+    label: string;
+    description: string;
+    icon: typeof User;
+    badge?: number | string;
+    comingSoon?: boolean;
+  }) => {
+    const Icon = item.icon;
+    const isActive =
+      activeTab === item.id ||
+      (item.id === 'writer-blogs' && activeTab === 'writer-edit');
+
+    return (
+      <Tooltip key={item.id}>
+        <TooltipTrigger asChild>
+          <button
+            type="button"
+            onClick={() => {
+              if (item.id === 'writer-blogs') {
+                openWriterBlogs();
+              } else if (item.id === 'writer-new') {
+                openWriterNew();
+              } else {
+                setEditingBlogId(null);
+                setActiveTab(item.id);
+                setMobileNavOpen(false);
+              }
+            }}
+            aria-label={item.label}
+            className={`w-full group flex items-center rounded-2xl transition-all duration-300 text-left border ${
+              sidebarCollapsed
+                ? 'justify-between p-3 lg:justify-center lg:p-2.5'
+                : 'justify-between p-3'
+            } ${
+              isActive
+                ? 'bg-muted/80 dark:bg-gradient-to-r dark:from-cyan-500/15 dark:to-blue-500/5 border-border dark:border-cyan-500/40 text-foreground shadow-sm dark:shadow-cyan-500/10 font-bold'
+                : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-accent/40'
+            }`}
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div
+                className={`relative p-2 rounded-xl transition-colors ${
+                  isActive
+                    ? 'bg-cyan-500 text-white shadow-sm'
+                    : 'bg-muted/50 text-muted-foreground group-hover:text-foreground group-hover:bg-muted'
+                }`}
+              >
+                <Icon className="w-4 h-4 flex-shrink-0" />
+                {sidebarCollapsed && item.badge !== undefined && (
+                  <span className="hidden lg:flex absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 items-center justify-center rounded-full text-[9px] font-black bg-cyan-500 text-black shadow-sm">
+                    {item.badge}
+                  </span>
+                )}
+              </div>
+              <div className={`min-w-0 ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
+                <div className="text-sm font-semibold truncate flex items-center gap-2">
+                  {item.label}
+                  {item.comingSoon && (
+                    <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-muted text-muted-foreground font-mono">
+                      Soon
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs text-muted-foreground/80 truncate font-normal">
+                  {item.description}
+                </p>
+              </div>
+            </div>
+
+            <div className={`flex items-center gap-2 flex-shrink-0 ml-2 ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
+              {item.badge !== undefined && (
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-cyan-500 text-black shadow-sm">
+                  {item.badge}
+                </span>
+              )}
+              <ChevronRight
+                className={`w-4 h-4 text-muted-foreground/40 transition-transform group-hover:translate-x-0.5 ${
+                  isActive ? 'text-cyan-500 opacity-100' : 'opacity-0 group-hover:opacity-100'
+                }`}
+              />
+            </div>
+          </button>
+        </TooltipTrigger>
+        {sidebarCollapsed && (
+          <TooltipContent side="right" className="hidden lg:block">
+            <div className="font-bold">{item.label}</div>
+            <div className="text-xs text-muted-foreground">{item.description}</div>
+          </TooltipContent>
+        )}
+      </Tooltip>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-background hero-squares">
@@ -307,46 +521,46 @@ export default function UserProfile() {
           </p>
         </div>
 
-        {/* Mobile Horizontal Pill Selector */}
-        <div className="lg:hidden mb-6 flex gap-2 overflow-x-auto pb-2 scrollbar-none">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all border ${
-                  isActive
-                    ? 'bg-cyan-500/15 border-cyan-500/40 text-cyan-400 shadow-sm'
-                    : 'bg-card/40 border-border/50 text-muted-foreground hover:text-foreground hover:border-border'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                {item.label}
-                {item.badge !== undefined && (
-                  <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-cyan-500 text-black font-black">
-                    {item.badge}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Desktop 2-Column Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Vertical Navigation Sidebar */}
-          <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+        {/* 2-Column Collapsible Vertical Nav Layout */}
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
+          {/* Left Column: Collapsible Vertical Navigation Sidebar */}
+          <aside
+            className={`w-full shrink-0 space-y-6 lg:sticky lg:top-24 lg:z-30 transition-[width] duration-300 ${
+              sidebarCollapsed ? 'lg:w-[84px]' : 'lg:w-[320px] xl:w-[340px]'
+            }`}
+          >
             {/* User Identity Micro-Card */}
-            <div className="rounded-2xl border border-border/50 bg-card/40 backdrop-blur-md p-6 shadow-sm">
-              <div className="flex items-center gap-4">
-                <Avatar className="h-14 w-14 border-2 border-cyan-500/30 ring-4 ring-cyan-500/10">
-                  <AvatarFallback className="bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 text-white font-black text-xl">
-                    {user.username.charAt(0).toUpperCase()}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="space-y-1 min-w-0">
+            <div
+              className={`rounded-3xl border border-border/50 bg-card/40 backdrop-blur-md shadow-sm transition-all ${
+                sidebarCollapsed ? 'p-6 lg:p-3.5' : 'p-6'
+              }`}
+            >
+              <div className={`flex items-center gap-4 ${sidebarCollapsed ? 'lg:justify-center' : ''}`}>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="relative cursor-default shrink-0">
+                      <Avatar
+                        className={`border-2 border-cyan-500/30 ring-4 ring-cyan-500/10 transition-all ${
+                          sidebarCollapsed ? 'h-14 w-14 lg:h-11 lg:w-11' : 'h-14 w-14'
+                        }`}
+                      >
+                        <AvatarFallback className="bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 text-white font-black text-xl">
+                          {user.username.charAt(0).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                    </div>
+                  </TooltipTrigger>
+                  {sidebarCollapsed && (
+                    <TooltipContent side="right" className="hidden lg:block">
+                      <div className="font-bold">{user.username}</div>
+                      <div className="text-xs text-muted-foreground">
+                        {isWriter ? 'Writer · Creator Studio' : user.email}
+                      </div>
+                    </TooltipContent>
+                  )}
+                </Tooltip>
+
+                <div className={`space-y-1 min-w-0 flex-1 ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h2 className="font-bold text-lg text-foreground tracking-tight truncate">
                       {user.username}
@@ -371,10 +585,14 @@ export default function UserProfile() {
               </div>
             </div>
 
-            {/* Writer & Admin Quick Portal */}
-            {(user.is_admin || user.role === 'writer' || user.is_writer) && (
-              <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 to-teal-500/5 p-5 space-y-2.5 backdrop-blur-md shadow-sm">
-                <div className="flex items-center gap-2 text-xs font-bold text-emerald-400">
+            {/* Writer & Admin Quick Portal (visible on mobile and expanded desktop sidebar) */}
+            {isWriter && (
+              <div
+                className={`${
+                  sidebarCollapsed ? 'lg:hidden' : ''
+                } rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 to-teal-500/5 p-5 space-y-2.5 backdrop-blur-md shadow-sm`}
+              >
+                <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400">
                   <Sparkles className="w-4 h-4" />
                   Creator Studio
                 </div>
@@ -384,15 +602,19 @@ export default function UserProfile() {
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <Button
                     size="sm"
-                    variant="outline"
-                    onClick={() => setLocation(user.is_admin ? '/admin#content/blogs' : '/writer/blogs')}
-                    className="rounded-xl border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10 font-bold text-xs"
+                    variant={activeTab === 'writer-blogs' || activeTab === 'writer-edit' ? 'default' : 'outline'}
+                    onClick={openWriterBlogs}
+                    className={`rounded-xl font-bold text-xs ${
+                      activeTab === 'writer-blogs' || activeTab === 'writer-edit'
+                        ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                        : 'border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10'
+                    }`}
                   >
-                    {user.is_admin ? 'All Blogs' : 'My Articles'}
+                    My Articles
                   </Button>
                   <Button
                     size="sm"
-                    onClick={() => setLocation(user.is_admin ? '/admin#content/blogs/new' : '/writer/blogs/new')}
+                    onClick={openWriterNew}
                     className="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-xs shadow-md flex items-center justify-center gap-1.5"
                   >
                     <PenTool className="w-3.5 h-3.5" />
@@ -403,72 +625,143 @@ export default function UserProfile() {
             )}
 
             {/* Vertical Navigation Menu */}
-            <div className="rounded-2xl border border-border/50 bg-card/40 backdrop-blur-md p-3 shadow-sm space-y-1.5">
-              <div className="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/60">
-                Navigation
+            <div className="rounded-3xl border border-border/50 bg-card/40 backdrop-blur-md p-3 shadow-sm space-y-1.5">
+              {/* Mobile Collapsible Header */}
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen((prev) => !prev)}
+                aria-expanded={mobileNavOpen}
+                aria-label="Toggle workspace menu"
+                className="lg:hidden w-full flex items-center justify-between px-2.5 py-2 rounded-2xl hover:bg-muted/50 transition-colors text-left"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-muted-foreground">
+                    Menu
+                  </span>
+                  <Badge
+                    variant="secondary"
+                    className="text-[10px] font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-500/20 rounded-full px-2.5 py-0.5 truncate max-w-[160px]"
+                  >
+                    {activeNavLabel}
+                  </Badge>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground shrink-0">
+                  {mobileNavOpen ? 'Hide' : 'Menu'}
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-200 ${
+                      mobileNavOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </span>
+              </button>
+
+              {/* Desktop Collapsible Header */}
+              <div
+                className={`hidden lg:flex items-center px-2 py-1.5 ${
+                  sidebarCollapsed ? 'justify-center' : 'justify-between'
+                }`}
+              >
+                <span
+                  className={`px-1 text-[11px] font-black uppercase tracking-wider text-muted-foreground/70 ${
+                    sidebarCollapsed ? 'hidden' : ''
+                  }`}
+                >
+                  Navigation
+                </span>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      onClick={toggleSidebar}
+                      aria-label={sidebarCollapsed ? 'Expand sidebar menu' : 'Collapse sidebar menu'}
+                      className="inline-flex h-8 w-8 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted/70"
+                    >
+                      {sidebarCollapsed ? (
+                        <PanelLeftOpen className="w-4 h-4" />
+                      ) : (
+                        <PanelLeftClose className="w-4 h-4" />
+                      )}
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent side="right">
+                    {sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                  </TooltipContent>
+                </Tooltip>
               </div>
 
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setActiveTab(item.id)}
-                    className={`w-full group flex items-center justify-between p-3 rounded-xl transition-all duration-200 text-left border ${
-                      isActive
-                        ? 'bg-muted/80 dark:bg-gradient-to-r dark:from-cyan-500/15 dark:to-blue-500/5 border-border dark:border-cyan-500/40 text-foreground shadow-sm dark:shadow-cyan-500/10'
-                        : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-accent/40'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className={`p-2 rounded-lg transition-colors ${
-                          isActive
-                            ? 'bg-cyan-500/20 text-cyan-400'
-                            : 'bg-muted/50 text-muted-foreground group-hover:text-foreground group-hover:bg-muted'
-                        }`}
-                      >
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-sm font-semibold truncate flex items-center gap-2">
-                          {item.label}
-                          {item.comingSoon && (
-                            <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-muted text-muted-foreground font-mono">
-                              Soon
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-muted-foreground/80 truncate">
-                          {item.description}
-                        </p>
-                      </div>
-                    </div>
+              <div className={`${mobileNavOpen ? 'block' : 'hidden'} lg:block space-y-1.5 pt-1 lg:pt-0`}>
+                {navItems.map(renderSidebarNavItem)}
 
-                    {item.badge !== undefined && (
-                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-cyan-500 text-black shadow-sm">
-                        {item.badge}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+                {isWriter && (
+                  <div className="pt-3 mt-3 border-t border-border/60">
+                    <div
+                      className={`px-3 pb-1.5 text-[11px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400/80 ${
+                        sidebarCollapsed ? 'lg:hidden' : ''
+                      }`}
+                    >
+                      Creator Studio
+                    </div>
+                    <div className="space-y-1.5">
+                      {writerNavItems.map(renderSidebarNavItem)}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Quick Action Signout */}
-            <button
-              onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 p-3 rounded-2xl border border-border/40 bg-card/20 hover:bg-destructive/10 hover:border-destructive/30 hover:text-destructive text-muted-foreground text-xs font-bold uppercase tracking-wider transition-all"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              Sign Out of Dev47
-            </button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  onClick={handleLogout}
+                  aria-label="Sign Out of Dev47"
+                  className={`${
+                    mobileNavOpen ? 'flex' : 'hidden'
+                  } lg:flex w-full items-center justify-center gap-2 p-3 rounded-2xl border border-border/40 bg-card/20 hover:bg-destructive/10 hover:border-destructive/30 hover:text-destructive text-muted-foreground text-xs font-bold uppercase tracking-wider transition-all`}
+                >
+                  <LogOut className="w-3.5 h-3.5 shrink-0" />
+                  <span className={sidebarCollapsed ? 'lg:hidden' : ''}>Sign Out of Dev47</span>
+                </button>
+              </TooltipTrigger>
+              {sidebarCollapsed && (
+                <TooltipContent side="right" className="hidden lg:block">
+                  Sign Out of Dev47
+                </TooltipContent>
+              )}
+            </Tooltip>
           </aside>
 
           {/* Right Column: Active View Canvas */}
-          <div className="lg:col-span-8 space-y-6">
-            <ProfileSections activeTab={activeTab} user={user} />
+          <div className="flex-1 min-w-0 w-full space-y-6">
+            {PROFILE_TAB_IDS.includes(activeTab as ProfileTab) ? (
+              <ProfileSections activeTab={activeTab as ProfileTab} user={user} />
+            ) : isWriter ? (
+              <Suspense
+                fallback={
+                  <div className="flex items-center justify-center min-h-[320px] rounded-3xl border border-border bg-card/50">
+                    <div className="w-8 h-8 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin" />
+                  </div>
+                }
+              >
+                {activeTab === 'writer-blogs' && (
+                  <BlogsManagement
+                    embedded
+                    isWriterMode
+                    onCreateNew={openWriterNew}
+                    onEditBlog={(id) => openWriterEdit(String(id))}
+                  />
+                )}
+                {(activeTab === 'writer-new' || activeTab === 'writer-edit') && (
+                  <WriterBlogEditor
+                    embedded
+                    blogId={activeTab === 'writer-edit' ? editingBlogId : null}
+                    onDone={openWriterBlogs}
+                  />
+                )}
+              </Suspense>
+            ) : null}
           </div>
         </div>
       </main>

@@ -71,8 +71,17 @@ const COMMON_TAGS = [
   'Performance'
 ];
 
-export default function WriterBlogEditor() {
-  const { id } = useParams<{ id?: string }>();
+export default function WriterBlogEditor({
+  embedded = false,
+  blogId,
+  onDone,
+}: {
+  embedded?: boolean;
+  blogId?: string | number | null;
+  onDone?: () => void;
+} = {}) {
+  const { id: routeId } = useParams<{ id?: string }>();
+  const id = blogId !== undefined && blogId !== null ? String(blogId) : routeId;
   const isEditing = Boolean(id);
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -390,6 +399,14 @@ export default function WriterBlogEditor() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/blogs/admin'] });
+      if (embedded && onDone) {
+        toast({
+          title: isVisible ? 'Article published' : 'Draft saved',
+          description: isVisible ? 'Your article is now live for readers!' : 'Your draft has been saved successfully.',
+        });
+        onDone();
+        return;
+      }
       triggerRedirectTransition({
         mode: 'redirect',
         variant: 'success',
@@ -413,6 +430,14 @@ export default function WriterBlogEditor() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/blogs/admin'] });
+      if (embedded && onDone) {
+        toast({
+          title: 'Article updated',
+          description: 'Your changes have been saved successfully.',
+        });
+        onDone();
+        return;
+      }
       triggerRedirectTransition({
         mode: 'redirect',
         variant: 'success',
@@ -1088,16 +1113,21 @@ export default function WriterBlogEditor() {
               </div>
   );
 
-  return (
-    <WriterLayout title={isEditing ? 'Edit Article' : 'New Article'} backTo="/writer/blogs">
-      <div className="max-w-7xl mx-auto space-y-6 pb-20">
+  const content = (
+      <div className={embedded ? "space-y-6 pb-8" : "max-w-7xl mx-auto space-y-6 pb-20"}>
         {/* Top Control Bar */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white/70 dark:bg-black/40 backdrop-blur-xl border border-cornflower-200/50 dark:border-cornflower-500/20 rounded-2xl p-4 shadow-sm">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => setLocation('/writer/blogs')}
+              onClick={() => {
+                if (embedded && onDone) {
+                  onDone();
+                  return;
+                }
+                setLocation('/writer/blogs');
+              }}
               className="rounded-full gap-2 text-muted-foreground hover:text-foreground"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -1255,6 +1285,13 @@ export default function WriterBlogEditor() {
         )}
 
       </div>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <WriterLayout title={isEditing ? 'Edit Article' : 'New Article'} backTo="/writer/blogs">
+      {content}
     </WriterLayout>
   );
 }
