@@ -175,11 +175,21 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                 <h1 className="text-lg font-bold truncate text-cornflower-900 dark:text-cornflower-50">{title}</h1>
               </div>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <Badge variant="secondary" className="text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 rounded-full px-3 py-0.5">
                 ✍️ {isAdmin ? 'Admin' : 'Writer'}: {currentUser.username}
               </Badge>
-              <DropdownMenu>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  aria-label="Toggle theme"
+                  className="h-9 w-9 rounded-full border border-white/50 dark:border-white/10 bg-white/40 dark:bg-black/20 backdrop-blur-md shadow-sm hover:shadow-md transition-all"
+                >
+                  {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-cornflower-700" />}
+                </Button>
+                <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button 
                     variant="ghost" 
@@ -198,7 +208,7 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" sideOffset={8} className="w-64 bg-white/80 dark:bg-black/70 backdrop-blur-3xl border border-white/50 dark:border-white/10 shadow-2xl rounded-[2rem] p-3">
                   <DropdownMenuItem 
-                    onClick={() => setLocation('/writer/blogs')} 
+                    onClick={() => setLocation('/profile?tab=writer-blogs')} 
                     className="cursor-pointer rounded-2xl hover:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 transition-colors p-3 mb-1"
                   >
                     <div className="flex items-center justify-center w-9 h-9 rounded-full bg-emerald-500/10 mr-3 shadow-inner">
@@ -208,7 +218,7 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                   </DropdownMenuItem>
 
                   <DropdownMenuItem 
-                    onClick={() => setLocation('/writer/blogs/new')} 
+                    onClick={() => setLocation('/profile?tab=writer-new')} 
                     className="cursor-pointer rounded-2xl hover:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 transition-colors p-3 mb-1"
                   >
                     <div className="flex items-center justify-center w-9 h-9 rounded-full bg-emerald-500/10 mr-3 shadow-inner">
@@ -248,16 +258,6 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                       <span className="font-bold text-cornflower-900 dark:text-cornflower-100">Admin Dashboard</span>
                     </DropdownMenuItem>
                   )}
-                  
-                  <DropdownMenuItem 
-                    onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} 
-                    className="cursor-pointer rounded-2xl hover:bg-cornflower-500/10 dark:hover:bg-cornflower-500/10 transition-colors p-3 mb-1"
-                  >
-                    <div className="flex items-center justify-center w-9 h-9 rounded-full bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-300 mr-3 shadow-inner">
-                      {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                    </div>
-                    <span className="font-bold text-cornflower-900 dark:text-cornflower-100">{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
-                  </DropdownMenuItem>
 
                   <DropdownMenuSeparator className="bg-cornflower-500/20 my-2" />
                   
@@ -272,6 +272,7 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
+              </div>
             </div>
           </div>
 
@@ -289,7 +290,16 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                 ✍️ {isAdmin ? 'Admin' : 'Writer'}: {currentUser.username}
               </Badge>
             </div>
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-2">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                aria-label="Toggle theme"
+                className="h-10 w-10 rounded-full border border-white/50 dark:border-white/10 bg-white/40 dark:bg-black/20 backdrop-blur-md shadow-sm hover:shadow-md transition-all"
+              >
+                {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-cornflower-700" />}
+              </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button 
@@ -309,7 +319,7 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" sideOffset={8} className="w-64 bg-white/80 dark:bg-black/70 backdrop-blur-3xl border border-white/50 dark:border-white/10 shadow-2xl rounded-[2rem] p-3">
                   <DropdownMenuItem 
-                    onClick={() => setLocation('/writer/blogs')} 
+                    onClick={() => setLocation('/profile?tab=writer-blogs')} 
                     className="cursor-pointer rounded-2xl hover:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 transition-colors p-3 mb-1"
                   >
                     <div className="flex items-center justify-center w-9 h-9 rounded-full bg-emerald-500/10 mr-3 shadow-inner">
@@ -319,7 +329,7 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                   </DropdownMenuItem>
 
                   <DropdownMenuItem 
-                    onClick={() => setLocation('/writer/blogs/new')} 
+                    onClick={() => setLocation('/profile?tab=writer-new')} 
                     className="cursor-pointer rounded-2xl hover:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 transition-colors p-3 mb-1"
                   >
                     <div className="flex items-center justify-center w-9 h-9 rounded-full bg-emerald-500/10 mr-3 shadow-inner">
@@ -359,16 +369,6 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                       <span className="font-bold text-cornflower-900 dark:text-cornflower-100">Admin Dashboard</span>
                     </DropdownMenuItem>
                   )}
-                  
-                  <DropdownMenuItem 
-                    onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} 
-                    className="cursor-pointer rounded-2xl hover:bg-cornflower-500/10 dark:hover:bg-cornflower-500/10 transition-colors p-3 mb-1"
-                  >
-                    <div className="flex items-center justify-center w-9 h-9 rounded-full bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-300 mr-3 shadow-inner">
-                      {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                    </div>
-                    <span className="font-bold text-cornflower-900 dark:text-cornflower-100">{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
-                  </DropdownMenuItem>
 
                   <DropdownMenuSeparator className="bg-cornflower-500/20 my-2" />
                   

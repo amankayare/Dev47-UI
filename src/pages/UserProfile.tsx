@@ -461,7 +461,21 @@ export default function UserProfile() {
             Back to Blogs
           </Button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              aria-label="Toggle theme"
+              className="h-9 w-9 rounded-full border border-border/50 bg-background/50 backdrop-blur-md shadow-sm hover:border-cyan-500/30 transition-all"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <Moon className="w-4 h-4 text-slate-700" />
+              )}
+            </Button>
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -481,18 +495,8 @@ export default function UserProfile() {
                   Signed in as <strong className="text-foreground">{user.email}</strong>
                 </div>
                 <DropdownMenuItem
-                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                  className="cursor-pointer rounded-xl hover:bg-cyan-500/10 transition-colors p-2 mt-1"
-                >
-                  <div className="flex items-center justify-center w-7 h-7 rounded-full bg-cyan-500/10 text-cyan-400 mr-2.5">
-                    {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                  </div>
-                  <span className="font-medium text-sm">{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator className="bg-border/50 my-1" />
-                <DropdownMenuItem
                   onClick={handleLogout}
-                  className="cursor-pointer rounded-xl hover:bg-destructive/10 text-destructive transition-colors p-2"
+                  className="cursor-pointer rounded-xl hover:bg-destructive/10 text-destructive transition-colors p-2 mt-1"
                 >
                   <div className="flex items-center justify-center w-7 h-7 rounded-full bg-destructive/10 mr-2.5">
                     <LogOut className="w-4 h-4" />

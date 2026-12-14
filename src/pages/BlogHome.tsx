@@ -39,6 +39,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { useTheme } from '@/hooks/use-theme';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useToast } from '@/hooks/use-toast';
 import { useBlogs } from '@/hooks/useBlogs';
 import { apiAssetUrl, apiUrl } from '@/utils/api';
@@ -625,16 +626,32 @@ export default function BlogHome() {
 
             {/* Desktop Auth — logged in */}
             {!isMobile && (
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5 sm:gap-3">
                 {currentUser && (currentUser.is_admin || currentUser.role === 'writer' || currentUser.is_writer) && (
                   <Button
                     size="sm"
-                    onClick={() => setLocation('/writer/blogs/new')}
+                    onClick={() => setLocation(currentUser.is_admin ? '/admin#content/blogs/new' : '/profile?tab=writer-new')}
                     className="gap-2 px-3.5 py-1.5 h-9 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md font-semibold text-xs transition-all"
                   >
                     <PenTool className="w-3.5 h-3.5" />
                     Write Article
                   </Button>
+                )}
+                {currentUser && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => setLocation(currentUser.is_admin ? '/admin#bookmarks' : '/profile?tab=bookmarks')}
+                        aria-label="Read Later"
+                        className="h-9 w-9 rounded-full border border-border/60 bg-background/50 backdrop-blur-md text-cyan-500 hover:text-cyan-400 hover:bg-cyan-500/10 shadow-sm transition-all"
+                      >
+                        <Bookmark className="w-4 h-4" />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom">Read Later</TooltipContent>
+                  </Tooltip>
                 )}
                 {currentUser ? (
                   <DropdownMenu>
@@ -663,50 +680,6 @@ export default function BlogHome() {
                           <Settings className="w-4 h-4" />
                         </div>
                         <span className="font-medium">Profile Settings</span>
-                      </DropdownMenuItem>
-
-                      {(currentUser.is_admin || currentUser.role === 'writer' || currentUser.is_writer) && (
-                        <DropdownMenuItem
-                          onClick={() => setLocation(currentUser.is_admin ? '/admin#content/blogs/new' : '/profile?tab=writer-new')}
-                          className="cursor-pointer rounded-xl hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 transition-colors p-2 font-medium"
-                        >
-                          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-500 mr-3 shadow-inner">
-                            <PenTool className="w-4 h-4" />
-                          </div>
-                          <span>Write Article</span>
-                        </DropdownMenuItem>
-                      )}
-
-                      {(currentUser.role === 'writer' || currentUser.is_writer) && !currentUser.is_admin && (
-                        <DropdownMenuItem
-                          onClick={() => setLocation('/profile?tab=writer-blogs')}
-                          className="cursor-pointer rounded-xl hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 transition-colors p-2 font-medium"
-                        >
-                          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-500 mr-3 shadow-inner">
-                            <BookOpen className="w-4 h-4" />
-                          </div>
-                          <span>My Articles</span>
-                        </DropdownMenuItem>
-                      )}
-
-                      <DropdownMenuItem
-                        onClick={() => setLocation(currentUser.is_admin ? '/admin#bookmarks' : '/profile?tab=bookmarks')}
-                        className="cursor-pointer rounded-xl hover:bg-white/5 transition-colors p-2 focus:bg-primary/10"
-                      >
-                        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 text-cyan-400 mr-3 shadow-inner">
-                          <Bookmark className="w-4 h-4" />
-                        </div>
-                        <span className="font-medium">Read Later</span>
-                      </DropdownMenuItem>
-
-                      <DropdownMenuItem
-                        onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                        className="cursor-pointer rounded-xl hover:bg-white/5 transition-colors p-2 focus:bg-primary/10"
-                      >
-                        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-amber-500/10 text-amber-500 dark:bg-blue-500/10 dark:text-blue-400 mr-3 shadow-inner">
-                          {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                        </div>
-                        <span className="font-medium">{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator className="bg-white/10 my-2" />
                       <DropdownMenuItem
@@ -744,18 +717,40 @@ export default function BlogHome() {
               </div>
             )}
 
-            {/* Theme Toggle (standalone when not desktop-logged-in) */}
-            {!(!isMobile && currentUser) && (
+            {/* Mobile Quick Header Actions */}
+            {isMobile && currentUser && (currentUser.is_admin || currentUser.role === 'writer' || currentUser.is_writer) && (
               <Button
+                size="icon"
                 variant="ghost"
-                size="sm"
-                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="h-10 w-10 p-0 rounded-full shadow hover:bg-primary/10"
+                onClick={() => setLocation(currentUser.is_admin ? '/admin#content/blogs/new' : '/profile?tab=writer-new')}
+                aria-label="Write Article"
+                className="h-9 w-9 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-sm hover:from-emerald-600 hover:to-teal-700"
               >
-                {theme === 'dark' ? '🌞' : '🌙'}
-                <span className="sr-only">Toggle theme</span>
+                <PenTool className="w-4 h-4" />
               </Button>
             )}
+            {isMobile && currentUser && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setLocation(currentUser.is_admin ? '/admin#bookmarks' : '/profile?tab=bookmarks')}
+                aria-label="Read Later"
+                className="h-9 w-9 rounded-full text-cyan-500 hover:bg-cyan-500/10"
+              >
+                <Bookmark className="w-4 h-4" />
+              </Button>
+            )}
+
+            {/* Theme Toggle - Always in header */}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              aria-label="Toggle theme"
+              className="h-9 w-9 rounded-full border border-border/60 bg-background/50 shadow-sm hover:bg-primary/10"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+            </Button>
 
             {/* Mobile Dropdown Menu */}
             {isMobile && (
@@ -805,31 +800,9 @@ export default function BlogHome() {
                           </span>
                         ) : null}
                       </div>
-                      {(currentUser.is_admin || currentUser.role === 'writer' || currentUser.is_writer) && (
-                        <DropdownMenuItem
-                          onClick={() => setLocation(currentUser.is_admin ? '/admin#content/blogs/new' : '/profile?tab=writer-new')}
-                          className="cursor-pointer hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium"
-                        >
-                          <PenTool className="w-4 h-4 mr-2" />
-                          Write Article
-                        </DropdownMenuItem>
-                      )}
-                      {(currentUser.role === 'writer' || currentUser.is_writer) && !currentUser.is_admin && (
-                        <DropdownMenuItem
-                          onClick={() => setLocation('/profile?tab=writer-blogs')}
-                          className="cursor-pointer hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium"
-                        >
-                          <BookOpen className="w-4 h-4 mr-2" />
-                          My Articles
-                        </DropdownMenuItem>
-                      )}
                       <DropdownMenuItem onClick={() => setLocation(currentUser.is_admin ? '/admin#profile' : '/profile')} className="cursor-pointer hover:bg-accent">
                         <Settings className="w-4 h-4 mr-2" />
                         Profile Settings
-                      </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setLocation(currentUser.is_admin ? '/admin#bookmarks' : '/profile?tab=bookmarks')} className="cursor-pointer hover:bg-accent">
-                        <Bookmark className="w-4 h-4 mr-2 text-cyan-400" />
-                        Read Later
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive hover:bg-destructive/10 focus:text-destructive">
                         <LogOut className="w-4 h-4 mr-2" />

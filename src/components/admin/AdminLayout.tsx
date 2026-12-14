@@ -192,61 +192,62 @@ function AdminLayoutContent({ children, title, backTo, allowWriter }: AdminLayou
                 <h1 className="text-lg font-bold truncate text-cornflower-900 dark:text-cornflower-50">{title}</h1>
               </div>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <Badge variant="secondary" className="text-xs bg-cornflower-500/10 dark:bg-cornflower-500/10 text-cornflower-700 dark:text-cornflower-300 border-cornflower-200/50 dark:border-cornflower-400/20 rounded-full">
                 Welcome, {currentUser.username}
               </Badge>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button 
-                    variant="ghost" 
-                    className="flex items-center gap-2.5 px-2 py-1.5 h-10 rounded-full border border-white/50 dark:border-white/10 bg-white/40 dark:bg-black/20 backdrop-blur-md shadow-sm hover:shadow-md transition-all duration-500"
-                  >
-                    <div className="flex items-center justify-center w-7 h-7 rounded-full bg-cornflower-500 shadow-inner">
-                      <User className="w-4 h-4 text-white" />
-                    </div>
-                    <span className="text-sm font-bold tracking-wide text-cornflower-900 dark:text-cornflower-100 pr-1 hidden sm:inline">
-                      {currentUser.username}
-                    </span>
-                    <div className="flex items-center justify-center w-5 h-5 rounded-full bg-white/40 dark:bg-white/5 border border-white/50 dark:border-white/10">
-                      <ChevronDown className="w-3 h-3 text-cornflower-600 dark:text-cornflower-400" />
-                    </div>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" sideOffset={8} className="w-64 bg-white/60 dark:bg-black/40 backdrop-blur-3xl border border-white/50 dark:border-white/10 shadow-2xl rounded-[2rem] p-3">
-                  <DropdownMenuItem 
-                    onClick={() => setLocation('/admin#profile')} 
-                    className="cursor-pointer rounded-2xl hover:bg-cornflower-500/10 dark:hover:bg-cornflower-500/10 transition-colors p-3 mb-1"
-                  >
-                    <div className="flex items-center justify-center w-9 h-9 rounded-full bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-300 mr-3 shadow-inner">
-                      <Settings className="w-5 h-5" />
-                    </div>
-                    <span className="font-bold text-cornflower-900 dark:text-cornflower-100">Profile & Settings</span>
-                  </DropdownMenuItem>
-                  
-                  <DropdownMenuItem 
-                    onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} 
-                    className="cursor-pointer rounded-2xl hover:bg-cornflower-500/10 dark:hover:bg-cornflower-500/10 transition-colors p-3 mb-1"
-                  >
-                    <div className="flex items-center justify-center w-9 h-9 rounded-full bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-300 mr-3 shadow-inner">
-                      {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-                    </div>
-                    <span className="font-bold text-cornflower-900 dark:text-cornflower-100">{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
-                  </DropdownMenuItem>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  aria-label="Toggle theme"
+                  className="h-9 w-9 rounded-full border border-white/50 dark:border-white/10 bg-white/40 dark:bg-black/20 backdrop-blur-md shadow-sm hover:shadow-md transition-all"
+                >
+                  {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-cornflower-700" />}
+                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button 
+                      variant="ghost" 
+                      className="flex items-center gap-2.5 px-2 py-1.5 h-10 rounded-full border border-white/50 dark:border-white/10 bg-white/40 dark:bg-black/20 backdrop-blur-md shadow-sm hover:shadow-md transition-all duration-500"
+                    >
+                      <div className="flex items-center justify-center w-7 h-7 rounded-full bg-cornflower-500 shadow-inner">
+                        <User className="w-4 h-4 text-white" />
+                      </div>
+                      <span className="text-sm font-bold tracking-wide text-cornflower-900 dark:text-cornflower-100 pr-1 hidden sm:inline">
+                        {currentUser.username}
+                      </span>
+                      <div className="flex items-center justify-center w-5 h-5 rounded-full bg-white/40 dark:bg-white/5 border border-white/50 dark:border-white/10">
+                        <ChevronDown className="w-3 h-3 text-cornflower-600 dark:text-cornflower-400" />
+                      </div>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" sideOffset={8} className="w-64 bg-white/60 dark:bg-black/40 backdrop-blur-3xl border border-white/50 dark:border-white/10 shadow-2xl rounded-[2rem] p-3">
+                    <DropdownMenuItem 
+                      onClick={() => setLocation('/admin#profile')} 
+                      className="cursor-pointer rounded-2xl hover:bg-cornflower-500/10 dark:hover:bg-cornflower-500/10 transition-colors p-3 mb-1"
+                    >
+                      <div className="flex items-center justify-center w-9 h-9 rounded-full bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-300 mr-3 shadow-inner">
+                        <Settings className="w-5 h-5" />
+                      </div>
+                      <span className="font-bold text-cornflower-900 dark:text-cornflower-100">Profile & Settings</span>
+                    </DropdownMenuItem>
 
-                  <DropdownMenuSeparator className="bg-cornflower-500/20 my-2" />
-                  
-                  <DropdownMenuItem 
-                    onClick={handleLogout} 
-                    className="cursor-pointer rounded-2xl hover:bg-cornflower-950/10 text-cornflower-950 dark:text-cornflower-200 transition-colors p-3"
-                  >
-                    <div className="flex items-center justify-center w-9 h-9 rounded-full bg-cornflower-950/10 mr-3 shadow-inner">
-                      <LogOut className="w-5 h-5" />
-                    </div>
-                    <span className="font-bold">Sign Out</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                    <DropdownMenuSeparator className="bg-cornflower-500/20 my-2" />
+                    
+                    <DropdownMenuItem 
+                      onClick={handleLogout} 
+                      className="cursor-pointer rounded-2xl hover:bg-cornflower-950/10 text-cornflower-950 dark:text-cornflower-200 transition-colors p-3"
+                    >
+                      <div className="flex items-center justify-center w-9 h-9 rounded-full bg-cornflower-950/10 mr-3 shadow-inner">
+                        <LogOut className="w-5 h-5" />
+                      </div>
+                      <span className="font-bold">Sign Out</span>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
             </div>
           </div>
 
@@ -263,6 +264,15 @@ function AdminLayoutContent({ children, title, backTo, allowWriter }: AdminLayou
               <Badge variant="secondary" className="bg-cornflower-500/10 dark:bg-cornflower-500/10 text-cornflower-700 dark:text-cornflower-300 border-cornflower-200/50 dark:border-cornflower-400/20 rounded-full px-4 py-1">Welcome, {currentUser.username}</Badge>
             </div>
             <div className="flex items-center space-x-2">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                aria-label="Toggle theme"
+                className="h-10 w-10 rounded-full border border-white/50 dark:border-white/10 bg-white/40 dark:bg-black/20 backdrop-blur-md shadow-sm hover:shadow-md transition-all"
+              >
+                {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-cornflower-700" />}
+              </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button 
@@ -289,16 +299,6 @@ function AdminLayoutContent({ children, title, backTo, allowWriter }: AdminLayou
                       <Settings className="w-5 h-5" />
                     </div>
                     <span className="font-black text-cornflower-900 dark:text-cornflower-100">Profile & Settings</span>
-                  </DropdownMenuItem>
-                  
-                  <DropdownMenuItem 
-                    onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} 
-                    className="cursor-pointer rounded-[1.5rem] hover:bg-cornflower-500/10 dark:hover:bg-cornflower-500/10 transition-colors p-3 mb-2"
-                  >
-                    <div className="flex items-center justify-center w-10 h-10 rounded-full bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-300 mr-3 shadow-inner">
-                      {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-                    </div>
-                    <span className="font-black text-cornflower-900 dark:text-cornflower-100">{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
                   </DropdownMenuItem>
 
                   <DropdownMenuSeparator className="bg-cornflower-500/20 my-3" />
