@@ -140,7 +140,7 @@ export const NewsletterSubscribersModal: React.FC<NewsletterSubscribersModalProp
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-card border-border shadow-2xl p-0 rounded-2xl">
-        <DialogHeader className="p-6 border-b border-border bg-muted/30 dark:bg-gradient-to-r dark:from-cyan-500/10 dark:via-background dark:to-blue-500/10">
+        <DialogHeader className="p-6 border-b border-border bg-muted/30">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-md">

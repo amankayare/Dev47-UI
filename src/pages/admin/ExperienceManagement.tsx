@@ -391,8 +391,7 @@ export default function ExperienceManagement({ embedded = false }: { embedded?: 
   const content = (
     <div className="space-y-6 sm:space-y-8">
           {/* Enhanced Header Section */}
-          <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-card dark:bg-gradient-to-r dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 border border-border dark:border-cornflower-500/10 shadow-sm">
-            <div className="hidden dark:block absolute inset-0 bg-gradient-to-r from-cornflower-500/5 to-transparent"></div>
+          <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-card border border-border shadow-sm">
             <div className="relative px-5 py-6 sm:px-8 sm:py-10">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="flex items-center space-x-4 sm:space-x-5">

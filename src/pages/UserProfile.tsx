@@ -388,7 +388,7 @@ export default function UserProfile() {
                 : 'justify-between p-3'
             } ${
               isActive
-                ? 'bg-muted/80 dark:bg-gradient-to-r dark:from-cyan-500/15 dark:to-blue-500/5 border-border dark:border-cyan-500/40 text-foreground shadow-sm dark:shadow-cyan-500/10 font-bold'
+                ? 'bg-muted dark:bg-zinc-900 border-border text-foreground shadow-sm font-bold'
                 : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-accent/40'
             }`}
           >

@@ -159,15 +159,15 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
   const isAdmin = Boolean(currentUser.is_admin || currentUser.role === 'admin');
 
   return (
-    <div className="min-h-screen bg-background dark:bg-gradient-to-br dark:from-background dark:via-card dark:to-secondary transition-colors duration-700 admin-theme-scope">
-      <header className="sticky top-0 z-40 w-full bg-white/40 dark:bg-black/20 backdrop-blur-2xl border-b border-white/30 dark:border-white/5">
+    <div className="min-h-screen bg-background transition-colors duration-300 admin-theme-scope">
+      <header className="sticky top-0 z-40 w-full bg-card/85 dark:bg-background/90 backdrop-blur-xl border-b border-border">
         <div className="p-3 sm:p-4 max-w-7xl mx-auto w-full">
           {/* Mobile Header */}
           <div className="flex flex-col space-y-3 sm:hidden">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <Link href={backTo}>
-                  <Button variant="ghost" size="sm" className="h-8 px-2 text-cornflower-800 dark:text-cornflower-200 hover:bg-white/40 dark:hover:bg-white/5 rounded-full">
+                  <Button variant="ghost" size="sm" className="h-8 px-2 text-cornflower-800 dark:text-cornflower-200 hover:bg-muted rounded-full">
                     <ArrowLeft className="w-4 h-4 mr-1" />
                     Back
                   </Button>
@@ -185,7 +185,7 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                   size="icon"
                   onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                   aria-label="Toggle theme"
-                  className="h-9 w-9 rounded-full border border-white/50 dark:border-white/10 bg-white/40 dark:bg-black/20 backdrop-blur-md shadow-sm hover:shadow-md transition-all"
+                  className="h-9 w-9 rounded-full border border-border bg-card backdrop-blur-md shadow-sm hover:bg-muted transition-all"
                 >
                   {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-cornflower-700" />}
                 </Button>
@@ -193,7 +193,7 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                 <DropdownMenuTrigger asChild>
                   <Button 
                     variant="ghost" 
-                    className="flex items-center gap-2.5 px-2 py-1.5 h-10 rounded-full border border-white/50 dark:border-white/10 bg-white/40 dark:bg-black/20 backdrop-blur-md shadow-sm hover:shadow-md transition-all duration-500"
+                    className="flex items-center gap-2.5 px-2 py-1.5 h-10 rounded-full border border-border bg-card backdrop-blur-md shadow-sm hover:bg-muted transition-all duration-300"
                   >
                     <div className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500 shadow-inner">
                       <User className="w-4 h-4 text-white" />
@@ -201,12 +201,12 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                     <span className="text-sm font-bold tracking-wide text-cornflower-900 dark:text-cornflower-100 pr-1 hidden sm:inline">
                       {currentUser.username}
                     </span>
-                    <div className="flex items-center justify-center w-5 h-5 rounded-full bg-white/40 dark:bg-white/5 border border-white/50 dark:border-white/10">
+                    <div className="flex items-center justify-center w-5 h-5 rounded-full bg-muted border border-border">
                       <ChevronDown className="w-3 h-3 text-cornflower-600 dark:text-cornflower-400" />
                     </div>
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" sideOffset={8} className="w-64 bg-white/80 dark:bg-black/70 backdrop-blur-3xl border border-white/50 dark:border-white/10 shadow-2xl rounded-[2rem] p-3">
+                <DropdownMenuContent align="end" sideOffset={8} className="w-64 bg-popover backdrop-blur-xl border border-border shadow-2xl rounded-2xl p-3">
                   <DropdownMenuItem 
                     onClick={() => setLocation('/profile?tab=writer-blogs')} 
                     className="cursor-pointer rounded-2xl hover:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 transition-colors p-3 mb-1"
@@ -280,7 +280,7 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
           <div className="hidden sm:flex h-12 items-center justify-between">
             <div className="flex items-center space-x-4">
               <Link href={backTo}>
-                <Button variant="ghost" size="sm" className="text-cornflower-800 dark:text-cornflower-200 hover:bg-white/40 dark:hover:bg-white/5 rounded-full px-4 font-bold">
+                <Button variant="ghost" size="sm" className="text-cornflower-800 dark:text-cornflower-200 hover:bg-muted rounded-full px-4 font-bold">
                   <ArrowLeft className="w-4 h-4 mr-2" />
                   Back
                 </Button>
@@ -296,7 +296,7 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                 size="icon"
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                 aria-label="Toggle theme"
-                className="h-10 w-10 rounded-full border border-white/50 dark:border-white/10 bg-white/40 dark:bg-black/20 backdrop-blur-md shadow-sm hover:shadow-md transition-all"
+                className="h-10 w-10 rounded-full border border-border bg-card backdrop-blur-md shadow-sm hover:bg-muted transition-all"
               >
                 {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-cornflower-700" />}
               </Button>
@@ -304,7 +304,7 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                 <DropdownMenuTrigger asChild>
                   <Button 
                     variant="ghost" 
-                    className="flex items-center gap-2.5 px-3 py-1.5 h-11 rounded-full border border-white/50 dark:border-white/10 bg-white/40 dark:bg-black/20 backdrop-blur-md shadow-sm hover:shadow-md transition-all duration-500"
+                    className="flex items-center gap-2.5 px-3 py-1.5 h-11 rounded-full border border-border bg-card backdrop-blur-md shadow-sm hover:bg-muted transition-all duration-300"
                   >
                     <div className="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500 shadow-inner">
                       <User className="w-5 h-5 text-white" />
@@ -312,12 +312,12 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
                     <span className="text-sm font-black tracking-wide text-cornflower-900 dark:text-cornflower-100 pr-1">
                       {currentUser.username}
                     </span>
-                    <div className="flex items-center justify-center w-6 h-6 rounded-full bg-white/40 dark:bg-white/5 border border-cornflower-200/50 dark:border-cornflower-500/10">
+                    <div className="flex items-center justify-center w-6 h-6 rounded-full bg-muted border border-border">
                       <ChevronDown className="w-3.5 h-3.5 text-cornflower-600 dark:text-cornflower-400" />
                     </div>
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" sideOffset={8} className="w-64 bg-white/80 dark:bg-black/70 backdrop-blur-3xl border border-white/50 dark:border-white/10 shadow-2xl rounded-[2rem] p-3">
+                <DropdownMenuContent align="end" sideOffset={8} className="w-64 bg-popover backdrop-blur-xl border border-border shadow-2xl rounded-2xl p-3">
                   <DropdownMenuItem 
                     onClick={() => setLocation('/profile?tab=writer-blogs')} 
                     className="cursor-pointer rounded-2xl hover:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 transition-colors p-3 mb-1"

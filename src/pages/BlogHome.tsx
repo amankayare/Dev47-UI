@@ -658,7 +658,7 @@ export default function BlogHome() {
                     <DropdownMenuTrigger asChild>
                       <Button
                         variant="ghost"
-                        className="flex items-center gap-2.5 px-2 py-1.5 h-10 rounded-full border border-white/10 bg-background/50 backdrop-blur-md shadow-sm hover:shadow-md hover:bg-white/5 transition-all duration-300"
+                        className="flex items-center gap-2.5 px-2 py-1.5 h-10 rounded-full border border-border bg-card shadow-sm hover:bg-muted transition-all duration-300"
                       >
                         <div className="flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 shadow-inner">
                           <User className="w-4 h-4 text-white" />
@@ -666,22 +666,22 @@ export default function BlogHome() {
                         <span className="text-sm font-semibold tracking-wide text-foreground pr-1">
                           {currentUser.username || currentUser.name}
                         </span>
-                        <div className="flex items-center justify-center w-5 h-5 rounded-full bg-white/5 border border-white/10">
+                        <div className="flex items-center justify-center w-5 h-5 rounded-full bg-muted border border-border">
                           <ChevronDown className="w-3 h-3 text-muted-foreground" />
                         </div>
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" sideOffset={8} className="w-56 bg-background/80 backdrop-blur-xl border border-white/10 shadow-2xl rounded-2xl p-2">
+                    <DropdownMenuContent align="end" sideOffset={8} className="w-56 bg-popover backdrop-blur-xl border border-border shadow-2xl rounded-2xl p-2">
                       <DropdownMenuItem
                         onClick={() => setLocation(currentUser.is_admin ? '/admin#profile' : '/profile')}
-                        className="cursor-pointer rounded-xl hover:bg-white/5 transition-colors p-2 focus:bg-primary/10"
+                        className="cursor-pointer rounded-xl hover:bg-muted transition-colors p-2 focus:bg-primary/10"
                       >
                         <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary mr-3 shadow-inner">
                           <Settings className="w-4 h-4" />
                         </div>
                         <span className="font-medium">Profile Settings</span>
                       </DropdownMenuItem>
-                      <DropdownMenuSeparator className="bg-white/10 my-2" />
+                      <DropdownMenuSeparator className="bg-border my-2" />
                       <DropdownMenuItem
                         onClick={handleLogout}
                         className="cursor-pointer rounded-xl hover:bg-destructive/10 text-destructive focus:text-destructive focus:bg-destructive/10 transition-colors p-2"
@@ -970,13 +970,8 @@ export default function BlogHome() {
                 </div>
               ) : (
                 /* Option 1: Standard Newsletter Form Banner */
-                <div className="relative overflow-hidden rounded-2xl bg-background border border-border/50 shadow-2xl p-[1px] group">
-                  {/* Futuristic Background Gradients & Animated Borders (dark mode only) */}
-                  <div className="hidden dark:block absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-purple-500/5 pointer-events-none" />
-                  <div className="hidden dark:block absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-                  <div className="hidden dark:block absolute -top-32 -right-32 w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px] pointer-events-none" />
-
-                  <div className="relative bg-card dark:bg-card/40 backdrop-blur-xl rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8 border border-border dark:border-white/5">
+                <div className="relative overflow-hidden rounded-2xl bg-card border border-border shadow-sm group">
+                  <div className="relative p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
                     {/* Dismiss Button */}
                     <button
                       onClick={() => {

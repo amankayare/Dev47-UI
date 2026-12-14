@@ -566,8 +566,8 @@ export default function AdminDashboard() {
                 : 'justify-between p-3.5'
             } ${
               isActive
-                ? 'bg-muted/80 dark:bg-gradient-to-r dark:from-cornflower-500/20 dark:via-cornflower-500/10 dark:to-transparent border-border dark:border-cornflower-500/40 text-foreground shadow-sm dark:shadow-lg dark:shadow-cornflower-500/10 font-bold'
-                : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/50 dark:hover:bg-cornflower-500/5 hover:border-border/60 dark:hover:border-cornflower-500/10'
+                ? 'bg-muted dark:bg-zinc-900 border-border text-foreground shadow-sm font-bold'
+                : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/50'
             }`}
           >
             <div className="flex items-center gap-3.5 min-w-0">
@@ -651,7 +651,7 @@ export default function AdminDashboard() {
           >
             {/* Admin Identity Micro-Card */}
             <div
-              className={`rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl shadow-sm relative overflow-hidden transition-all ${
+              className={`rounded-3xl border border-border bg-card shadow-sm relative overflow-hidden transition-all ${
                 sidebarCollapsed ? 'p-6 lg:p-3.5' : 'p-6'
               }`}
             >
@@ -717,7 +717,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Vertical Navigation Menu */}
-            <div className="rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl p-3 shadow-sm space-y-1.5">
+            <div className="rounded-3xl border border-border bg-card p-3 shadow-sm space-y-1.5">
               {/* Mobile Collapsible Header */}
               <button
                 type="button"
@@ -804,7 +804,7 @@ export default function AdminDashboard() {
 
             {/* Quick Portals Shortcuts */}
             <div
-              className={`${mobileNavOpen ? 'block' : 'hidden'} lg:block rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl shadow-sm space-y-3 ${
+              className={`${mobileNavOpen ? 'block' : 'hidden'} lg:block rounded-3xl border border-border bg-card shadow-sm space-y-3 ${
                 sidebarCollapsed ? 'p-5 lg:p-3' : 'p-5'
               }`}
             >
@@ -881,15 +881,11 @@ export default function AdminDashboard() {
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
               <TabsContent value="overview" className="mt-0 space-y-6 sm:space-y-8 px-1 sm:px-0">
               {/* Welcome Header */}
-              <div className="relative overflow-hidden text-center space-y-3 p-8 sm:p-12 rounded-[2rem] bg-card dark:bg-gradient-to-b dark:from-cornflower-950 dark:via-cornflower-900/50 dark:to-black/40 shadow-sm border border-border dark:border-cornflower-500/10">
-                {/* Decorative Neon Pulse (dark mode only) */}
-                <div className="hidden dark:block absolute -top-10 -right-10 w-40 h-40 bg-cornflower-500/20 rounded-full blur-3xl animate-pulse"></div>
-                <div className="hidden dark:block absolute -bottom-10 -left-10 w-56 h-56 bg-cornflower-600/10 rounded-full blur-3xl"></div>
-                
-                <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground dark:text-cornflower-50 z-10 relative dark:drop-shadow-[0_0_15px_rgba(100,149,237,0.3)]">
+              <div className="relative overflow-hidden text-center space-y-3 p-8 sm:p-12 rounded-[2rem] bg-card shadow-sm border border-border">
+                <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground relative">
                   Dashboard Overview
                 </h2>
-                <p className="text-base sm:text-lg font-medium text-muted-foreground dark:text-cornflower-300/80 z-10 relative max-w-2xl mx-auto">
+                <p className="text-base sm:text-lg font-medium text-muted-foreground relative max-w-2xl mx-auto">
                   Monitor your digital journey and manage your realm's futuristic content.
                 </p>
               </div>
@@ -897,95 +893,90 @@ export default function AdminDashboard() {
               {/* Stats Cards */}
               <div className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
                 {/* Card 1: Projects */}
-                <Card className="admin-overview-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-3xl border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60">
-                  <div className="hidden dark:block absolute -right-6 -top-6 w-32 h-32 bg-cornflower-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-transparent z-10 relative">
-                    <CardTitle className="text-sm font-bold text-cornflower-900 dark:text-cornflower-100 uppercase tracking-wider">Projects</CardTitle>
-                    <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 backdrop-blur-md rounded-2xl shadow-sm group-hover:rotate-12 transition-transform duration-300">
+                <Card className="admin-overview-card relative overflow-hidden group hover:-translate-y-1.5 hover:shadow-md transition-all duration-300 rounded-3xl border border-border bg-card">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-transparent relative">
+                    <CardTitle className="text-sm font-bold text-foreground uppercase tracking-wider">Projects</CardTitle>
+                    <div className="p-3 bg-cornflower-500/10 dark:bg-zinc-900 border border-border rounded-2xl shadow-sm group-hover:rotate-12 transition-transform duration-300">
                       <FolderOpen className="h-5 w-5 text-cornflower-600 dark:text-cornflower-400" />
                     </div>
                   </CardHeader>
-                  <CardContent className="relative z-10">
-                    <div className="text-4xl font-black text-cornflower-950 dark:text-cornflower-50 tracking-tighter drop-shadow-sm">
+                  <CardContent className="relative">
+                    <div className="text-4xl font-black text-foreground tracking-tighter">
                       {statsLoading ? '...' : stats?.projects_count || 0}
                     </div>
-                    <p className="text-xs font-bold text-cornflower-700/80 dark:text-cornflower-200/80 mt-2 flex items-center gap-1.5 uppercase tracking-wide">
+                    <p className="text-xs font-bold text-muted-foreground mt-2 flex items-center gap-1.5 uppercase tracking-wide">
                       <span className="w-2 h-2 rounded-full bg-cornflower-500 animate-pulse"></span> Active
                     </p>
                   </CardContent>
                 </Card>
 
                 {/* Card 2: Blog Posts */}
-                <Card className="admin-overview-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-3xl border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60">
-                  <div className="hidden dark:block absolute -right-6 -top-6 w-32 h-32 bg-cornflower-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-transparent z-10 relative">
-                    <CardTitle className="text-sm font-bold text-cornflower-900 dark:text-cornflower-100 uppercase tracking-wider">Blog Posts</CardTitle>
-                    <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 backdrop-blur-md rounded-2xl shadow-sm group-hover:-rotate-12 transition-transform duration-300">
+                <Card className="admin-overview-card relative overflow-hidden group hover:-translate-y-1.5 hover:shadow-md transition-all duration-300 rounded-3xl border border-border bg-card">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-transparent relative">
+                    <CardTitle className="text-sm font-bold text-foreground uppercase tracking-wider">Blog Posts</CardTitle>
+                    <div className="p-3 bg-cornflower-500/10 dark:bg-zinc-900 border border-border rounded-2xl shadow-sm group-hover:-rotate-12 transition-transform duration-300">
                       <FileText className="h-5 w-5 text-cornflower-600 dark:text-cornflower-400" />
                     </div>
                   </CardHeader>
-                  <CardContent className="relative z-10">
-                    <div className="text-4xl font-black text-cornflower-950 dark:text-cornflower-50 tracking-tighter drop-shadow-sm">
+                  <CardContent className="relative">
+                    <div className="text-4xl font-black text-foreground tracking-tighter">
                       {statsLoading ? '...' : stats?.blogs_count || 0}
                     </div>
-                    <p className="text-xs font-bold text-cornflower-700/80 dark:text-cornflower-200/80 mt-2 flex items-center gap-1.5 uppercase tracking-wide">
+                    <p className="text-xs font-bold text-muted-foreground mt-2 flex items-center gap-1.5 uppercase tracking-wide">
                       <span className="w-2 h-2 rounded-full bg-cornflower-400 animate-pulse"></span> Published
                     </p>
                   </CardContent>
                 </Card>
 
                 {/* Card 3: Certifications */}
-                <Card className="admin-overview-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-3xl border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60">
-                  <div className="hidden dark:block absolute -right-6 -top-6 w-32 h-32 bg-cornflower-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-transparent z-10 relative">
-                    <CardTitle className="text-sm font-bold text-cornflower-900 dark:text-cornflower-100 uppercase tracking-wider">Certs</CardTitle>
-                    <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 backdrop-blur-md rounded-2xl shadow-sm group-hover:rotate-12 transition-transform duration-300">
+                <Card className="admin-overview-card relative overflow-hidden group hover:-translate-y-1.5 hover:shadow-md transition-all duration-300 rounded-3xl border border-border bg-card">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-transparent relative">
+                    <CardTitle className="text-sm font-bold text-foreground uppercase tracking-wider">Certs</CardTitle>
+                    <div className="p-3 bg-cornflower-500/10 dark:bg-zinc-900 border border-border rounded-2xl shadow-sm group-hover:rotate-12 transition-transform duration-300">
                       <Award className="h-5 w-5 text-cornflower-600 dark:text-cornflower-400" />
                     </div>
                   </CardHeader>
-                  <CardContent className="relative z-10">
-                    <div className="text-4xl font-black text-cornflower-950 dark:text-cornflower-50 tracking-tighter drop-shadow-sm">
+                  <CardContent className="relative">
+                    <div className="text-4xl font-black text-foreground tracking-tighter">
                       {statsLoading ? '...' : stats?.certifications_count || 0}
                     </div>
-                    <p className="text-xs font-bold text-cornflower-700/80 dark:text-cornflower-200/80 mt-2 flex items-center gap-1.5 uppercase tracking-wide">
-                      <span className="w-2 h-2 rounded-full bg-cornflower-300 animate-pulse"></span> Earned
+                    <p className="text-xs font-bold text-muted-foreground mt-2 flex items-center gap-1.5 uppercase tracking-wide">
+                      <span className="w-2 h-2 rounded-full bg-cornflower-400 animate-pulse"></span> Earned
                     </p>
                   </CardContent>
                 </Card>
 
                 {/* Card 4: Messages */}
-                <Card className="admin-overview-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-3xl border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60">
-                  <div className="hidden dark:block absolute -right-6 -top-6 w-32 h-32 bg-cornflower-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-transparent z-10 relative">
-                    <CardTitle className="text-sm font-bold text-cornflower-900 dark:text-cornflower-100 uppercase tracking-wider">Messages</CardTitle>
-                    <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 backdrop-blur-md rounded-2xl shadow-sm group-hover:-rotate-12 transition-transform duration-300">
+                <Card className="admin-overview-card relative overflow-hidden group hover:-translate-y-1.5 hover:shadow-md transition-all duration-300 rounded-3xl border border-border bg-card">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-transparent relative">
+                    <CardTitle className="text-sm font-bold text-foreground uppercase tracking-wider">Messages</CardTitle>
+                    <div className="p-3 bg-cornflower-500/10 dark:bg-zinc-900 border border-border rounded-2xl shadow-sm group-hover:-rotate-12 transition-transform duration-300">
                       <MessageSquare className="h-5 w-5 text-cornflower-600 dark:text-cornflower-400" />
                     </div>
                   </CardHeader>
-                  <CardContent className="relative z-10">
-                    <div className="text-4xl font-black text-cornflower-950 dark:text-cornflower-50 tracking-tighter drop-shadow-sm">
+                  <CardContent className="relative">
+                    <div className="text-4xl font-black text-foreground tracking-tighter">
                       {statsLoading ? '...' : stats?.contact_messages_count || 0}
                     </div>
-                    <p className="text-xs font-bold text-cornflower-700/80 dark:text-cornflower-200/80 mt-2 flex items-center gap-1.5 uppercase tracking-wide">
+                    <p className="text-xs font-bold text-muted-foreground mt-2 flex items-center gap-1.5 uppercase tracking-wide">
                       <span className="w-2 h-2 rounded-full bg-cornflower-400 animate-pulse"></span> Inquiries
                     </p>
                   </CardContent>
                 </Card>
 
                 {/* Card 5: Users */}
-                <Card className="admin-overview-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-3xl border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60">
-                  <div className="hidden dark:block absolute -right-6 -top-6 w-32 h-32 bg-cornflower-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-transparent z-10 relative">
-                    <CardTitle className="text-sm font-bold text-cornflower-900 dark:text-cornflower-100 uppercase tracking-wider">Users</CardTitle>
-                    <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 backdrop-blur-md rounded-2xl shadow-sm group-hover:rotate-12 transition-transform duration-300">
+                <Card className="admin-overview-card relative overflow-hidden group hover:-translate-y-1.5 hover:shadow-md transition-all duration-300 rounded-3xl border border-border bg-card">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-transparent relative">
+                    <CardTitle className="text-sm font-bold text-foreground uppercase tracking-wider">Users</CardTitle>
+                    <div className="p-3 bg-cornflower-500/10 dark:bg-zinc-900 border border-border rounded-2xl shadow-sm group-hover:rotate-12 transition-transform duration-300">
                       <Users className="h-5 w-5 text-cornflower-600 dark:text-cornflower-400" />
                     </div>
                   </CardHeader>
-                  <CardContent className="relative z-10">
-                    <div className="text-4xl font-black text-cornflower-950 dark:text-cornflower-50 tracking-tighter drop-shadow-sm">
+                  <CardContent className="relative">
+                    <div className="text-4xl font-black text-foreground tracking-tighter">
                       {statsLoading ? '...' : stats?.users_count || 0}
                     </div>
-                    <p className="text-xs font-bold text-cornflower-800/80 dark:text-cornflower-200/80 mt-2 flex items-center gap-1.5 uppercase tracking-wide">
+                    <p className="text-xs font-bold text-muted-foreground mt-2 flex items-center gap-1.5 uppercase tracking-wide">
                       <span className="w-2 h-2 rounded-full bg-cornflower-500 animate-pulse"></span> Registered
                     </p>
                   </CardContent>
@@ -994,7 +985,7 @@ export default function AdminDashboard() {
             </TabsContent>
 
             <TabsContent value="users" className="space-y-6 sm:space-y-8 px-1 sm:px-0">
-              <Card className="admin-overview-card relative overflow-hidden rounded-[2.5rem] border border-border dark:border-cornflower-500/10 bg-card dark:bg-black/40 backdrop-blur-2xl shadow-lg">
+              <Card className="admin-overview-card relative overflow-hidden rounded-[2.5rem] border border-border bg-card shadow-sm">
                 <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/10 p-6 sm:p-8">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full gap-4">
                     <CardTitle className="flex items-center gap-3 text-2xl font-black text-cornflower-900 dark:text-cornflower-50">
@@ -1038,7 +1029,7 @@ export default function AdminDashboard() {
                           usersData?.users?.map((user: User) => (
                             <div
                               key={user.id}
-                              className="group relative overflow-hidden flex flex-col p-5 rounded-[2rem] border border-border dark:border-cornflower-500/10 bg-card dark:bg-gradient-to-br dark:from-white/10 dark:to-transparent backdrop-blur-md hover:shadow-md dark:hover:shadow-xl dark:hover:shadow-cornflower-500/10 transition-all duration-500"
+                              className="group relative overflow-hidden flex flex-col p-5 rounded-[2rem] border border-border bg-muted/25 dark:bg-zinc-900/70 hover:shadow-md transition-all duration-300"
                             >
                               <div className="flex items-center space-x-4 mb-4">
                                 <div className="w-14 h-14 bg-gradient-to-tr from-cornflower-400 to-cornflower-600 dark:from-cornflower-600 dark:to-cornflower-400 rounded-[1.25rem] flex items-center justify-center flex-shrink-0 shadow-lg transform group-hover:rotate-6 transition-transform">
@@ -1057,7 +1048,7 @@ export default function AdminDashboard() {
                                         ✍️ Writer
                                       </Badge>
                                     ) : (
-                                      <Badge className="bg-cornflower-100 dark:bg-cornflower-500/10 text-cornflower-700 dark:text-cornflower-300 border-0 rounded-full text-[10px] font-black uppercase tracking-wider">
+                                      <Badge className="bg-muted text-muted-foreground dark:bg-zinc-800 dark:text-zinc-300 border-0 rounded-full text-[10px] font-black uppercase tracking-wider">
                                         👤 Apprentice
                                       </Badge>
                                     )}
@@ -1174,7 +1165,7 @@ export default function AdminDashboard() {
             </TabsContent>
 
             <TabsContent value="messages" className="space-y-6 sm:space-y-8 px-1 sm:px-0">
-              <Card className="admin-overview-card relative overflow-hidden rounded-[2.5rem] border border-border dark:border-cornflower-500/10 bg-card dark:bg-black/40 backdrop-blur-2xl shadow-lg">
+              <Card className="admin-overview-card relative overflow-hidden rounded-[2.5rem] border border-border bg-card shadow-sm">
                 <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/10 p-6 sm:p-8">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full gap-4">
                     <CardTitle className="flex items-center gap-3 text-2xl font-black text-cornflower-900 dark:text-cornflower-50">
@@ -1427,11 +1418,11 @@ export default function AdminDashboard() {
                       return (
                         <Card
                           key={mod.id}
-                          className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/20 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col"
+                          className="admin-content-card relative overflow-hidden group hover:-translate-y-1.5 hover:shadow-md transition-all duration-300 rounded-[2.5rem] border border-border bg-card flex flex-col"
                         >
-                          <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
-                            <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                              <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
+                          <CardHeader className="bg-transparent border-b border-border p-6">
+                            <CardTitle className="flex items-center gap-3 text-xl font-black text-foreground">
+                              <div className="p-3 bg-cornflower-500/10 dark:bg-zinc-900 border border-border rounded-2xl shadow-sm shrink-0">
                                 <Icon className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
                               </div>
                               {mod.label}
@@ -1574,21 +1565,21 @@ export default function AdminDashboard() {
 
             {/* Platform & Banner Settings Tab */}
             <TabsContent value="settings" className="mt-0 space-y-6 sm:space-y-8 px-1 sm:px-0">
-              <div className="relative overflow-hidden space-y-3 p-8 sm:p-10 rounded-[2rem] bg-card dark:bg-gradient-to-b dark:from-cornflower-950 dark:via-cornflower-900/50 dark:to-black/40 shadow-sm border border-border dark:border-cornflower-500/10">
+              <div className="relative overflow-hidden space-y-3 p-8 sm:p-10 rounded-[2rem] bg-card shadow-sm border border-border">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cornflower-500/10 border border-cornflower-500/20 text-cornflower-600 dark:text-cornflower-400 text-xs font-semibold uppercase tracking-wider">
                   <Sparkles className="w-3.5 h-3.5" />
                   System Configuration
                 </div>
-                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground dark:text-cornflower-50">
+                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
                   Platform & Promotion Settings
                 </h2>
-                <p className="text-sm sm:text-base font-medium text-muted-foreground dark:text-cornflower-300/80 max-w-2xl">
+                <p className="text-sm sm:text-base font-medium text-muted-foreground max-w-2xl">
                   Configure the global promotional banner, broadcast to subscribers, and manage platform-wide display properties.
                 </p>
               </div>
 
               {/* Newsletter Banner Dynamic Management */}
-              <Card className="admin-content-card relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] border border-border dark:border-cornflower-500/15 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 shadow-lg">
+              <Card className="admin-content-card relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] border border-border bg-card shadow-sm">
                 <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-5 sm:p-8">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <CardTitle className="flex items-start sm:items-center gap-3 text-lg sm:text-xl font-black text-cornflower-950 dark:text-cornflower-50 min-w-0">

@@ -39,6 +39,7 @@ export default {
         purple: dev47Brand,
         sky: dev47Brand,
         violet: dev47Brand,
+        cornflower: dev47Brand,
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {
@@ -64,19 +65,6 @@ export default {
         accent: {
           DEFAULT: "var(--accent)",
           foreground: "var(--accent-foreground)",
-        },
-        cornflower: {
-          50: "var(--cornflower-50)",
-          100: "var(--cornflower-100)",
-          200: "var(--cornflower-200)",
-          300: "var(--cornflower-300)",
-          400: "var(--cornflower-400)",
-          500: "var(--cornflower-500)",
-          600: "var(--cornflower-600)",
-          700: "var(--cornflower-700)",
-          800: "var(--cornflower-800)",
-          900: "var(--cornflower-900)",
-          950: "var(--cornflower-950)",
         },
         destructive: {
           DEFAULT: "var(--destructive)",

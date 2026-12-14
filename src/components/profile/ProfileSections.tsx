@@ -518,7 +518,7 @@ export function ProfileSections({
                       />
                     </div>
                   ) : (
-                    <div className="w-full sm:w-40 sm:h-28 aspect-video sm:aspect-auto rounded-xl bg-muted/40 dark:bg-gradient-to-br dark:from-cyan-950/40 dark:via-blue-950/30 dark:to-purple-950/40 flex items-center justify-center flex-shrink-0 border border-border/40">
+                    <div className="w-full sm:w-40 sm:h-28 aspect-video sm:aspect-auto rounded-xl bg-muted/40 dark:bg-zinc-900 flex items-center justify-center flex-shrink-0 border border-border">
                       <BookOpen className="w-8 h-8 text-cyan-500/40" />
                     </div>
                   )}

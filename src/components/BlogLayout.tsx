@@ -381,7 +381,7 @@ export default function BlogLayout({
                     <DropdownMenuTrigger asChild>
                       <Button
                         variant="ghost"
-                        className="flex items-center gap-2.5 px-2 py-1.5 h-10 rounded-full border border-white/10 bg-background/50 backdrop-blur-md shadow-sm hover:shadow-md hover:bg-white/5 transition-all duration-300"
+                        className="flex items-center gap-2.5 px-2 py-1.5 h-10 rounded-full border border-border bg-card shadow-sm hover:bg-muted transition-all duration-300"
                       >
                         <div className="flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 shadow-inner">
                           <User className="w-4 h-4 text-white" />
@@ -389,15 +389,15 @@ export default function BlogLayout({
                         <span className="text-sm font-semibold tracking-wide text-foreground pr-1">
                           {currentUser.username || currentUser.name}
                         </span>
-                        <div className="flex items-center justify-center w-5 h-5 rounded-full bg-white/5 border border-white/10">
+                        <div className="flex items-center justify-center w-5 h-5 rounded-full bg-muted border border-border">
                           <ChevronDown className="w-3 h-3 text-muted-foreground" />
                         </div>
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" sideOffset={8} className="w-56 bg-background/80 backdrop-blur-xl border border-white/10 shadow-2xl rounded-xl p-2">
+                    <DropdownMenuContent align="end" sideOffset={8} className="w-56 bg-popover backdrop-blur-xl border border-border shadow-2xl rounded-xl p-2">
                       <DropdownMenuItem
                         onClick={() => setLocation(currentUser.is_admin ? '/admin#profile' : '/profile')}
-                        className="cursor-pointer rounded-xl hover:bg-white/5 transition-colors p-2 focus:bg-primary/10"
+                        className="cursor-pointer rounded-xl hover:bg-muted transition-colors p-2 focus:bg-primary/10"
                       >
                         <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary mr-3 shadow-inner">
                           <Settings className="w-4 h-4" />
@@ -405,7 +405,7 @@ export default function BlogLayout({
                         <span className="font-medium">Profile Settings</span>
                       </DropdownMenuItem>
 
-                      <DropdownMenuSeparator className="bg-white/10 my-2" />
+                      <DropdownMenuSeparator className="bg-border my-2" />
 
                       <DropdownMenuItem
                         onClick={handleLogout}
@@ -581,7 +581,7 @@ export default function BlogLayout({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <div className="space-y-8 bg-background/40 backdrop-blur-xl border border-white/10 rounded-xl p-6 lg:p-10 shadow-2xl">
+            <div className="space-y-8 bg-card border border-border rounded-xl p-6 lg:p-10 shadow-sm">
               {/* Hero Section */}
               <BlogHero
                 id={id}
@@ -597,7 +597,7 @@ export default function BlogLayout({
               />
 
               {coverImage && (
-                <div className="w-full overflow-hidden rounded-xl shadow-xl border border-white/5">
+                <div className="w-full overflow-hidden rounded-xl shadow-md border border-border">
                   <BlogCoverImage src={coverImage} alt={title} />
                 </div>
               )}
@@ -876,10 +876,10 @@ function BlogHero({ id, title, excerpt, featured, author, date, readingTime, tag
       </div>
 
       {/* Meta Information & Share */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 py-4 border-y border-white/5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 py-4 border-y border-border">
         <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground font-medium">
           {author && (
-            <div className="flex items-center gap-2.5 bg-background/50 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10">
+            <div className="flex items-center gap-2.5 bg-muted/50 px-3 py-1.5 rounded-full border border-border">
               {author.avatar ? (
                 <img
                   src={apiAssetUrl(author.avatar || '')}
@@ -921,7 +921,7 @@ function BlogHero({ id, title, excerpt, featured, author, date, readingTime, tag
               className={`flex items-center gap-2.5 px-6 py-6 rounded-full font-bold text-xs uppercase tracking-wider transition-all duration-300 border ${
                 bookmarked
                   ? 'bg-cyan-500/15 border-cyan-500/50 text-cyan-400 shadow-lg shadow-cyan-500/20 hover:bg-cyan-500/25'
-                  : 'border-white/10 hover:border-cyan-500/30 hover:bg-cyan-500/5 text-foreground'
+                  : 'border-border hover:border-cyan-500/30 hover:bg-cyan-500/5 text-foreground'
               }`}
             >
               <Bookmark className={`w-4 h-4 transition-all ${bookmarked ? 'fill-cyan-400 text-cyan-400' : 'text-muted-foreground'}`} />

@@ -274,10 +274,7 @@ export default function BlogsManagement({
     <>
         <div className="space-y-8 sm:space-y-10">
           {/* Enhanced Header Section */}
-          <div className="bg-card dark:bg-gradient-to-r dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 rounded-3xl p-5 sm:p-8 border border-border dark:border-cornflower-500/10 shadow-sm relative z-20 overflow-visible">
-            <div className="hidden dark:block pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
-              <div className="absolute -top-24 -right-24 w-64 h-64 bg-cornflower-500/5 rounded-full blur-3xl"></div>
-            </div>
+          <div className="bg-card rounded-3xl p-5 sm:p-8 border border-border shadow-sm relative z-20 overflow-visible">
             
             <div className="relative z-10 space-y-6 sm:space-y-8">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
