@@ -19,6 +19,7 @@ const CertificationsManagement = lazy(() => import("./pages/admin/Certifications
 const AboutManagement = lazy(() => import("./pages/admin/AboutManagement"));
 const ExperienceManagement = lazy(() => import("./pages/admin/ExperienceManagement"));
 const TechnicalSkillsManagement = lazy(() => import("./pages/admin/TechnicalSkillsManagement"));
+const AdminSettings = lazy(() => import("./pages/admin/AdminSettings"));
 const BlogEditor = lazy(() => import("./pages/admin/BlogEditor"));
 const WriterBlogEditor = lazy(() => import("./pages/writer/WriterBlogEditor"));
 import { queryClient } from "./lib/queryClient";
@@ -153,6 +154,7 @@ function App() {
                 <Route path="/admin/about">{() => <DelayedContent><AboutManagement /></DelayedContent>}</Route>
                 <Route path="/admin/experience">{() => <DelayedContent><ExperienceManagement /></DelayedContent>}</Route>
                 <Route path="/admin/technical-skills">{() => <DelayedContent><TechnicalSkillsManagement /></DelayedContent>}</Route>
+                <Route path="/admin/settings" component={AdminSettings} />
                 <Route path="/blog/:id">
                   {(params) => {
                     if (isProdMainDomain) {

@@ -5,7 +5,6 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTheme } from '@/components/ui/theme-provider';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { ProfileButton } from '@/components/admin/ProfileButton';
-import { ProfileModal } from '@/components/admin/ProfileModal';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -72,7 +71,6 @@ export default function AdminDashboard() {
   const [pageSize] = useState(10); // You can make this adjustable if desired
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [bannerModalOpen, setBannerModalOpen] = useState(false);
   const [subscribersModalOpen, setSubscribersModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');

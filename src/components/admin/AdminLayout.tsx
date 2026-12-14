@@ -5,7 +5,6 @@ import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { LogOut, ArrowLeft, Sun, Moon, User, ChevronDown, Settings } from 'lucide-react';
 import { ThemeProvider, useTheme } from '@/components/ui/theme-provider';
-import { ProfileModal } from './ProfileModal';
 import { apiUrl } from '@/utils/api';
 import { isDev47Subdomain } from '@/utils/urlUtils';
 import { logoutSession, clearAuthSession, getCurrentUser, triggerRedirectTransition } from '@/utils/authSession';
@@ -55,7 +54,6 @@ function AdminLayoutContent({ children, title, backTo, allowWriter }: AdminLayou
   const { theme, setTheme } = useTheme();
   const [currentUser, setCurrentUser] = useState<User | null>(() => getCurrentUser() as User | null);
   const [isVerifying, setIsVerifying] = useState(!currentUser);
-  const [profileModalOpen, setProfileModalOpen] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -217,7 +215,7 @@ function AdminLayoutContent({ children, title, backTo, allowWriter }: AdminLayou
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" sideOffset={8} className="w-64 bg-white/60 dark:bg-black/40 backdrop-blur-3xl border border-white/50 dark:border-white/10 shadow-2xl rounded-[2rem] p-3">
                   <DropdownMenuItem 
-                    onClick={() => setProfileModalOpen(true)} 
+                    onClick={() => setLocation('/admin/settings')} 
                     className="cursor-pointer rounded-2xl hover:bg-cornflower-500/10 dark:hover:bg-cornflower-500/10 transition-colors p-3 mb-1"
                   >
                     <div className="flex items-center justify-center w-9 h-9 rounded-full bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-300 mr-3 shadow-inner">
@@ -284,7 +282,7 @@ function AdminLayoutContent({ children, title, backTo, allowWriter }: AdminLayou
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" sideOffset={8} className="w-64 bg-white/70 dark:bg-black/40 backdrop-blur-3xl border border-white/50 dark:border-white/10 shadow-2xl rounded-[2.5rem] p-4">
                   <DropdownMenuItem 
-                    onClick={() => setProfileModalOpen(true)} 
+                    onClick={() => setLocation('/admin/settings')} 
                     className="cursor-pointer rounded-[1.5rem] hover:bg-cornflower-500/10 dark:hover:bg-cornflower-500/10 transition-colors p-3 mb-2"
                   >
                     <div className="flex items-center justify-center w-10 h-10 rounded-full bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-300 mr-3 shadow-inner">
@@ -326,12 +324,6 @@ function AdminLayoutContent({ children, title, backTo, allowWriter }: AdminLayou
           {children}
         </div>
       </main>
-
-      {/* Profile Modal */}
-      <ProfileModal 
-        isOpen={profileModalOpen} 
-        onClose={() => setProfileModalOpen(false)} 
-      />
     </div>
   );
 }
