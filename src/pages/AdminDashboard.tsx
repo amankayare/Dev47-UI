@@ -12,7 +12,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
-import { LogOut, Users, MessageSquare, FolderOpen, FileText, Award, BarChart3, User, Briefcase, Code, ShieldCheck, Sun, Moon, ArrowLeft, Eye, EyeOff, Trash2, Settings, ChevronDown, ChevronRight, Mail, Clock, Edit, Sparkles, Shield } from 'lucide-react';
+import { LogOut, Users, MessageSquare, FolderOpen, FileText, Award, BarChart3, User, Briefcase, Code, ShieldCheck, Sun, Moon, ArrowLeft, Eye, EyeOff, Trash2, Settings, ChevronDown, ChevronRight, Mail, Clock, Edit, Sparkles, Shield, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useDeleteConfirmation } from '@/hooks/useDeleteConfirmation';
 import { apiGet, apiPut, apiDelete, apiUrl } from '@/utils/api';
@@ -74,6 +74,23 @@ export default function AdminDashboard() {
   const [bannerModalOpen, setBannerModalOpen] = useState(false);
   const [subscribersModalOpen, setSubscribersModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('dev47_admin_sidebar_collapsed') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleSidebar = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('dev47_admin_sidebar_collapsed', String(next));
+      } catch {}
+      return next;
+    });
+  };
 
   // Delete confirmation setup for messages
   const deleteConfirmation = useDeleteConfirmation({
@@ -434,22 +451,61 @@ export default function AdminDashboard() {
           })}
         </div>
 
-        {/* 2-Column Vertical Navigation Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Vertical Navigation Sidebar */}
-          <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+        {/* 2-Column Vertical Navigation Layout */}
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
+          {/* Left Column: Collapsible Vertical Navigation Sidebar */}
+          <aside
+            className={`w-full shrink-0 space-y-6 lg:sticky lg:top-24 transition-[width] duration-300 ${
+              sidebarCollapsed ? 'lg:w-[84px]' : 'lg:w-[320px] xl:w-[350px]'
+            }`}
+          >
             {/* Admin Identity Micro-Card */}
-            <div className="rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl p-6 shadow-sm relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
+            <div
+              className={`rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl shadow-sm relative overflow-hidden transition-all ${
+                sidebarCollapsed ? 'p-6 lg:p-3.5' : 'p-6'
+              }`}
+            >
+              <div
+                className={`absolute top-0 right-0 p-4 opacity-5 pointer-events-none ${
+                  sidebarCollapsed ? 'lg:hidden' : ''
+                }`}
+              >
                 <ShieldCheck className="w-24 h-24 text-cornflower-600" />
               </div>
-              <div className="flex items-center gap-4 relative z-10">
-                <Avatar className="h-14 w-14 border-2 border-cornflower-500/40 ring-4 ring-cornflower-500/10 shadow-md">
-                  <AvatarFallback className="bg-gradient-to-tr from-cornflower-600 via-indigo-600 to-purple-600 text-white font-black text-xl">
-                    {currentUser.username.charAt(0).toUpperCase()}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="space-y-1 min-w-0 flex-1">
+              <div
+                className={`flex items-center gap-4 relative z-10 ${
+                  sidebarCollapsed ? 'lg:justify-center' : ''
+                }`}
+              >
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="relative cursor-default">
+                      <Avatar
+                        className={`border-2 border-cornflower-500/40 ring-4 ring-cornflower-500/10 shadow-md transition-all ${
+                          sidebarCollapsed ? 'h-14 w-14 lg:h-11 lg:w-11' : 'h-14 w-14'
+                        }`}
+                      >
+                        <AvatarFallback className="bg-gradient-to-tr from-cornflower-600 via-indigo-600 to-purple-600 text-white font-black text-xl">
+                          {currentUser.username.charAt(0).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                      {sidebarCollapsed && (
+                        <span
+                          className="hidden lg:block absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-green-500 ring-2 ring-card"
+                          title="Console Active"
+                        />
+                      )}
+                    </div>
+                  </TooltipTrigger>
+                  {sidebarCollapsed && (
+                    <TooltipContent side="right" className="hidden lg:block">
+                      <div className="font-bold">{currentUser.username}</div>
+                      <div className="text-xs text-muted-foreground">Master Admin · Console Active</div>
+                    </TooltipContent>
+                  )}
+                </Tooltip>
+
+                <div className={`space-y-1 min-w-0 flex-1 ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h2 className="font-bold text-lg text-foreground tracking-tight truncate">
                       {currentUser.username}
@@ -472,107 +528,213 @@ export default function AdminDashboard() {
 
             {/* Vertical Navigation Menu */}
             <div className="rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl p-3 shadow-sm space-y-1.5">
-              <div className="px-3 py-2 text-[11px] font-black uppercase tracking-wider text-muted-foreground dark:text-cornflower-300/60">
-                Administration
+              <div
+                className={`flex items-center px-2 py-1.5 ${
+                  sidebarCollapsed ? 'justify-between lg:justify-center' : 'justify-between'
+                }`}
+              >
+                <span
+                  className={`px-1 text-[11px] font-black uppercase tracking-wider text-muted-foreground dark:text-cornflower-300/60 ${
+                    sidebarCollapsed ? 'lg:hidden' : ''
+                  }`}
+                >
+                  Administration
+                </span>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      onClick={toggleSidebar}
+                      aria-label={sidebarCollapsed ? 'Expand sidebar menu' : 'Collapse sidebar menu'}
+                      className="hidden lg:inline-flex h-8 w-8 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted/70"
+                    >
+                      {sidebarCollapsed ? (
+                        <PanelLeftOpen className="w-4 h-4" />
+                      ) : (
+                        <PanelLeftClose className="w-4 h-4" />
+                      )}
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent side="right">
+                    {sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                  </TooltipContent>
+                </Tooltip>
               </div>
 
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeTab === item.id;
                 return (
-                  <button
-                    key={item.id}
-                    onClick={() => {
-                      setActiveTab(item.id);
-                      if (item.id === 'overview') {
-                        window.history.replaceState(null, '', window.location.pathname);
-                      } else {
-                        window.history.replaceState(null, '', `#${item.id}`);
-                      }
-                    }}
-                    className={`w-full group flex items-center justify-between p-3.5 rounded-2xl transition-all duration-300 text-left border ${
-                      isActive
-                        ? 'bg-muted/80 dark:bg-gradient-to-r dark:from-cornflower-500/20 dark:via-cornflower-500/10 dark:to-transparent border-border dark:border-cornflower-500/40 text-foreground shadow-sm dark:shadow-lg dark:shadow-cornflower-500/10 font-bold'
-                        : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/50 dark:hover:bg-cornflower-500/5 hover:border-border/60 dark:hover:border-cornflower-500/10'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div
-                        className={`p-2.5 rounded-xl transition-all duration-300 ${
+                  <Tooltip key={item.id}>
+                    <TooltipTrigger asChild>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveTab(item.id);
+                          if (item.id === 'overview') {
+                            window.history.replaceState(null, '', window.location.pathname);
+                          } else {
+                            window.history.replaceState(null, '', `#${item.id}`);
+                          }
+                        }}
+                        aria-label={item.label}
+                        className={`w-full group flex items-center rounded-2xl transition-all duration-300 text-left border ${
+                          sidebarCollapsed
+                            ? 'justify-between p-3.5 lg:justify-center lg:p-2.5'
+                            : 'justify-between p-3.5'
+                        } ${
                           isActive
-                            ? 'bg-cornflower-500 text-white shadow-sm dark:shadow-md dark:shadow-cornflower-500/30'
-                            : 'bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-400 group-hover:bg-cornflower-500/20 group-hover:text-foreground'
+                            ? 'bg-muted/80 dark:bg-gradient-to-r dark:from-cornflower-500/20 dark:via-cornflower-500/10 dark:to-transparent border-border dark:border-cornflower-500/40 text-foreground shadow-sm dark:shadow-lg dark:shadow-cornflower-500/10 font-bold'
+                            : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/50 dark:hover:bg-cornflower-500/5 hover:border-border/60 dark:hover:border-cornflower-500/10'
                         }`}
                       >
-                        <Icon className="w-4 h-4 flex-shrink-0" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm tracking-tight truncate">
-                            {item.label}
-                          </span>
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <div
+                            className={`relative p-2.5 rounded-xl transition-all duration-300 ${
+                              isActive
+                                ? 'bg-cornflower-500 text-white shadow-sm dark:shadow-md dark:shadow-cornflower-500/30'
+                                : 'bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-400 group-hover:bg-cornflower-500/20 group-hover:text-foreground'
+                            }`}
+                          >
+                            <Icon className="w-4 h-4 flex-shrink-0" />
+                            {sidebarCollapsed && item.badge !== undefined && (
+                              <span
+                                className={`hidden lg:flex absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 items-center justify-center rounded-full text-[9px] font-black shadow-sm ${
+                                  item.badgeVariant === 'destructive'
+                                    ? 'bg-red-500 text-white'
+                                    : 'bg-cornflower-600 text-white'
+                                }`}
+                              >
+                                {item.badge}
+                              </span>
+                            )}
+                          </div>
+                          <div className={`min-w-0 ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
+                            <div className="flex items-center gap-2">
+                              <span className="text-sm tracking-tight truncate">
+                                {item.label}
+                              </span>
+                            </div>
+                            <p className="text-[11px] text-muted-foreground/80 truncate font-normal">
+                              {item.description}
+                            </p>
+                          </div>
                         </div>
-                        <p className="text-[11px] text-muted-foreground/80 truncate font-normal">
-                          {item.description}
-                        </p>
-                      </div>
-                    </div>
 
-                    <div className="flex items-center gap-2 flex-shrink-0 ml-2">
-                      {item.badge !== undefined && (
-                        <Badge
-                          variant={item.badgeVariant === 'destructive' ? 'destructive' : 'secondary'}
-                          className={`text-xs px-2 py-0.5 rounded-full font-bold shadow-sm ${
-                            item.badgeVariant === 'destructive'
-                              ? 'bg-red-500 text-white animate-pulse'
-                              : 'bg-cornflower-500/15 text-cornflower-600 dark:text-cornflower-300 border border-cornflower-500/30'
+                        <div
+                          className={`flex items-center gap-2 flex-shrink-0 ml-2 ${
+                            sidebarCollapsed ? 'lg:hidden' : ''
                           }`}
                         >
-                          {item.badge}
-                        </Badge>
-                      )}
-                      <ChevronRight
-                        className={`w-4 h-4 text-muted-foreground/40 transition-transform group-hover:translate-x-0.5 ${
-                          isActive ? 'text-cornflower-500 dark:text-cornflower-400 opacity-100' : 'opacity-0 group-hover:opacity-100'
-                        }`}
-                      />
-                    </div>
-                  </button>
+                          {item.badge !== undefined && (
+                            <Badge
+                              variant={item.badgeVariant === 'destructive' ? 'destructive' : 'secondary'}
+                              className={`text-xs px-2 py-0.5 rounded-full font-bold shadow-sm ${
+                                item.badgeVariant === 'destructive'
+                                  ? 'bg-red-500 text-white animate-pulse'
+                                  : 'bg-cornflower-500/15 text-cornflower-600 dark:text-cornflower-300 border border-cornflower-500/30'
+                              }`}
+                            >
+                              {item.badge}
+                            </Badge>
+                          )}
+                          <ChevronRight
+                            className={`w-4 h-4 text-muted-foreground/40 transition-transform group-hover:translate-x-0.5 ${
+                              isActive ? 'text-cornflower-500 dark:text-cornflower-400 opacity-100' : 'opacity-0 group-hover:opacity-100'
+                            }`}
+                          />
+                        </div>
+                      </button>
+                    </TooltipTrigger>
+                    {sidebarCollapsed && (
+                      <TooltipContent side="right" className="hidden lg:block">
+                        <div className="font-bold">{item.label}</div>
+                        <div className="text-xs text-muted-foreground">{item.description}</div>
+                      </TooltipContent>
+                    )}
+                  </Tooltip>
                 );
               })}
             </div>
 
             {/* Quick Portals Shortcuts */}
-            <div className="rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl p-5 shadow-sm space-y-3">
-              <div className="flex items-center justify-between text-xs font-bold text-muted-foreground uppercase tracking-wider">
+            <div
+              className={`rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl shadow-sm space-y-3 ${
+                sidebarCollapsed ? 'p-5 lg:p-3' : 'p-5'
+              }`}
+            >
+              <div
+                className={`flex items-center justify-between text-xs font-bold text-muted-foreground uppercase tracking-wider ${
+                  sidebarCollapsed ? 'lg:hidden' : ''
+                }`}
+              >
                 <span>Quick Portals</span>
                 <span className="text-[10px] text-cornflower-500 font-mono">LIVE</span>
               </div>
-              <div className="grid grid-cols-2 gap-2 pt-1">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => window.open('/blogs', '_blank')}
-                  className="w-full text-xs font-semibold rounded-xl border-border dark:border-cornflower-500/20 hover:bg-muted dark:hover:bg-cornflower-500/10 justify-start"
-                >
-                  <FileText className="w-3.5 h-3.5 mr-1.5 text-cornflower-500" />
-                  Blog Portal ↗
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => window.open('/', '_blank')}
-                  className="w-full text-xs font-semibold rounded-xl border-border dark:border-cornflower-500/20 hover:bg-muted dark:hover:bg-cornflower-500/10 justify-start"
-                >
-                  <FolderOpen className="w-3.5 h-3.5 mr-1.5 text-cornflower-500" />
-                  Portfolio ↗
-                </Button>
+              <div
+                className={`grid gap-2 pt-1 ${
+                  sidebarCollapsed ? 'grid-cols-2 lg:grid-cols-1 lg:pt-0' : 'grid-cols-2'
+                }`}
+              >
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => window.open('/blogs', '_blank')}
+                      aria-label="Open Blog Portal"
+                      className={`w-full text-xs font-semibold rounded-xl border-border dark:border-cornflower-500/20 hover:bg-muted dark:hover:bg-cornflower-500/10 ${
+                        sidebarCollapsed ? 'justify-start lg:justify-center lg:px-0' : 'justify-start'
+                      }`}
+                    >
+                      <FileText
+                        className={`w-3.5 h-3.5 text-cornflower-500 ${
+                          sidebarCollapsed ? 'mr-1.5 lg:mr-0' : 'mr-1.5'
+                        }`}
+                      />
+                      <span className={sidebarCollapsed ? 'lg:hidden' : ''}>Blog Portal ↗</span>
+                    </Button>
+                  </TooltipTrigger>
+                  {sidebarCollapsed && (
+                    <TooltipContent side="right" className="hidden lg:block">
+                      Blog Portal ↗
+                    </TooltipContent>
+                  )}
+                </Tooltip>
+
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => window.open('/', '_blank')}
+                      aria-label="Open Portfolio"
+                      className={`w-full text-xs font-semibold rounded-xl border-border dark:border-cornflower-500/20 hover:bg-muted dark:hover:bg-cornflower-500/10 ${
+                        sidebarCollapsed ? 'justify-start lg:justify-center lg:px-0' : 'justify-start'
+                      }`}
+                    >
+                      <FolderOpen
+                        className={`w-3.5 h-3.5 text-cornflower-500 ${
+                          sidebarCollapsed ? 'mr-1.5 lg:mr-0' : 'mr-1.5'
+                        }`}
+                      />
+                      <span className={sidebarCollapsed ? 'lg:hidden' : ''}>Portfolio ↗</span>
+                    </Button>
+                  </TooltipTrigger>
+                  {sidebarCollapsed && (
+                    <TooltipContent side="right" className="hidden lg:block">
+                      Portfolio ↗
+                    </TooltipContent>
+                  )}
+                </Tooltip>
               </div>
             </div>
           </aside>
 
           {/* Right Column: Tab View Content */}
-          <main className="lg:col-span-8 min-w-0 space-y-6 sm:space-y-8">
+          <main className="flex-1 min-w-0 w-full space-y-6 sm:space-y-8">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
               <TabsContent value="overview" className="mt-0 space-y-6 sm:space-y-8 px-1 sm:px-0">
               {/* Welcome Header */}
@@ -1115,21 +1277,21 @@ export default function AdminDashboard() {
               </TabsContent>
 
               <TabsContent value="content" className="space-y-8 sm:space-y-12 px-1 sm:px-0 pt-4">
-                <div className="grid gap-6 sm:gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-5 sm:gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
                 {/* Projects Card */}
-                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60">
-                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-8">
+                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col">
+                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
                     <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm">
+                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
                         <FolderOpen className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
                       </div>
                       Projects
                     </CardTitle>
                     <CardDescription className="text-muted-foreground dark:text-cornflower-200/70 font-bold mt-2">Manage your creative endeavors</CardDescription>
                   </CardHeader>
-                  <CardContent className="p-8">
+                  <CardContent className="p-6 mt-auto">
                     <Button
-                      className="admin-content-action w-full py-6 rounded-full font-black text-sm uppercase tracking-widest shadow-sm hover:shadow-md transition-all duration-300"
+                      className="admin-content-action w-full h-auto min-h-[3rem] py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider whitespace-normal text-center leading-snug shadow-sm hover:shadow-md transition-all duration-300"
                       onClick={() => setLocation('/admin/projects')}
                     >
                       🚀 Open Atelier
@@ -1138,19 +1300,19 @@ export default function AdminDashboard() {
                 </Card>
 
                 {/* Blog Posts Card */}
-                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60">
-                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-8">
+                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col">
+                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
                     <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm">
+                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
                         <FileText className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
                       </div>
                       Blog Posts
                     </CardTitle>
                     <CardDescription className="text-muted-foreground dark:text-cornflower-200/70 font-bold mt-2">Share your thoughts with the realm</CardDescription>
                   </CardHeader>
-                  <CardContent className="p-8">
+                  <CardContent className="p-6 mt-auto">
                     <Button
-                      className="admin-content-action w-full py-6 rounded-full font-black text-sm uppercase tracking-widest shadow-sm hover:shadow-md transition-all duration-300"
+                      className="admin-content-action w-full h-auto min-h-[3rem] py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider whitespace-normal text-center leading-snug shadow-sm hover:shadow-md transition-all duration-300"
                       onClick={() => setLocation('/admin/blogs')}
                     >
                       ✍️ Start Writing
@@ -1159,19 +1321,19 @@ export default function AdminDashboard() {
                 </Card>
 
                 {/* About Management Card */}
-                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60">
-                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-8">
+                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col">
+                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
                     <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm">
+                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
                         <User className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
                       </div>
                       About Me
                     </CardTitle>
                     <CardDescription className="text-muted-foreground dark:text-cornflower-200/70 font-bold mt-2">Personalize your digital identity</CardDescription>
                   </CardHeader>
-                  <CardContent className="p-8">
+                  <CardContent className="p-6 mt-auto">
                     <Button
-                      className="admin-content-action w-full py-6 rounded-full font-black text-sm uppercase tracking-widest shadow-sm hover:shadow-md transition-all duration-300"
+                      className="admin-content-action w-full h-auto min-h-[3rem] py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider whitespace-normal text-center leading-snug shadow-sm hover:shadow-md transition-all duration-300"
                       onClick={() => setLocation('/admin/about')}
                     >
                       👤 Update Persona
@@ -1180,19 +1342,19 @@ export default function AdminDashboard() {
                 </Card>
 
                 {/* Certifications Card */}
-                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/20 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60">
-                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-8">
+                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/20 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col">
+                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
                     <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm">
+                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
                         <Award className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
                       </div>
                       Certifications
                     </CardTitle>
                     <CardDescription className="text-muted-foreground dark:text-cornflower-200/70 font-bold mt-2">Display your magical scrolls</CardDescription>
                   </CardHeader>
-                  <CardContent className="p-8">
+                  <CardContent className="p-6 mt-auto">
                     <Button
-                      className="admin-content-action w-full py-6 rounded-full font-black text-sm uppercase tracking-widest shadow-sm hover:shadow-md transition-all duration-300"
+                      className="admin-content-action w-full h-auto min-h-[3rem] py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider whitespace-normal text-center leading-snug shadow-sm hover:shadow-md transition-all duration-300"
                       onClick={() => setLocation('/admin/certifications')}
                     >
                       📜 Showcase Awards
@@ -1201,19 +1363,19 @@ export default function AdminDashboard() {
                 </Card>
 
                 {/* Experience Card */}
-                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/20 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60">
-                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-8">
+                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/20 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col">
+                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
                     <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm">
+                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
                         <Briefcase className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
                       </div>
                       Experience
                     </CardTitle>
                     <CardDescription className="text-muted-foreground dark:text-cornflower-200/70 font-bold mt-2">Nurture your career history</CardDescription>
                   </CardHeader>
-                  <CardContent className="p-8">
+                  <CardContent className="p-6 mt-auto">
                     <Button
-                      className="admin-content-action w-full py-6 rounded-full font-black text-sm uppercase tracking-widest shadow-sm hover:shadow-md transition-all duration-300"
+                      className="admin-content-action w-full h-auto min-h-[3rem] py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider whitespace-normal text-center leading-snug shadow-sm hover:shadow-md transition-all duration-300"
                       onClick={() => setLocation('/admin/experience')}
                     >
                       💼 Update Timeline
@@ -1222,19 +1384,19 @@ export default function AdminDashboard() {
                 </Card>
 
                 {/* Technical Skills Card */}
-                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/20 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60">
-                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-8">
+                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/20 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col">
+                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
                     <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm">
+                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
                         <Code className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
                       </div>
                       Technical Skills
                     </CardTitle>
                     <CardDescription className="text-muted-foreground dark:text-cornflower-200/70 font-bold mt-2">Refine your technical mastery</CardDescription>
                   </CardHeader>
-                  <CardContent className="p-8">
+                  <CardContent className="p-6 mt-auto">
                     <Button
-                      className="admin-content-action w-full py-6 rounded-full font-black text-sm uppercase tracking-widest shadow-sm hover:shadow-md transition-all duration-300"
+                      className="admin-content-action w-full h-auto min-h-[3rem] py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider whitespace-normal text-center leading-snug shadow-sm hover:shadow-md transition-all duration-300"
                       onClick={() => setLocation('/admin/technical-skills')}
                     >
                       💻 Polish Skills
