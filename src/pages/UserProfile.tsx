@@ -480,19 +480,19 @@ export default function UserProfile() {
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  className="flex items-center gap-2.5 px-3 py-1.5 h-10 rounded-full border border-border/50 bg-background/50 backdrop-blur-md shadow-sm hover:border-cyan-500/30 transition-all duration-300"
+                  size="icon"
+                  aria-label="Account menu"
+                  className="h-9 w-9 p-0 rounded-full border border-border/50 bg-background/50 backdrop-blur-md shadow-sm hover:border-cyan-500/30 transition-all duration-300"
                 >
                   <div className="flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 shadow-inner text-white font-bold text-xs">
                     {user.username.charAt(0).toUpperCase()}
                   </div>
-                  <span className="text-sm font-semibold tracking-wide text-foreground">
-                    {user.username}
-                  </span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56 bg-popover/95 backdrop-blur-xl border-border/50 rounded-2xl p-2 shadow-2xl">
-                <div className="px-3 py-2 text-xs text-muted-foreground border-b border-border/50">
-                  Signed in as <strong className="text-foreground">{user.email}</strong>
+                <div className="px-3 py-2 border-b border-border/50 space-y-0.5">
+                  <p className="text-xs font-bold text-foreground truncate">{user.username}</p>
+                  <p className="text-[11px] text-muted-foreground truncate">{user.email}</p>
                 </div>
                 <DropdownMenuItem
                   onClick={handleLogout}

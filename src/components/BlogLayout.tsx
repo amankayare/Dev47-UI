@@ -381,20 +381,26 @@ export default function BlogLayout({
                     <DropdownMenuTrigger asChild>
                       <Button
                         variant="ghost"
-                        className="flex items-center gap-2.5 px-2 py-1.5 h-10 rounded-full border border-border bg-card shadow-sm hover:bg-muted transition-all duration-300"
+                        size="icon"
+                        aria-label="Account menu"
+                        className="h-9 w-9 p-0 rounded-full border border-border bg-card shadow-sm hover:bg-muted transition-all duration-300"
                       >
                         <div className="flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 shadow-inner">
                           <User className="w-4 h-4 text-white" />
                         </div>
-                        <span className="text-sm font-semibold tracking-wide text-foreground pr-1">
-                          {currentUser.username || currentUser.name}
-                        </span>
-                        <div className="flex items-center justify-center w-5 h-5 rounded-full bg-muted border border-border">
-                          <ChevronDown className="w-3 h-3 text-muted-foreground" />
-                        </div>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" sideOffset={8} className="w-56 bg-popover backdrop-blur-xl border border-border shadow-2xl rounded-xl p-2">
+                      <div className="px-2.5 py-2 border-b border-border mb-1.5">
+                        <p className="text-xs font-bold text-foreground truncate">
+                          {currentUser.username || currentUser.name}
+                        </p>
+                        {currentUser.email && (
+                          <p className="text-[11px] text-muted-foreground truncate">
+                            {currentUser.email}
+                          </p>
+                        )}
+                      </div>
                       <DropdownMenuItem
                         onClick={() => setLocation(currentUser.is_admin ? '/admin#profile' : '/profile')}
                         className="cursor-pointer rounded-xl hover:bg-muted transition-colors p-2 focus:bg-primary/10"
