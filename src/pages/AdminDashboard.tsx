@@ -398,48 +398,6 @@ export default function AdminDashboard() {
   return (
     <AdminLayout title="Admin Dashboard" backTo="/">
       <div className="w-full max-w-7xl mx-auto space-y-6 sm:space-y-8">
-        {/* Mobile Horizontal Pill Selector */}
-        <div className="lg:hidden flex gap-2 overflow-x-auto pb-2 scrollbar-none">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => {
-                  setActiveTab(item.id);
-                  if (item.id === 'overview') {
-                    window.history.replaceState(null, '', window.location.pathname);
-                  } else {
-                    window.history.replaceState(null, '', `#${item.id}`);
-                  }
-                }}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition-all border ${
-                  isActive
-                    ? 'bg-cornflower-500 text-white border-cornflower-500 shadow-md shadow-cornflower-500/20'
-                    : 'bg-card/50 border-cornflower-200/40 dark:border-cornflower-500/15 text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                {item.label}
-                {item.badge !== undefined && (
-                  <span
-                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${
-                      item.badgeVariant === 'destructive'
-                        ? 'bg-red-500 text-white'
-                        : isActive
-                        ? 'bg-white text-cornflower-700'
-                        : 'bg-cornflower-500/20 text-cornflower-600 dark:text-cornflower-300'
-                    }`}
-                  >
-                    {item.badge}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
         {/* 2-Column Vertical Navigation Layout */}
         <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
           {/* Left Column: Collapsible Vertical Navigation Sidebar */}
