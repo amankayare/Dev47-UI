@@ -48,7 +48,7 @@ import WriterLayout from '@/components/writer/WriterLayout';
 import { CategoryDropdown, Category } from '@/components/ui/CategoryDropdown';
 import ImageInput from '@/components/ui/ImageInput';
 import { apiGet, apiPost, apiPut, apiUrl } from '@/utils/api';
-import { getCurrentUser } from '@/utils/authSession';
+import { getCurrentUser, triggerRedirectTransition } from '@/utils/authSession';
 import { useBlogContentStyles } from '@/hooks/useBlogStyles';
 
 interface QuickLink {
@@ -157,12 +157,13 @@ export default function WriterBlogEditor() {
     if (blog && isEditing) {
       const isAdmin = Boolean(currentUser?.is_admin || currentUser?.role === 'admin');
       if (!isAdmin && blog.user_id && currentUser?.id && blog.user_id !== currentUser.id) {
-        toast({
-          title: 'Access Denied',
-          description: 'You can only edit your own articles.',
-          variant: 'destructive',
+        triggerRedirectTransition({
+          mode: 'redirect',
+          variant: 'error',
+          title: 'Access denied',
+          subtitle: 'You can only edit your own articles.',
+          destination: '/writer/blogs',
         });
-        setLocation('/writer/blogs');
         return;
       }
 
@@ -389,11 +390,13 @@ export default function WriterBlogEditor() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/blogs/admin'] });
-      toast({
-        title: 'Article Published',
-        description: isVisible ? 'Your article is now live!' : 'Draft saved successfully.',
+      triggerRedirectTransition({
+        mode: 'redirect',
+        variant: 'success',
+        title: isVisible ? 'Article published' : 'Draft saved',
+        subtitle: isVisible ? 'Your article is now live for readers!' : 'Your draft has been saved successfully.',
+        destination: '/writer/blogs',
       });
-      setLocation('/writer/blogs');
     },
     onError: (err: any) => {
       toast({
@@ -410,11 +413,13 @@ export default function WriterBlogEditor() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/blogs/admin'] });
-      toast({
-        title: 'Article Updated',
-        description: 'Your changes have been saved.',
+      triggerRedirectTransition({
+        mode: 'redirect',
+        variant: 'success',
+        title: 'Article updated',
+        subtitle: 'Your changes have been saved successfully.',
+        destination: '/writer/blogs',
       });
-      setLocation('/writer/blogs');
     },
     onError: (err: any) => {
       toast({

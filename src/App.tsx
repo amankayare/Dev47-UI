@@ -31,8 +31,9 @@ import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { AuthTransition } from "@/components/ui/AuthTransition";
 import {
   getCurrentUser,
-  getActiveLogoutTransition,
-  type LogoutTransitionPayload,
+  getActiveRedirectTransition,
+  clearActiveRedirectTransition,
+  type RedirectTransitionPayload,
 } from "@/utils/authSession";
 
 // Lazy load admin components with Suspense
@@ -82,20 +83,21 @@ function App() {
   const isSubdomain = isDev47Subdomain();
   const isProdMainDomain = typeof window !== 'undefined' && 
     (window.location.hostname === 'amankayare.com' || window.location.hostname === 'www.amankayare.com');
-  const [logoutTransition, setLogoutTransition] = useState<LogoutTransitionPayload | null>(
-    () => getActiveLogoutTransition()
+  const [, setLocation] = useLocation();
+  const [redirectTransition, setRedirectTransition] = useState<RedirectTransitionPayload | null>(
+    () => getActiveRedirectTransition()
   );
 
   useEffect(() => {
-    const handleLogoutTransition = (event: Event) => {
-      const customEvent = event as CustomEvent<LogoutTransitionPayload>;
+    const handleRedirectTransition = (event: Event) => {
+      const customEvent = event as CustomEvent<RedirectTransitionPayload>;
       if (customEvent.detail) {
-        setLogoutTransition(customEvent.detail);
+        setRedirectTransition(customEvent.detail);
       }
     };
-    window.addEventListener('dev47:logout-transition', handleLogoutTransition);
+    window.addEventListener('dev47:redirect-transition', handleRedirectTransition);
     return () => {
-      window.removeEventListener('dev47:logout-transition', handleLogoutTransition);
+      window.removeEventListener('dev47:redirect-transition', handleRedirectTransition);
     };
   }, []);
 
@@ -103,15 +105,26 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider defaultTheme="dark" storageKey="vs-portfolio-theme">
         <TooltipProvider>
-          {!logoutTransition && <Toaster />}
+          {!redirectTransition && <Toaster />}
           <ErrorBoundary>
-            {logoutTransition ? (
+            {redirectTransition ? (
               <AuthTransition
-                mode="logout"
-                forcedTheme={logoutTransition.theme}
-                durationSeconds={2}
+                mode={redirectTransition.mode ?? 'redirect'}
+                variant={redirectTransition.variant ?? 'success'}
+                title={redirectTransition.title}
+                subtitle={redirectTransition.subtitle}
+                forcedTheme={redirectTransition.theme}
+                restorePortfolioThemeOnUnmount={!redirectTransition.fullReload}
+                durationSeconds={redirectTransition.durationSeconds ?? 2}
                 onComplete={() => {
-                  window.location.href = logoutTransition.destination;
+                  const { destination, fullReload } = redirectTransition;
+                  clearActiveRedirectTransition();
+                  if (fullReload || /^https?:\/\//i.test(destination)) {
+                    window.location.href = destination;
+                    return;
+                  }
+                  setLocation(destination);
+                  setRedirectTransition(null);
                 }}
               />
             ) : (

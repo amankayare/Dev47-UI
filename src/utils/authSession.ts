@@ -103,18 +103,66 @@ export function clearAuthSession(options?: { errorMessage?: string }): void {
   }
 }
 
-export interface LogoutTransitionPayload {
+export type RedirectTransitionVariant = "success" | "info" | "warning" | "error";
+
+export interface RedirectTransitionPayload {
+  mode?: "login" | "logout" | "redirect";
+  variant?: RedirectTransitionVariant;
+  title?: string;
+  subtitle?: string;
   destination: string;
+  durationSeconds?: number;
+  fullReload?: boolean;
   theme: "dark" | "light";
 }
 
-let activeLogoutTransition: LogoutTransitionPayload | null = null;
+let activeRedirectTransition: RedirectTransitionPayload | null = null;
 
 /**
- * Returns any active logout transition payload if logout was triggered.
+ * Returns any active global redirect transition payload.
  */
-export function getActiveLogoutTransition(): LogoutTransitionPayload | null {
-  return activeLogoutTransition;
+export function getActiveRedirectTransition(): RedirectTransitionPayload | null {
+  return activeRedirectTransition;
+}
+
+/**
+ * Clears the active global redirect transition payload once navigation completes.
+ */
+export function clearActiveRedirectTransition(): void {
+  activeRedirectTransition = null;
+}
+
+/**
+ * Triggers the global centered redirect transition screen with countdown.
+ */
+export function triggerRedirectTransition(
+  options: Omit<RedirectTransitionPayload, "theme">
+): void {
+  // Avoid resetting or overwriting an already in-progress transition (except explicit logout)
+  if (activeRedirectTransition && options.mode !== "logout") {
+    return;
+  }
+
+  const theme: "dark" | "light" =
+    typeof document !== "undefined" && document.documentElement.classList.contains("dark")
+      ? "dark"
+      : "light";
+
+  activeRedirectTransition = {
+    mode: "redirect",
+    variant: "success",
+    durationSeconds: 2,
+    ...options,
+    theme,
+  };
+
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(
+      new CustomEvent<RedirectTransitionPayload>("dev47:redirect-transition", {
+        detail: activeRedirectTransition,
+      })
+    );
+  }
 }
 
 /**
@@ -124,19 +172,12 @@ export function getActiveLogoutTransition(): LogoutTransitionPayload | null {
  */
 export function logoutSession(targetUrl?: string): void {
   const destination = targetUrl || getBlogRootUrl();
-  const theme: "dark" | "light" =
-    typeof document !== "undefined" && document.documentElement.classList.contains("dark")
-      ? "dark"
-      : "light";
-
-  activeLogoutTransition = { destination, theme };
   clearAuthSession();
-
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(
-      new CustomEvent<LogoutTransitionPayload>("dev47:logout-transition", {
-        detail: activeLogoutTransition,
-      })
-    );
-  }
+  triggerRedirectTransition({
+    mode: "logout",
+    variant: "success",
+    destination,
+    durationSeconds: 2,
+    fullReload: true,
+  });
 }

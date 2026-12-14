@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useLocation } from 'wouter';
 import { apiGet, apiPost, apiDelete } from '@/utils/api';
 import { useToast } from '@/hooks/use-toast';
-import { getCurrentUser, getAuthToken } from '@/utils/authSession';
+import { getCurrentUser, getAuthToken, triggerRedirectTransition } from '@/utils/authSession';
 
 export interface BookmarkedBlog {
   id: number;
@@ -135,15 +135,14 @@ export function useBookmarks() {
       if (typeof window !== 'undefined') {
         const currentPath = window.location.pathname + window.location.search + window.location.hash;
         localStorage.setItem('returnUrl', currentPath);
-        localStorage.setItem(
-          'authToast',
-          JSON.stringify({
-            title: 'Sign In Required',
-            description: 'Please sign in to save articles to your Read Later list.',
-          })
-        );
       }
-      setLocation('/login');
+      triggerRedirectTransition({
+        mode: 'redirect',
+        variant: 'info',
+        title: 'Sign in required',
+        subtitle: 'Please sign in to save articles to your Read Later list.',
+        destination: '/login',
+      });
       return;
     }
 

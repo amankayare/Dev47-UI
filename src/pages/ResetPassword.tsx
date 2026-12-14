@@ -11,6 +11,7 @@ import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useTheme } from '@/hooks/use-theme';
 import { Eye, EyeOff } from 'lucide-react';
 import { apiUrl } from '@/utils/api';
+import { triggerRedirectTransition } from '@/utils/authSession';
 
 export default function ResetPassword() {
   const { theme } = useTheme();
@@ -39,10 +40,12 @@ export default function ResetPassword() {
       return response.json();
     },
     onSuccess: () => {
-      setSuccess(true);
-      toast({
-        title: 'Success',
-        description: 'Password has been reset successfully!',
+      triggerRedirectTransition({
+        mode: 'redirect',
+        variant: 'success',
+        title: 'Password updated',
+        subtitle: 'Your password has been reset successfully. Please sign in to continue.',
+        destination: '/login',
       });
     },
     onError: (error: Error) => {

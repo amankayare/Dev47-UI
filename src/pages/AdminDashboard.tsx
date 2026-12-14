@@ -17,7 +17,7 @@ import { LogOut, Users, MessageSquare, FolderOpen, FileText, Award, BarChart3, U
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useDeleteConfirmation } from '@/hooks/useDeleteConfirmation';
 import { apiGet, apiPut, apiDelete, apiUrl } from '@/utils/api';
-import { logoutSession } from '@/utils/authSession';
+import { logoutSession, triggerRedirectTransition } from '@/utils/authSession';
 import { Switch } from '@/components/ui/switch';
 import { NewsletterBannerModal } from '@/components/admin/NewsletterBannerModal';
 import { NewsletterSubscribersModal } from '@/components/admin/NewsletterSubscribersModal';
@@ -137,12 +137,13 @@ export default function AdminDashboard() {
 
     const userData = JSON.parse(user);
     if (!userData.is_admin) {
-      toast({
-        title: 'Access Denied',
-        description: 'You need admin access to view this page.',
-        variant: 'destructive',
+      triggerRedirectTransition({
+        mode: 'redirect',
+        variant: 'error',
+        title: 'Access denied',
+        subtitle: 'You need admin access to view this page.',
+        destination: '/',
       });
-      setLocation('/');
       return;
     }
 

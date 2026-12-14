@@ -11,6 +11,7 @@ import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useTheme } from '@/hooks/use-theme';
 import { Home, Eye, EyeOff } from 'lucide-react';
 import { apiUrl } from '@/utils/api';
+import { triggerRedirectTransition } from '@/utils/authSession';
 
 interface RegisterData {
   username: string;
@@ -58,12 +59,14 @@ export default function Register() {
       
       return response.json();
     },
-    onSuccess: (data) => {
-      toast({
-        title: 'Success',
-        description: 'Account created successfully! Please login.',
+    onSuccess: () => {
+      triggerRedirectTransition({
+        mode: 'redirect',
+        variant: 'success',
+        title: 'Account created',
+        subtitle: 'Your account has been created successfully. Please sign in to continue.',
+        destination: '/login',
       });
-      setLocation('/login');
     },
     onError: (error: Error) => {
       setError(error.message);

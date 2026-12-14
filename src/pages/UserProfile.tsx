@@ -47,7 +47,14 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { apiUrl, apiAssetUrl } from '@/utils/api';
 import { useBookmarks, BookmarkedBlog } from '@/hooks/useBookmarks';
 import { getBlogRootUrl, isDev47Subdomain } from '@/utils/urlUtils';
-import { getCurrentUser, getAuthToken, clearAuthSession, logoutSession, updateSessionUser } from '@/utils/authSession';
+import {
+  getCurrentUser,
+  getAuthToken,
+  clearAuthSession,
+  logoutSession,
+  updateSessionUser,
+  triggerRedirectTransition,
+} from '@/utils/authSession';
 
 interface UserProfileData {
   id: number;
@@ -129,13 +136,14 @@ export default function UserProfile() {
       });
 
       if (response.status === 401) {
-        clearAuthSession({ errorMessage: 'Your session has expired. Please login again.' });
-        toast({
-          title: 'Session Expired',
-          description: 'Your session has expired. Please login again.',
-          variant: 'destructive',
+        clearAuthSession();
+        triggerRedirectTransition({
+          mode: 'redirect',
+          variant: 'warning',
+          title: 'Session expired',
+          subtitle: 'Your session has expired. Please login again.',
+          destination: '/login',
         });
-        setLocation('/login');
         throw new Error('Session expired');
       }
 
@@ -182,9 +190,14 @@ export default function UserProfile() {
       });
 
       if (response.status === 401) {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-        setLocation('/login');
+        clearAuthSession();
+        triggerRedirectTransition({
+          mode: 'redirect',
+          variant: 'warning',
+          title: 'Session expired',
+          subtitle: 'Your session has expired. Please login again.',
+          destination: '/login',
+        });
         throw new Error('Session expired. Please login again.');
       }
 
@@ -229,9 +242,14 @@ export default function UserProfile() {
       });
 
       if (response.status === 401) {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-        setLocation('/login');
+        clearAuthSession();
+        triggerRedirectTransition({
+          mode: 'redirect',
+          variant: 'warning',
+          title: 'Session expired',
+          subtitle: 'Your session has expired. Please login again.',
+          destination: '/login',
+        });
         throw new Error('Session expired. Please login again.');
       }
 

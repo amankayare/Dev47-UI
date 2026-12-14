@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { apiUrl } from '@/utils/api';
+import { triggerRedirectTransition } from '@/utils/authSession';
 
 interface Comment {
   id: number;
@@ -125,15 +126,14 @@ export default function Comments({ blogId }: CommentsProps) {
       if (typeof window !== 'undefined') {
         const currentPath = window.location.pathname + window.location.search + window.location.hash;
         localStorage.setItem('returnUrl', currentPath);
-        localStorage.setItem(
-          'authToast',
-          JSON.stringify({
-            title: 'Authentication Required',
-            description: 'Please log in to post a comment.',
-          })
-        );
       }
-      setLocation('/login');
+      triggerRedirectTransition({
+        mode: 'redirect',
+        variant: 'info',
+        title: 'Sign in required',
+        subtitle: 'Please sign in to post a comment.',
+        destination: '/login',
+      });
       return;
     }
     
@@ -155,15 +155,14 @@ export default function Comments({ blogId }: CommentsProps) {
       if (typeof window !== 'undefined') {
         const currentPath = window.location.pathname + window.location.search + window.location.hash;
         localStorage.setItem('returnUrl', currentPath);
-        localStorage.setItem(
-          'authToast',
-          JSON.stringify({
-            title: 'Authentication Required',
-            description: 'Please log in to reply to comments.',
-          })
-        );
       }
-      setLocation('/login');
+      triggerRedirectTransition({
+        mode: 'redirect',
+        variant: 'info',
+        title: 'Sign in required',
+        subtitle: 'Please sign in to reply to comments.',
+        destination: '/login',
+      });
       return;
     }
     

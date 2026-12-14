@@ -1,4 +1,4 @@
-import { clearAuthSession } from '@/utils/authSession';
+import { clearAuthSession, triggerRedirectTransition } from '@/utils/authSession';
 
 // API utilities with automatic token expiration handling
 
@@ -73,12 +73,15 @@ export const apiAssetUrl = (path: string): string => {
 };
 
 export const handleTokenExpiration = (errorMessage?: string) => {
-  clearAuthSession({
-    errorMessage: errorMessage || 'Your session has expired. Please login again.',
+  clearAuthSession();
+  triggerRedirectTransition({
+    mode: 'redirect',
+    variant: 'warning',
+    title: 'Session expired',
+    subtitle: errorMessage || 'Your session has expired. Please login again.',
+    destination: '/login',
+    fullReload: true,
   });
-  
-  // Redirect to login page
-  window.location.href = '/login';
 };
 
 export const authenticatedFetch = async (url: string, options: RequestInit = {}): Promise<Response> => {

@@ -8,7 +8,7 @@ import { ThemeProvider, useTheme } from '@/components/ui/theme-provider';
 import { ProfileModal } from './ProfileModal';
 import { apiUrl } from '@/utils/api';
 import { isDev47Subdomain } from '@/utils/urlUtils';
-import { logoutSession, clearAuthSession, getCurrentUser } from '@/utils/authSession';
+import { logoutSession, clearAuthSession, getCurrentUser, triggerRedirectTransition } from '@/utils/authSession';
 import { Loader } from '@/components/ui/loader';
 import {
   DropdownMenu,
@@ -130,19 +130,22 @@ function AdminLayoutContent({ children, title, backTo, allowWriter }: AdminLayou
             return;
           }
 
-          toast({
-            title: 'Admin Privileges Required',
-            description: 'Redirected to your Creator Studio.',
+          triggerRedirectTransition({
+            mode: 'redirect',
+            variant: 'info',
+            title: 'Admin privileges required',
+            subtitle: 'Redirecting you to your Creator Studio.',
+            destination: '/writer/blogs',
           });
-          setLocation('/writer/blogs');
           return;
         } else {
-          toast({
-            title: 'Access Denied',
-            description: 'You need admin privileges to view this section.',
-            variant: 'destructive',
+          triggerRedirectTransition({
+            mode: 'redirect',
+            variant: 'error',
+            title: 'Access denied',
+            subtitle: 'You need admin privileges to view this section.',
+            destination: '/profile',
           });
-          setLocation('/profile');
           return;
         }
       }

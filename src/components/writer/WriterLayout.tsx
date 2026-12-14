@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { apiUrl } from '@/utils/api';
 import { isDev47Subdomain } from '@/utils/urlUtils';
-import { logoutSession, clearAuthSession } from '@/utils/authSession';
+import { logoutSession, clearAuthSession, triggerRedirectTransition } from '@/utils/authSession';
 
 interface UserData {
   id: number;
@@ -96,12 +96,13 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
         if (res.status === 401) {
           clearAuthSession();
           if (isMounted) {
-            toast({
-              title: 'Session Expired',
-              description: 'Please sign in to access your writer studio.',
-              variant: 'destructive',
+            triggerRedirectTransition({
+              mode: 'redirect',
+              variant: 'warning',
+              title: 'Session expired',
+              subtitle: 'Please sign in to access your Creator Studio.',
+              destination: '/login',
             });
-            setLocation('/login');
           }
           return;
         }
@@ -128,12 +129,13 @@ function WriterLayoutContent({ children, title, backTo = '/profile' }: WriterLay
       }
 
       if (isMounted) {
-        toast({
-          title: 'Writer Access Required',
-          description: 'You need writer authorization to access the Creator Studio.',
-          variant: 'destructive',
+        triggerRedirectTransition({
+          mode: 'redirect',
+          variant: 'error',
+          title: 'Writer access required',
+          subtitle: 'You need writer authorization to access the Creator Studio.',
+          destination: '/profile',
         });
-        setLocation('/profile');
       }
     }
 

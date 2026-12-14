@@ -16,7 +16,7 @@ import WriterLayout from '@/components/writer/WriterLayout';
 import { useAIConvert } from '@/hooks/useAIConvert';
 import { AIContentDraft } from '@/components/ui/AIContentDraft';
 import { apiGet, apiPost, apiPut, apiDelete, apiUrl } from '@/utils/api';
-import { getCurrentUser } from '@/utils/authSession';
+import { getCurrentUser, triggerRedirectTransition } from '@/utils/authSession';
 import { CategoryDropdown } from '@/components/ui/CategoryDropdown';
 import ImageInput from '@/components/ui/ImageInput';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -139,12 +139,13 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
         const u = userStr ? JSON.parse(userStr) : null;
         const isAdmin = Boolean(u?.is_admin || u?.role === 'admin');
         if (!isAdmin && blog.user_id && u?.id && blog.user_id !== u.id) {
-          toast({
-            title: 'Access Denied',
-            description: 'You can only edit your own blog posts.',
-            variant: 'destructive',
+          triggerRedirectTransition({
+            mode: 'redirect',
+            variant: 'error',
+            title: 'Access denied',
+            subtitle: 'You can only edit your own blog posts.',
+            destination: isWriterRoute ? '/writer/blogs' : '/admin/blogs',
           });
-          setLocation(isWriterRoute ? '/writer/blogs' : '/admin/blogs');
           return;
         }
       } catch {}
@@ -182,8 +183,13 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
         sessionStorage.removeItem(draftStorageKey);
       } catch {}
       queryClient.invalidateQueries({ queryKey: ['/api/blogs/admin'] });
-      toast({ title: 'Success', description: 'Blog created successfully.' });
-      setLocation(isWriterRoute ? '/writer/blogs' : '/admin/blogs');
+      triggerRedirectTransition({
+        mode: 'redirect',
+        variant: 'success',
+        title: 'Blog created',
+        subtitle: 'Your blog post has been saved and published cleanly.',
+        destination: isWriterRoute ? '/writer/blogs' : '/admin/blogs',
+      });
     },
   });
 
@@ -204,8 +210,13 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
         sessionStorage.removeItem(draftStorageKey);
       } catch {}
       queryClient.invalidateQueries({ queryKey: ['/api/blogs/admin'] });
-      toast({ title: 'Success', description: 'Blog updated successfully.' });
-      setLocation(isWriterRoute ? '/writer/blogs' : '/admin/blogs');
+      triggerRedirectTransition({
+        mode: 'redirect',
+        variant: 'success',
+        title: 'Blog updated',
+        subtitle: 'Your blog changes have been saved successfully.',
+        destination: isWriterRoute ? '/writer/blogs' : '/admin/blogs',
+      });
     },
   });
 
