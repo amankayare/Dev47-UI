@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense, lazy } from 'react';
 import { Pagination } from '@/components/ui/pagination';
 import { useLocation } from 'wouter';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -61,6 +61,36 @@ interface ContactMessage {
   created_at: string;
 }
 
+const ProjectsManagement = lazy(() => import('@/pages/admin/ProjectsManagement'));
+const BlogsManagement = lazy(() => import('@/pages/admin/BlogsManagement'));
+const AboutManagement = lazy(() => import('@/pages/admin/AboutManagement'));
+const CertificationsManagement = lazy(() => import('@/pages/admin/CertificationsManagement'));
+const ExperienceManagement = lazy(() => import('@/pages/admin/ExperienceManagement'));
+const TechnicalSkillsManagement = lazy(() => import('@/pages/admin/TechnicalSkillsManagement'));
+
+type ContentModuleId =
+  | 'projects'
+  | 'blogs'
+  | 'about'
+  | 'certifications'
+  | 'experience'
+  | 'technical-skills';
+
+const CONTENT_MODULES: Array<{
+  id: ContentModuleId;
+  label: string;
+  description: string;
+  actionLabel: string;
+  icon: typeof FolderOpen;
+}> = [
+  { id: 'projects', label: 'Projects', description: 'Manage your creative endeavors', actionLabel: '🚀 Open Atelier', icon: FolderOpen },
+  { id: 'blogs', label: 'Blog Posts', description: 'Share your thoughts with the realm', actionLabel: '✍️ Start Writing', icon: FileText },
+  { id: 'about', label: 'About Me', description: 'Personalize your digital identity', actionLabel: '👤 Update Persona', icon: User },
+  { id: 'certifications', label: 'Certifications', description: 'Display your magical scrolls', actionLabel: '📜 Showcase Awards', icon: Award },
+  { id: 'experience', label: 'Experience', description: 'Nurture your career history', actionLabel: '💼 Update Timeline', icon: Briefcase },
+  { id: 'technical-skills', label: 'Technical Skills', description: 'Refine your technical mastery', actionLabel: '💻 Polish Skills', icon: Code },
+];
+
 export default function AdminDashboard() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
@@ -74,6 +104,7 @@ export default function AdminDashboard() {
   const [bannerModalOpen, setBannerModalOpen] = useState(false);
   const [subscribersModalOpen, setSubscribersModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
+  const [activeContentModule, setActiveContentModule] = useState<ContentModuleId | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(true);
 
@@ -97,11 +128,28 @@ export default function AdminDashboard() {
     return () => clearTimeout(handler);
   }, [search]);
 
-  // Handle URL hash navigation for admin tabs
+  // Handle URL hash navigation for admin tabs & embedded content modules
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.slice(1); // Remove the '#'
-      if (hash && ['overview', 'users', 'messages', 'content', 'settings'].includes(hash)) {
+      if (!hash) return;
+
+      if (hash === 'content') {
+        setActiveTab('content');
+        setActiveContentModule(null);
+        return;
+      }
+
+      if (hash.startsWith('content/')) {
+        const subModule = hash.slice('content/'.length) as ContentModuleId;
+        if (CONTENT_MODULES.some((m) => m.id === subModule)) {
+          setActiveTab('content');
+          setActiveContentModule(subModule);
+          return;
+        }
+      }
+
+      if (['overview', 'users', 'messages', 'settings'].includes(hash)) {
         setActiveTab(hash);
       }
     };
@@ -117,9 +165,14 @@ export default function AdminDashboard() {
     };
   }, []);
 
-  // Update URL hash when tab changes
+  // Update URL hash when tab or embedded content module changes
   useEffect(() => {
-    if (activeTab !== 'overview') {
+    if (activeTab === 'content') {
+      const targetHash = activeContentModule ? `#content/${activeContentModule}` : '#content';
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, '', targetHash);
+      }
+    } else if (activeTab !== 'overview') {
       if (window.location.hash !== `#${activeTab}`) {
         window.history.replaceState(null, '', `#${activeTab}`);
       }
@@ -127,7 +180,7 @@ export default function AdminDashboard() {
       // Remove hash if on overview tab
       window.history.replaceState(null, '', window.location.pathname);
     }
-  }, [activeTab]);
+  }, [activeTab, activeContentModule]);
 
   useEffect(() => {
     // Check if user is logged in and is admin
@@ -551,12 +604,10 @@ export default function AdminDashboard() {
                         type="button"
                         onClick={() => {
                           setActiveTab(item.id);
-                          setMobileNavOpen(false);
-                          if (item.id === 'overview') {
-                            window.history.replaceState(null, '', window.location.pathname);
-                          } else {
-                            window.history.replaceState(null, '', `#${item.id}`);
+                          if (item.id === 'content') {
+                            setActiveContentModule(null);
                           }
+                          setMobileNavOpen(false);
                         }}
                         aria-label={item.label}
                         className={`w-full group flex items-center rounded-2xl transition-all duration-300 text-left border ${
@@ -1256,135 +1307,100 @@ export default function AdminDashboard() {
                 </Card>
               </TabsContent>
 
-              <TabsContent value="content" className="space-y-8 sm:space-y-12 px-1 sm:px-0 pt-4">
-                <div className="grid gap-5 sm:gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
-                {/* Projects Card */}
-                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col">
-                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
-                    <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
-                        <FolderOpen className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
+              <TabsContent value="content" className="mt-0 space-y-6 sm:space-y-8 px-1 sm:px-0">
+                {activeContentModule === null ? (
+                  <div className="grid gap-5 sm:gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-3 pt-1">
+                    {CONTENT_MODULES.map((mod) => {
+                      const Icon = mod.icon;
+                      return (
+                        <Card
+                          key={mod.id}
+                          className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/20 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col"
+                        >
+                          <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
+                            <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
+                              <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
+                                <Icon className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
+                              </div>
+                              {mod.label}
+                            </CardTitle>
+                            <CardDescription className="text-muted-foreground dark:text-cornflower-200/70 font-bold mt-2">
+                              {mod.description}
+                            </CardDescription>
+                          </CardHeader>
+                          <CardContent className="p-6 mt-auto">
+                            <Button
+                              className="admin-content-action w-full h-auto min-h-[3rem] py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider whitespace-normal text-center leading-snug shadow-sm hover:shadow-md transition-all duration-300"
+                              onClick={() => setActiveContentModule(mod.id)}
+                            >
+                              {mod.actionLabel}
+                            </Button>
+                          </CardContent>
+                        </Card>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="space-y-5 sm:space-y-6">
+                    {/* Inline Content Module Switcher (Laptop & Mobile friendly) */}
+                    <div className="rounded-2xl sm:rounded-3xl border border-border dark:border-cornflower-500/15 bg-card dark:bg-card/60 backdrop-blur-xl p-3 sm:p-4 shadow-sm space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setActiveContentModule(null)}
+                          className="rounded-full text-xs font-bold gap-1.5 border-border hover:bg-muted"
+                        >
+                          <ArrowLeft className="w-3.5 h-3.5" />
+                          All Content
+                        </Button>
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                          Content Atelier · {CONTENT_MODULES.find((m) => m.id === activeContentModule)?.label}
+                        </span>
                       </div>
-                      Projects
-                    </CardTitle>
-                    <CardDescription className="text-muted-foreground dark:text-cornflower-200/70 font-bold mt-2">Manage your creative endeavors</CardDescription>
-                  </CardHeader>
-                  <CardContent className="p-6 mt-auto">
-                    <Button
-                      className="admin-content-action w-full h-auto min-h-[3rem] py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider whitespace-normal text-center leading-snug shadow-sm hover:shadow-md transition-all duration-300"
-                      onClick={() => setLocation('/admin/projects')}
-                    >
-                      🚀 Open Atelier
-                    </Button>
-                  </CardContent>
-                </Card>
 
-                {/* Blog Posts Card */}
-                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col">
-                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
-                    <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
-                        <FileText className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
+                      <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1 border-t border-border/60 dark:border-cornflower-500/10">
+                        {CONTENT_MODULES.map((mod) => {
+                          const Icon = mod.icon;
+                          const isSelected = activeContentModule === mod.id;
+                          return (
+                            <button
+                              key={mod.id}
+                              type="button"
+                              onClick={() => setActiveContentModule(mod.id)}
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all border ${
+                                isSelected
+                                  ? 'bg-cornflower-600 text-white border-cornflower-600 shadow-sm'
+                                  : 'bg-muted/40 dark:bg-black/20 border-border/70 text-muted-foreground hover:text-foreground hover:bg-muted'
+                              }`}
+                            >
+                              <Icon className="w-3.5 h-3.5 shrink-0" />
+                              <span className="whitespace-nowrap">{mod.label}</span>
+                            </button>
+                          );
+                        })}
                       </div>
-                      Blog Posts
-                    </CardTitle>
-                    <CardDescription className="text-muted-foreground dark:text-cornflower-200/70 font-bold mt-2">Share your thoughts with the realm</CardDescription>
-                  </CardHeader>
-                  <CardContent className="p-6 mt-auto">
-                    <Button
-                      className="admin-content-action w-full h-auto min-h-[3rem] py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider whitespace-normal text-center leading-snug shadow-sm hover:shadow-md transition-all duration-300"
-                      onClick={() => setLocation('/admin/blogs')}
-                    >
-                      ✍️ Start Writing
-                    </Button>
-                  </CardContent>
-                </Card>
+                    </div>
 
-                {/* About Management Card */}
-                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/30 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col">
-                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
-                    <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
-                        <User className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
-                      </div>
-                      About Me
-                    </CardTitle>
-                    <CardDescription className="text-muted-foreground dark:text-cornflower-200/70 font-bold mt-2">Personalize your digital identity</CardDescription>
-                  </CardHeader>
-                  <CardContent className="p-6 mt-auto">
-                    <Button
-                      className="admin-content-action w-full h-auto min-h-[3rem] py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider whitespace-normal text-center leading-snug shadow-sm hover:shadow-md transition-all duration-300"
-                      onClick={() => setLocation('/admin/about')}
+                    {/* Inline Management View */}
+                    <Suspense
+                      fallback={
+                        <div className="flex items-center justify-center min-h-[320px] rounded-3xl border border-border bg-card/50">
+                          <div className="w-8 h-8 border-4 border-cornflower-500 border-t-transparent rounded-full animate-spin" />
+                        </div>
+                      }
                     >
-                      👤 Update Persona
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                {/* Certifications Card */}
-                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/20 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col">
-                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
-                    <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
-                        <Award className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
-                      </div>
-                      Certifications
-                    </CardTitle>
-                    <CardDescription className="text-muted-foreground dark:text-cornflower-200/70 font-bold mt-2">Display your magical scrolls</CardDescription>
-                  </CardHeader>
-                  <CardContent className="p-6 mt-auto">
-                    <Button
-                      className="admin-content-action w-full h-auto min-h-[3rem] py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider whitespace-normal text-center leading-snug shadow-sm hover:shadow-md transition-all duration-300"
-                      onClick={() => setLocation('/admin/certifications')}
-                    >
-                      📜 Showcase Awards
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                {/* Experience Card */}
-                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/20 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col">
-                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
-                    <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
-                        <Briefcase className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
-                      </div>
-                      Experience
-                    </CardTitle>
-                    <CardDescription className="text-muted-foreground dark:text-cornflower-200/70 font-bold mt-2">Nurture your career history</CardDescription>
-                  </CardHeader>
-                  <CardContent className="p-6 mt-auto">
-                    <Button
-                      className="admin-content-action w-full h-auto min-h-[3rem] py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider whitespace-normal text-center leading-snug shadow-sm hover:shadow-md transition-all duration-300"
-                      onClick={() => setLocation('/admin/experience')}
-                    >
-                      💼 Update Timeline
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                {/* Technical Skills Card */}
-                <Card className="admin-content-card relative overflow-hidden group hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-2xl dark:hover:shadow-cornflower-500/20 transition-all duration-500 rounded-[2.5rem] border-0 bg-card dark:bg-gradient-to-br dark:from-cornflower-950/80 dark:to-cornflower-900/60 flex flex-col">
-                  <CardHeader className="bg-transparent border-b border-border dark:border-cornflower-500/15 p-6">
-                    <CardTitle className="flex items-center gap-3 text-xl font-black text-cornflower-950 dark:text-cornflower-50">
-                      <div className="p-3 bg-cornflower-100 dark:bg-cornflower-500/30 rounded-2xl shadow-sm shrink-0">
-                        <Code className="h-6 w-6 text-cornflower-600 dark:text-cornflower-400" />
-                      </div>
-                      Technical Skills
-                    </CardTitle>
-                    <CardDescription className="text-muted-foreground dark:text-cornflower-200/70 font-bold mt-2">Refine your technical mastery</CardDescription>
-                  </CardHeader>
-                  <CardContent className="p-6 mt-auto">
-                    <Button
-                      className="admin-content-action w-full h-auto min-h-[3rem] py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider whitespace-normal text-center leading-snug shadow-sm hover:shadow-md transition-all duration-300"
-                      onClick={() => setLocation('/admin/technical-skills')}
-                    >
-                      💻 Polish Skills
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
+                      {activeContentModule === 'projects' && <ProjectsManagement embedded />}
+                      {activeContentModule === 'blogs' && <BlogsManagement embedded />}
+                      {activeContentModule === 'about' && <AboutManagement embedded />}
+                      {activeContentModule === 'certifications' && <CertificationsManagement embedded />}
+                      {activeContentModule === 'experience' && <ExperienceManagement embedded />}
+                      {activeContentModule === 'technical-skills' && <TechnicalSkillsManagement embedded />}
+                    </Suspense>
+                  </div>
+                )}
+              </TabsContent>
 
             {/* Platform & Banner Settings Tab */}
             <TabsContent value="settings" className="mt-0 space-y-6 sm:space-y-8 px-1 sm:px-0">

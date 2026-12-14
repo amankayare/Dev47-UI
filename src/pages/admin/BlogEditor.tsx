@@ -144,7 +144,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
             variant: 'error',
             title: 'Access denied',
             subtitle: 'You can only edit your own blog posts.',
-            destination: isWriterRoute ? '/writer/blogs' : '/admin/blogs',
+            destination: isWriterRoute ? '/writer/blogs' : '/admin#content/blogs',
           });
           return;
         }
@@ -188,7 +188,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
         variant: 'success',
         title: 'Blog created',
         subtitle: 'Your blog post has been saved and published cleanly.',
-        destination: isWriterRoute ? '/writer/blogs' : '/admin/blogs',
+        destination: isWriterRoute ? '/writer/blogs' : '/admin#content/blogs',
       });
     },
   });
@@ -215,7 +215,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
         variant: 'success',
         title: 'Blog updated',
         subtitle: 'Your blog changes have been saved successfully.',
-        destination: isWriterRoute ? '/writer/blogs' : '/admin/blogs',
+        destination: isWriterRoute ? '/writer/blogs' : '/admin#content/blogs',
       });
     },
   });
@@ -326,7 +326,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
   const Layout = isWriterRoute ? WriterLayout : AdminLayout;
   const layoutProps = isWriterRoute
     ? { title: isEditing ? "Edit Transmission" : "New Transmission", backTo: "/writer/blogs" }
-    : { title: isEditing ? "Edit Transmission" : "New Transmission", backTo: "/admin/blogs", allowWriter: true };
+    : { title: isEditing ? "Edit Transmission" : "New Transmission", backTo: "/admin#content/blogs", allowWriter: true };
 
   if (isEditing && isLoadingBlog) {
     return (
@@ -614,7 +614,7 @@ export default function BlogEditor({ isWriterMode }: { isWriterMode?: boolean } 
               <Button 
                 type="button" 
                 variant="outline" 
-                onClick={() => setLocation(isWriterRoute ? '/writer/blogs' : '/admin/blogs')}
+                onClick={() => setLocation(isWriterRoute ? '/writer/blogs' : '/admin#content/blogs')}
                 className="px-10 py-7 rounded-full border-2 border-cornflower-200 text-cornflower-700 hover:bg-cornflower-50 dark:border-cornflower-500/20 dark:text-cornflower-300 dark:hover:bg-cornflower-500/10 transition-all font-black uppercase tracking-widest text-[10px]"
               >
                 Abort

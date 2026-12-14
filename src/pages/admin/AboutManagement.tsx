@@ -41,7 +41,7 @@ interface AboutFormData {
   social_links: Array<{ platform: string; url: string }>;
 }
 
-export default function AboutManagement() {
+export default function AboutManagement({ embedded = false }: { embedded?: boolean } = {}) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [formData, setFormData] = useState<AboutFormData>({
@@ -123,6 +123,9 @@ export default function AboutManagement() {
   };
 
   if (isLoading) {
+    if (embedded) {
+      return <div className="p-6 text-sm text-muted-foreground">Loading about information...</div>;
+    }
     return (
       <AdminLayout title="Manage About Information">
         <div>Loading about information...</div>
@@ -130,26 +133,25 @@ export default function AboutManagement() {
     );
   }
 
-  return (
-    <div className="min-h-screen overflow-x-hidden">
-      <AdminLayout title="Manage About Information">
+  const content = (
+    <div className="space-y-6 sm:space-y-8">
         {/* Header Section */}
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-card dark:bg-gradient-to-r dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 border border-border dark:border-cornflower-500/10 mb-10 shadow-sm">
+        <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-card dark:bg-gradient-to-r dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 border border-border dark:border-cornflower-500/10 shadow-sm">
           <div className="hidden dark:block absolute inset-0 bg-gradient-to-r from-cornflower-500/5 to-transparent"></div>
-          <div className="relative px-8 py-10">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
-              <div className="flex items-center space-x-5">
-                <div className="p-4 bg-cornflower-500/10 dark:bg-cornflower-500/20 rounded-2xl backdrop-blur-md border border-cornflower-200/50 dark:border-cornflower-500/10 shadow-inner">
-                  <UserIcon className="h-10 w-10 text-cornflower-600 dark:text-cornflower-400" />
+          <div className="relative px-5 py-6 sm:px-8 sm:py-10">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 sm:mb-10">
+              <div className="flex items-center space-x-4 sm:space-x-5">
+                <div className="p-3 sm:p-4 bg-cornflower-500/10 dark:bg-cornflower-500/20 rounded-2xl backdrop-blur-md border border-cornflower-200/50 dark:border-cornflower-500/10 shadow-inner shrink-0">
+                  <UserIcon className="h-8 w-8 sm:h-10 sm:w-10 text-cornflower-600 dark:text-cornflower-400" />
                 </div>
-                <div>
-                  <h1 className="text-4xl font-black text-cornflower-950 dark:text-cornflower-50 mb-1 tracking-tight uppercase">Identity Hub</h1>
-                  <p className="text-cornflower-700/60 dark:text-cornflower-300/60 font-bold text-lg">Managing the digital persona matrix</p>
+                <div className="min-w-0">
+                  <h1 className="text-2xl sm:text-4xl font-black text-cornflower-950 dark:text-cornflower-50 mb-1 tracking-tight uppercase">Identity Hub</h1>
+                  <p className="text-cornflower-700/60 dark:text-cornflower-300/60 font-bold text-sm sm:text-lg">Managing the digital persona matrix</p>
                 </div>
               </div>
             </div>
  
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               <div className="bg-muted/40 dark:bg-cornflower-500/5 rounded-3xl p-6 backdrop-blur-sm border border-border dark:border-cornflower-500/10">
                 <div className="text-3xl font-black text-cornflower-600 dark:text-cornflower-400 mb-1">{about?.name ? '1' : '0'}</div>
                 <div className="text-muted-foreground dark:text-cornflower-50/40 text-[10px] font-black uppercase tracking-widest">Active Core</div>
@@ -170,7 +172,7 @@ export default function AboutManagement() {
           </div>
         </div>
 
-        <div className="max-w-4xl mx-auto px-2 sm:px-4 lg:px-6 xl:px-8">
+        <div className={embedded ? "w-full" : "max-w-4xl mx-auto px-2 sm:px-4 lg:px-6 xl:px-8"}>
           <div className="space-y-4 sm:space-y-6">
             <Card className="shadow-xl border-0 bg-card/70 dark:bg-black/40 backdrop-blur-md rounded-[2.5rem] overflow-hidden">
               <CardHeader className="p-8 border-b border-cornflower-100/50 dark:border-cornflower-500/10">
@@ -385,6 +387,15 @@ export default function AboutManagement() {
             )}
           </div>
         </div>
+    </div>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <div className="min-h-screen overflow-x-hidden">
+      <AdminLayout title="Manage About Information">
+        {content}
       </AdminLayout>
     </div>
   );

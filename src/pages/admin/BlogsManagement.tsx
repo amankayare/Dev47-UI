@@ -34,7 +34,7 @@ interface Blog {
   quick_links?: Array<{ title: string; url: string }>;
 }
 
-export default function BlogsManagement({ isWriterMode }: { isWriterMode?: boolean } = {}) {
+export default function BlogsManagement({ isWriterMode, embedded = false }: { isWriterMode?: boolean; embedded?: boolean } = {}) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [location, setLocation] = useLocation();
@@ -256,9 +256,8 @@ export default function BlogsManagement({ isWriterMode }: { isWriterMode?: boole
     ? { title: "My Articles", backTo: "/profile" }
     : { title: "Blog Management", backTo: "/admin#content", allowWriter: true };
 
-  return (
-    <Layout {...layoutProps}>
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+  const content = (
+    <>
         <div className="space-y-8 sm:space-y-10">
           {/* Enhanced Header Section */}
           <div className="bg-card dark:bg-gradient-to-r dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 rounded-3xl p-5 sm:p-8 border border-border dark:border-cornflower-500/10 shadow-sm relative z-20 overflow-visible">
@@ -707,7 +706,6 @@ export default function BlogsManagement({ isWriterMode }: { isWriterMode?: boole
           </div>
         )}
         </div>
-      </div>
 
       {/* Newsletter Banner Edit Modal */}
       <NewsletterBannerModal
@@ -737,6 +735,16 @@ export default function BlogsManagement({ isWriterMode }: { isWriterMode?: boole
           overflow: hidden;
         }
       `}</style>
+    </>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <Layout {...layoutProps}>
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+        {content}
+      </div>
     </Layout>
   );
 }

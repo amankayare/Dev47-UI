@@ -63,7 +63,7 @@ interface ProjectFormData {
   order: string;
 }
 
-export default function ProjectsManagement() {
+export default function ProjectsManagement({ embedded = false }: { embedded?: boolean } = {}) {
   // Modern UI Design Implementation - Updated for consistency with BlogsManagement
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -241,27 +241,24 @@ export default function ProjectsManagement() {
     }
   };
 
-  return (
-    <AdminLayout title="Manage Projects">
-      <div className="min-h-screen bg-transparent">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          
+  const content = (
+    <div className="space-y-6 sm:space-y-8">
           {/* Enhanced Header Section */}
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-card dark:bg-gradient-to-r dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 border border-border dark:border-cornflower-500/10 mb-10 shadow-sm">
+          <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-card dark:bg-gradient-to-r dark:from-cornflower-950 dark:via-cornflower-900/40 dark:to-black/20 border border-border dark:border-cornflower-500/10 shadow-sm">
             <div className="hidden dark:block absolute inset-0 bg-gradient-to-r from-cornflower-500/5 to-transparent"></div>
-            <div className="relative px-8 py-10">
+            <div className="relative px-5 py-6 sm:px-8 sm:py-10">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div className="flex items-center space-x-5">
-                  <div className="p-4 bg-cornflower-500/10 dark:bg-cornflower-500/20 rounded-2xl backdrop-blur-md border border-cornflower-200/50 dark:border-cornflower-500/10 shadow-inner">
-                    <FolderOpen className="h-10 w-10 text-cornflower-600 dark:text-cornflower-400" />
+                <div className="flex items-center space-x-4 sm:space-x-5">
+                  <div className="p-3 sm:p-4 bg-cornflower-500/10 dark:bg-cornflower-500/20 rounded-2xl backdrop-blur-md border border-cornflower-200/50 dark:border-cornflower-500/10 shadow-inner shrink-0">
+                    <FolderOpen className="h-8 w-8 sm:h-10 sm:w-10 text-cornflower-600 dark:text-cornflower-400" />
                   </div>
-                  <div>
-                    <h1 className="text-4xl font-black text-cornflower-950 dark:text-cornflower-50 mb-1 tracking-tight uppercase">Project Archive</h1>
-                    <p className="text-cornflower-700/60 dark:text-cornflower-300/60 font-bold text-lg">Managing digital assets across the nexus</p>
+                  <div className="min-w-0">
+                    <h1 className="text-2xl sm:text-4xl font-black text-cornflower-950 dark:text-cornflower-50 mb-1 tracking-tight uppercase">Project Archive</h1>
+                    <p className="text-cornflower-700/60 dark:text-cornflower-300/60 font-bold text-sm sm:text-lg">Managing digital assets across the nexus</p>
                   </div>
                 </div>
-                <div className="flex flex-col items-end">
-                  <div className="text-5xl font-black text-cornflower-600 dark:text-cornflower-400 drop-shadow-[0_0_15px_rgba(100, 149, 237,0.3)]">{projects?.length || 0}</div>
+                <div className="flex flex-col items-start md:items-end">
+                  <div className="text-4xl sm:text-5xl font-black text-cornflower-600 dark:text-cornflower-400 drop-shadow-[0_0_15px_rgba(100, 149, 237,0.3)]">{projects?.length || 0}</div>
                   <div className="text-cornflower-900/40 dark:text-cornflower-50/40 text-xs font-black uppercase tracking-widest mt-1">Total Repository Count</div>
                   <div className="flex gap-4 text-xs font-bold mt-2">
                     <span className="text-cornflower-500">{projects?.filter(p => p.is_visible).length || 0} DEPLOYED</span>
@@ -608,9 +605,6 @@ export default function ProjectsManagement() {
             ))}
           </div>
         )}
-        </div>
-      </div>
-      
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog
         open={deleteConfirmation.confirmState.isOpen}
@@ -623,6 +617,18 @@ export default function ProjectsManagement() {
         onConfirm={deleteConfirmation.confirmDelete}
         isLoading={deleteMutation.isPending}
       />
+    </div>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <AdminLayout title="Manage Projects">
+      <div className="min-h-screen bg-transparent">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {content}
+        </div>
+      </div>
     </AdminLayout>
   );
 }
