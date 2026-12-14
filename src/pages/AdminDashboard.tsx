@@ -12,7 +12,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
-import { LogOut, Users, MessageSquare, FolderOpen, FileText, Award, BarChart3, User, Briefcase, Code, ShieldCheck, Sun, Moon, ArrowLeft, Eye, EyeOff, Trash2, Settings, ChevronDown, ChevronRight, Mail, Clock, Edit, Sparkles, Shield, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { LogOut, Users, MessageSquare, FolderOpen, FileText, Award, BarChart3, User, Briefcase, Code, ShieldCheck, Sun, Moon, ArrowLeft, Eye, EyeOff, Trash2, Settings, ChevronDown, ChevronRight, Mail, Clock, Edit, Sparkles, Shield, PanelLeftClose, PanelLeftOpen, Lock, Bookmark, Bell } from 'lucide-react';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useDeleteConfirmation } from '@/hooks/useDeleteConfirmation';
 import { apiGet, apiPut, apiDelete, apiUrl } from '@/utils/api';
@@ -21,6 +21,12 @@ import { Switch } from '@/components/ui/switch';
 import { NewsletterBannerModal } from '@/components/admin/NewsletterBannerModal';
 import { NewsletterSubscribersModal } from '@/components/admin/NewsletterSubscribersModal';
 import AdminLayout from '@/components/admin/AdminLayout';
+import { useBookmarks } from '@/hooks/useBookmarks';
+import {
+  ProfileSections,
+  PROFILE_TAB_IDS,
+  type ProfileTab,
+} from '@/components/profile/ProfileSections';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -110,6 +116,7 @@ export default function AdminDashboard() {
   const [editingBlogId, setEditingBlogId] = useState<string | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(true);
+  const { bookmarks } = useBookmarks();
 
   const toggleSidebar = () => {
     setSidebarCollapsed((prev) => !prev);
@@ -175,7 +182,7 @@ export default function AdminDashboard() {
         }
       }
 
-      if (['overview', 'users', 'messages', 'settings'].includes(hash)) {
+      if (['overview', 'users', 'messages', 'settings', ...PROFILE_TAB_IDS].includes(hash)) {
         setActiveTab(hash);
       }
     };
@@ -485,6 +492,152 @@ export default function AdminDashboard() {
     },
   ];
 
+  const profileNavItems: Array<{
+    id: ProfileTab;
+    label: string;
+    description: string;
+    icon: typeof User;
+    badge?: number | string;
+    badgeVariant?: 'destructive';
+  }> = [
+    {
+      id: 'profile',
+      label: 'Profile Info',
+      description: 'Personal details & email',
+      icon: User,
+    },
+    {
+      id: 'security',
+      label: 'Security & Password',
+      description: 'Password & credentials',
+      icon: Lock,
+    },
+    {
+      id: 'bookmarks',
+      label: 'Read Later',
+      description: 'Saved articles queue',
+      icon: Bookmark,
+      badge: bookmarks.length > 0 ? bookmarks.length : undefined,
+    },
+    {
+      id: 'activity',
+      label: 'Activity & Comments',
+      description: 'Your discussion history',
+      icon: MessageSquare,
+    },
+    {
+      id: 'preferences',
+      label: 'Preferences',
+      description: 'Notifications & digest',
+      icon: Bell,
+    },
+  ];
+
+  const allNavItems = [...navItems, ...profileNavItems];
+
+  const renderSidebarNavItem = (item: {
+    id: string;
+    label: string;
+    description: string;
+    icon: typeof User;
+    badge?: number | string;
+    badgeVariant?: 'destructive';
+  }) => {
+    const Icon = item.icon;
+    const isActive = activeTab === item.id;
+    return (
+      <Tooltip key={item.id}>
+        <TooltipTrigger asChild>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab(item.id);
+              if (item.id === 'content') {
+                setActiveContentModule(null);
+                setBlogSubView('list');
+                setEditingBlogId(null);
+              }
+              setMobileNavOpen(false);
+            }}
+            aria-label={item.label}
+            className={`w-full group flex items-center rounded-2xl transition-all duration-300 text-left border ${
+              sidebarCollapsed
+                ? 'justify-between p-3.5 lg:justify-center lg:p-2.5'
+                : 'justify-between p-3.5'
+            } ${
+              isActive
+                ? 'bg-muted/80 dark:bg-gradient-to-r dark:from-cornflower-500/20 dark:via-cornflower-500/10 dark:to-transparent border-border dark:border-cornflower-500/40 text-foreground shadow-sm dark:shadow-lg dark:shadow-cornflower-500/10 font-bold'
+                : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/50 dark:hover:bg-cornflower-500/5 hover:border-border/60 dark:hover:border-cornflower-500/10'
+            }`}
+          >
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div
+                className={`relative p-2.5 rounded-xl transition-all duration-300 ${
+                  isActive
+                    ? 'bg-cornflower-500 text-white shadow-sm dark:shadow-md dark:shadow-cornflower-500/30'
+                    : 'bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-400 group-hover:bg-cornflower-500/20 group-hover:text-foreground'
+                }`}
+              >
+                <Icon className="w-4 h-4 flex-shrink-0" />
+                {sidebarCollapsed && item.badge !== undefined && (
+                  <span
+                    className={`hidden lg:flex absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 items-center justify-center rounded-full text-[9px] font-black shadow-sm ${
+                      item.badgeVariant === 'destructive'
+                        ? 'bg-red-500 text-white'
+                        : 'bg-cornflower-600 text-white'
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
+                )}
+              </div>
+              <div className={`min-w-0 ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm tracking-tight truncate">
+                    {item.label}
+                  </span>
+                </div>
+                <p className="text-[11px] text-muted-foreground/80 truncate font-normal">
+                  {item.description}
+                </p>
+              </div>
+            </div>
+
+            <div
+              className={`flex items-center gap-2 flex-shrink-0 ml-2 ${
+                sidebarCollapsed ? 'lg:hidden' : ''
+              }`}
+            >
+              {item.badge !== undefined && (
+                <Badge
+                  variant={item.badgeVariant === 'destructive' ? 'destructive' : 'secondary'}
+                  className={`text-xs px-2 py-0.5 rounded-full font-bold shadow-sm ${
+                    item.badgeVariant === 'destructive'
+                      ? 'bg-red-500 text-white animate-pulse'
+                      : 'bg-cornflower-500/15 text-cornflower-600 dark:text-cornflower-300 border border-cornflower-500/30'
+                  }`}
+                >
+                  {item.badge}
+                </Badge>
+              )}
+              <ChevronRight
+                className={`w-4 h-4 text-muted-foreground/40 transition-transform group-hover:translate-x-0.5 ${
+                  isActive ? 'text-cornflower-500 dark:text-cornflower-400 opacity-100' : 'opacity-0 group-hover:opacity-100'
+                }`}
+              />
+            </div>
+          </button>
+        </TooltipTrigger>
+        {sidebarCollapsed && (
+          <TooltipContent side="right" className="hidden lg:block">
+            <div className="font-bold">{item.label}</div>
+            <div className="text-xs text-muted-foreground">{item.description}</div>
+          </TooltipContent>
+        )}
+      </Tooltip>
+    );
+  };
+
   return (
     <AdminLayout title="Admin Dashboard" backTo="/">
       <div className="w-full max-w-7xl mx-auto space-y-6 sm:space-y-8">
@@ -581,7 +734,7 @@ export default function AdminDashboard() {
                     variant="secondary"
                     className="text-[10px] font-bold bg-cornflower-500/10 text-cornflower-700 dark:text-cornflower-300 border border-cornflower-500/20 rounded-full px-2.5 py-0.5 truncate max-w-[140px]"
                   >
-                    {navItems.find((n) => n.id === activeTab)?.label || 'Overview'}
+                    {allNavItems.find((n) => n.id === activeTab)?.label || 'Overview'}
                   </Badge>
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground shrink-0">
@@ -631,101 +784,21 @@ export default function AdminDashboard() {
               </div>
 
               <div className={`${mobileNavOpen ? 'block' : 'hidden'} lg:block space-y-1.5 pt-1 lg:pt-0`}>
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeTab === item.id;
-                return (
-                  <Tooltip key={item.id}>
-                    <TooltipTrigger asChild>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setActiveTab(item.id);
-                          if (item.id === 'content') {
-                            setActiveContentModule(null);
-                            setBlogSubView('list');
-                            setEditingBlogId(null);
-                          }
-                          setMobileNavOpen(false);
-                        }}
-                        aria-label={item.label}
-                        className={`w-full group flex items-center rounded-2xl transition-all duration-300 text-left border ${
-                          sidebarCollapsed
-                            ? 'justify-between p-3.5 lg:justify-center lg:p-2.5'
-                            : 'justify-between p-3.5'
-                        } ${
-                          isActive
-                            ? 'bg-muted/80 dark:bg-gradient-to-r dark:from-cornflower-500/20 dark:via-cornflower-500/10 dark:to-transparent border-border dark:border-cornflower-500/40 text-foreground shadow-sm dark:shadow-lg dark:shadow-cornflower-500/10 font-bold'
-                            : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/50 dark:hover:bg-cornflower-500/5 hover:border-border/60 dark:hover:border-cornflower-500/10'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3.5 min-w-0">
-                          <div
-                            className={`relative p-2.5 rounded-xl transition-all duration-300 ${
-                              isActive
-                                ? 'bg-cornflower-500 text-white shadow-sm dark:shadow-md dark:shadow-cornflower-500/30'
-                                : 'bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-400 group-hover:bg-cornflower-500/20 group-hover:text-foreground'
-                            }`}
-                          >
-                            <Icon className="w-4 h-4 flex-shrink-0" />
-                            {sidebarCollapsed && item.badge !== undefined && (
-                              <span
-                                className={`hidden lg:flex absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 items-center justify-center rounded-full text-[9px] font-black shadow-sm ${
-                                  item.badgeVariant === 'destructive'
-                                    ? 'bg-red-500 text-white'
-                                    : 'bg-cornflower-600 text-white'
-                                }`}
-                              >
-                                {item.badge}
-                              </span>
-                            )}
-                          </div>
-                          <div className={`min-w-0 ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
-                            <div className="flex items-center gap-2">
-                              <span className="text-sm tracking-tight truncate">
-                                {item.label}
-                              </span>
-                            </div>
-                            <p className="text-[11px] text-muted-foreground/80 truncate font-normal">
-                              {item.description}
-                            </p>
-                          </div>
-                        </div>
+                {navItems.map(renderSidebarNavItem)}
 
-                        <div
-                          className={`flex items-center gap-2 flex-shrink-0 ml-2 ${
-                            sidebarCollapsed ? 'lg:hidden' : ''
-                          }`}
-                        >
-                          {item.badge !== undefined && (
-                            <Badge
-                              variant={item.badgeVariant === 'destructive' ? 'destructive' : 'secondary'}
-                              className={`text-xs px-2 py-0.5 rounded-full font-bold shadow-sm ${
-                                item.badgeVariant === 'destructive'
-                                  ? 'bg-red-500 text-white animate-pulse'
-                                  : 'bg-cornflower-500/15 text-cornflower-600 dark:text-cornflower-300 border border-cornflower-500/30'
-                              }`}
-                            >
-                              {item.badge}
-                            </Badge>
-                          )}
-                          <ChevronRight
-                            className={`w-4 h-4 text-muted-foreground/40 transition-transform group-hover:translate-x-0.5 ${
-                              isActive ? 'text-cornflower-500 dark:text-cornflower-400 opacity-100' : 'opacity-0 group-hover:opacity-100'
-                            }`}
-                          />
-                        </div>
-                      </button>
-                    </TooltipTrigger>
-                    {sidebarCollapsed && (
-                      <TooltipContent side="right" className="hidden lg:block">
-                        <div className="font-bold">{item.label}</div>
-                        <div className="text-xs text-muted-foreground">{item.description}</div>
-                      </TooltipContent>
-                    )}
-                  </Tooltip>
-                );
-              })}
+                {/* Profile Section Divider & Header */}
+                <div className="pt-3 mt-3 border-t border-border/70 dark:border-cornflower-500/15">
+                  <div
+                    className={`px-3 pb-1.5 text-[11px] font-black uppercase tracking-wider text-muted-foreground dark:text-cornflower-300/60 ${
+                      sidebarCollapsed ? 'lg:hidden' : ''
+                    }`}
+                  >
+                    My Profile
+                  </div>
+                  <div className="space-y-1.5">
+                    {profileNavItems.map(renderSidebarNavItem)}
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1621,6 +1694,18 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
             </TabsContent>
+
+            {PROFILE_TAB_IDS.map((profileTab) => (
+              <TabsContent key={profileTab} value={profileTab} className="mt-0 px-1 sm:px-0">
+                <ProfileSections
+                  activeTab={profileTab}
+                  user={currentUser}
+                  onProfileUpdated={(updatedUser) =>
+                    setCurrentUser((prev) => (prev ? { ...prev, ...updatedUser } : updatedUser))
+                  }
+                />
+              </TabsContent>
+            ))}
           </Tabs>
         </main>
       </div>

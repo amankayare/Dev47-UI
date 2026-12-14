@@ -656,7 +656,7 @@ export default function BlogHome() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" sideOffset={8} className="w-56 bg-background/80 backdrop-blur-xl border border-white/10 shadow-2xl rounded-2xl p-2">
                       <DropdownMenuItem
-                        onClick={() => setLocation('/profile')}
+                        onClick={() => setLocation(currentUser.is_admin ? '/admin#profile' : '/profile')}
                         className="cursor-pointer rounded-xl hover:bg-white/5 transition-colors p-2 focus:bg-primary/10"
                       >
                         <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary mr-3 shadow-inner">
@@ -667,7 +667,7 @@ export default function BlogHome() {
 
                       {(currentUser.is_admin || currentUser.role === 'writer' || currentUser.is_writer) && (
                         <DropdownMenuItem
-                          onClick={() => setLocation('/writer/blogs/new')}
+                          onClick={() => setLocation(currentUser.is_admin ? '/admin#content/blogs/new' : '/writer/blogs/new')}
                           className="cursor-pointer rounded-xl hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 transition-colors p-2 font-medium"
                         >
                           <div className="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-500 mr-3 shadow-inner">
@@ -690,7 +690,7 @@ export default function BlogHome() {
                       )}
 
                       <DropdownMenuItem
-                        onClick={() => setLocation('/profile?tab=bookmarks')}
+                        onClick={() => setLocation(currentUser.is_admin ? '/admin#bookmarks' : '/profile?tab=bookmarks')}
                         className="cursor-pointer rounded-xl hover:bg-white/5 transition-colors p-2 focus:bg-primary/10"
                       >
                         <div className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 text-cyan-400 mr-3 shadow-inner">
@@ -807,7 +807,7 @@ export default function BlogHome() {
                       </div>
                       {(currentUser.is_admin || currentUser.role === 'writer' || currentUser.is_writer) && (
                         <DropdownMenuItem
-                          onClick={() => setLocation('/writer/blogs/new')}
+                          onClick={() => setLocation(currentUser.is_admin ? '/admin#content/blogs/new' : '/writer/blogs/new')}
                           className="cursor-pointer hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium"
                         >
                           <PenTool className="w-4 h-4 mr-2" />
@@ -823,11 +823,11 @@ export default function BlogHome() {
                           My Articles
                         </DropdownMenuItem>
                       )}
-                      <DropdownMenuItem onClick={() => setLocation('/profile')} className="cursor-pointer hover:bg-accent">
+                      <DropdownMenuItem onClick={() => setLocation(currentUser.is_admin ? '/admin#profile' : '/profile')} className="cursor-pointer hover:bg-accent">
                         <Settings className="w-4 h-4 mr-2" />
                         Profile Settings
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setLocation('/profile?tab=bookmarks')} className="cursor-pointer hover:bg-accent">
+                      <DropdownMenuItem onClick={() => setLocation(currentUser.is_admin ? '/admin#bookmarks' : '/profile?tab=bookmarks')} className="cursor-pointer hover:bg-accent">
                         <Bookmark className="w-4 h-4 mr-2 text-cyan-400" />
                         Read Later
                       </DropdownMenuItem>

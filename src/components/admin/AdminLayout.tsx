@@ -215,13 +215,13 @@ function AdminLayoutContent({ children, title, backTo, allowWriter }: AdminLayou
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" sideOffset={8} className="w-64 bg-white/60 dark:bg-black/40 backdrop-blur-3xl border border-white/50 dark:border-white/10 shadow-2xl rounded-[2rem] p-3">
                   <DropdownMenuItem 
-                    onClick={() => setLocation('/admin/settings')} 
+                    onClick={() => setLocation('/admin#profile')} 
                     className="cursor-pointer rounded-2xl hover:bg-cornflower-500/10 dark:hover:bg-cornflower-500/10 transition-colors p-3 mb-1"
                   >
                     <div className="flex items-center justify-center w-9 h-9 rounded-full bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-300 mr-3 shadow-inner">
                       <Settings className="w-5 h-5" />
                     </div>
-                    <span className="font-bold text-cornflower-900 dark:text-cornflower-100">Admin Settings</span>
+                    <span className="font-bold text-cornflower-900 dark:text-cornflower-100">Profile & Settings</span>
                   </DropdownMenuItem>
                   
                   <DropdownMenuItem 
@@ -282,13 +282,13 @@ function AdminLayoutContent({ children, title, backTo, allowWriter }: AdminLayou
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" sideOffset={8} className="w-64 bg-white/70 dark:bg-black/40 backdrop-blur-3xl border border-white/50 dark:border-white/10 shadow-2xl rounded-[2.5rem] p-4">
                   <DropdownMenuItem 
-                    onClick={() => setLocation('/admin/settings')} 
+                    onClick={() => setLocation('/admin#profile')} 
                     className="cursor-pointer rounded-[1.5rem] hover:bg-cornflower-500/10 dark:hover:bg-cornflower-500/10 transition-colors p-3 mb-2"
                   >
                     <div className="flex items-center justify-center w-10 h-10 rounded-full bg-cornflower-500/10 text-cornflower-600 dark:text-cornflower-300 mr-3 shadow-inner">
                       <Settings className="w-5 h-5" />
                     </div>
-                    <span className="font-black text-cornflower-900 dark:text-cornflower-100">Admin Settings</span>
+                    <span className="font-black text-cornflower-900 dark:text-cornflower-100">Profile & Settings</span>
                   </DropdownMenuItem>
                   
                   <DropdownMenuItem 
